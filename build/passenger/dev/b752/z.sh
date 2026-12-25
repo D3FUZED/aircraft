@@ -1,0 +1,3 @@
+#!/bin/bash
+# z.sh <out> <livery> {open gear cam tgt}...
+cd /work/w4; o=$1; shift; T=b752 PAGE=${PAGE:-dev/b763/page} timeout 100 dev/b763/zoom.sh ../b752/$o "$@" 2>&1 | grep -v "visible\|GPU"

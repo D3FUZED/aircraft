@@ -1,0 +1,14 @@
+// ui.js <page folder> <out folder>: uses the page as a person would, with pictures
+const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path'); const root=process.argv[2],out=process.argv[3]; const mime={'.html':'text/html','.js':'text/javascript','.json':'application/json','.webp':'image/webp'};
+const srv=http.createServer((q,s)=>{let f=q.url.split('?')[0]; if(f=='/')f='/index.html'; fs.readFile(path.join(root,path.join('/',f)),(e,d)=>{if(e){s.writeHead(404);console.log('404',f);return s.end()} s.writeHead(200,{'content-type':mime[path.extname(f)]||'application/octet-stream'}); s.end(d)})});
+const W=ms=>new Promise(r=>setTimeout(r,ms));
+(async()=>{ await new Promise(r=>srv.listen(0,r)); const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']}); const p=await b.newPage({viewport:{width:+process.env.W||1440,height:+process.env.H||900}}); p.setDefaultTimeout(90000); p.on('pageerror',e=>console.log('PE',e.message)); p.on('console',m=>m.type()=='error'&&console.log(m.text().slice(0,300)));
+await p.addInitScript(()=>{const q=window.requestAnimationFrame; window.__q=[]; window.requestAnimationFrame=f=>{if(window.__noraf){window.__q.push(f);return 0} return q.call(window,f)}});
+await p.goto(`http://localhost:${srv.address().port}/`); await p.waitForFunction('window.__test&&document.querySelector("#load").hidden'); await W(500); await p.evaluate('window.__noraf=1'); await W(300);
+const draw=(n,from)=>p.evaluate(([n,from])=>{for(let i=0;i<n;i++)__test.step?0:0; __test.draw(from+n*.1)},[n,from]);
+let t=10; const run=async sec=>{ await p.evaluate(([t,sec])=>{__test.draw(t); for(let i=1;i<=sec*10;i++)__test.tick(t+i*.1); __test.draw(t+sec);},[t,sec]); t+=sec; };
+const info=()=>p.evaluate(()=>document.querySelector('#info').innerText);
+await run(.1); await p.screenshot({path:out+'/u0.png'}); console.log(await info());
+await p.click('#swing'); await run(2.5); await p.screenshot({path:out+'/u1.png'}); console.log('slider',await p.evaluate('document.querySelector("#ajar").value'),await p.evaluate('document.querySelector("#swing").textContent')); await run(3); console.log('slider',await p.evaluate('document.querySelector("#ajar").value'));
+for(const [ty,d] of [['a359','L1'],['b763','L1'],['at76','L1'],['a388','U1'],['b77w','C1']]){ await p.selectOption('#type',ty); await W(2500); await p.selectOption('#door',d); await p.evaluate(()=>{const e=document.querySelector('#ajar'); e.value=60; e.dispatchEvent(new Event('input')); e.dispatchEvent(new Event('change'));}); await run(.1); await p.screenshot({path:`${out}/u_${ty}.png`}); console.log(ty,await info()); console.log(await p.evaluate(()=>[...document.querySelectorAll('#door option')].map(o=>o.value+'='+o.textContent).join(' | '))); }
+await b.close(); srv.close(); })();

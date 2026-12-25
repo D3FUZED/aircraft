@@ -1,0 +1,3 @@
+// node ejet_simp.mjs <dir>: <dir>/list.json [{f,n,err}] with <f>.P (f4 xyz) <f>.U (f4 uv) <f>.I (u4) -> <f>.J (u4)
+import {MeshoptSimplifier as S} from 'meshoptimizer'; import fs from 'fs'; await S.ready; const d=process.argv[2]; const rd=(f,T)=>{const b=fs.readFileSync(d+'/'+f); return new T(b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength));};
+for(const q of JSON.parse(fs.readFileSync(d+'/list.json'))){ const P=rd(q.f+'.P',Float32Array),U=rd(q.f+'.U',Float32Array),I=rd(q.f+'.I',Uint32Array); const [J,e]=S.simplifyWithAttributes(I,P,3,U,2,[2,2],null,q.n*3,q.err,[]); fs.writeFileSync(d+'/'+q.f+'.J',Buffer.from(J.buffer,J.byteOffset,J.byteLength)); console.log(q.name,I.length/3,'->',J.length/3,'error',e.toFixed(4)); }

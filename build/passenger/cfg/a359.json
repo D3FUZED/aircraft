@@ -1,0 +1,188 @@
+{
+ "rows": 0.5,
+ "bodies": [
+  {
+   "file": "/work/w4/xml/a359.ac",
+   "xml": [
+    "xml/a359.xml"
+   ],
+   "skip": "^(fan2_eng|wing\\.text|sensors|wiper|lamps$|Cube\\.020$)"
+  }
+ ],
+ "main": [
+  "a350xwb.png"
+ ],
+ "textures": {
+  "a350xwb.png": null,
+  "wings.png": "/work/w4/xml/a359_wings.png",
+  "landinggear.png": "imfrustrated45/a350-family/Models/landinggear.png"
+ },
+ "doors": {
+  "L1": {
+   "parts": "^Door_L1$",
+   "kind": "slide",
+   "xml": [
+    "doors/L1$",
+    1
+   ]
+  },
+  "L2": {
+   "parts": "^Door_L2$",
+   "kind": "slide",
+   "xml": [
+    "doors/L2$",
+    1
+   ]
+  },
+  "L3": {
+   "parts": "^Door_L3$",
+   "kind": "slide",
+   "xml": [
+    "doors/L3$",
+    1
+   ]
+  },
+  "L4": {
+   "parts": "^Door_L4$",
+   "kind": "slide",
+   "xml": [
+    "doors/L4$",
+    1
+   ]
+  },
+  "R1": {
+   "parts": "^Door_R1$",
+   "kind": "slide",
+   "xml": [
+    "doors/R1$",
+    1
+   ]
+  },
+  "R2": {
+   "parts": "^Door_R2$",
+   "kind": "slide",
+   "xml": [
+    "doors/R2$",
+    1
+   ]
+  },
+  "R3": {
+   "parts": "^Door_R3$",
+   "kind": "slide",
+   "xml": [
+    "doors/R3$",
+    1
+   ]
+  },
+  "R4": {
+   "parts": "^Door_R4$",
+   "kind": "slide",
+   "xml": [
+    "doors/R4$",
+    1
+   ]
+  }
+ },
+ "real": [
+  66.8,
+  64.75
+ ],
+ "realHeight": 17.05,
+ "liveries": {
+  "Default": {
+   "paint": "/work/w4/xml/a359_white.png",
+   "erase": 0
+  },
+  "Lufthansa": {
+   "paint": "imfrustrated45/a350-family/Models/Liveries/DLH.png"
+  },
+  "Delta": {
+   "paint": "imfrustrated45/a350-family/Models/Liveries/DAL.png"
+  },
+  "CathayPacific": {
+   "paint": "imfrustrated45/a350-family/Models/Liveries/CPA.png"
+  },
+  "Singapore": {
+   "paint": "/work/w4/xml/a359_singapore.png",
+   "erase": 0
+  },
+  "Airbus": {
+   "paint": "/work/w4/xml/a359_airbus.png",
+   "erase": 0
+  }
+ },
+ "panesFrom": "^cabin\\.windows$",
+ "low": {
+  "landinggear.png": 26
+ },
+ "cuts": {
+  "C1": {
+   "side": 1,
+   "z": [
+    11.22,
+    13.57
+   ],
+   "y": [
+    3.42,
+    4.83
+   ],
+   "kind": "cargo",
+   "r": 0.12,
+   "move": {
+    "axis": "z",
+    "angle": 118,
+    "pivot": "top"
+   }
+  },
+  "C2": {
+   "side": 1,
+   "z": [
+    44.57,
+    46.95
+   ],
+   "y": [
+    3.44,
+    4.87
+   ],
+   "kind": "cargo",
+   "r": 0.12,
+   "move": {
+    "axis": "z",
+    "angle": 118,
+    "pivot": "top"
+   }
+  },
+  "C3": {
+   "side": -1,
+   "z": [
+    49.5,
+    50.45
+   ],
+   "y": [
+    3.5,
+    4.3
+   ],
+   "kind": "cargo",
+   "r": 0.1,
+   "move": {
+    "axis": "z",
+    "angle": -88,
+    "pivot": "top"
+   }
+  }
+ },
+ "erase": [
+  {
+   "side": 1,
+   "z": [
+    49.25,
+    50.68
+   ],
+   "y": [
+    3.3,
+    4.55
+   ],
+   "front": 1
+  }
+ ]
+}

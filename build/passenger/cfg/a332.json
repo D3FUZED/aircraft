@@ -1,0 +1,225 @@
+{
+ "rows": 0.6,
+ "bodies": [
+  {
+   "file": "jmaverick16/airbus_a330/Models/a330-200-main.ac",
+   "xml": [
+    "jmaverick16/airbus_a330/Models/a332-animations.xml"
+   ]
+  },
+  {
+   "file": "jmaverick16/airbus_a330/Models/trent772b-60.ac"
+  }
+ ],
+ "main": [
+  "303_blank.png",
+  "323_blank.png",
+  "343_blank.png",
+  "223_blank.png",
+  "203_blank.png",
+  "243_blank.png"
+ ],
+ "textures": {
+  "303_blank.png": null,
+  "323_blank.png": null,
+  "343_blank.png": null,
+  "223_blank.png": null,
+  "203_blank.png": null,
+  "243_blank.png": null,
+  "wings_main.png": "/work/w4/dev/own/a330parts/wing.png",
+  "wings_tail.png": "/work/w4/dev/own/a330parts/tail.png",
+  "landing-gears.png": "/work/w4/dev/own/a330parts/gear.png",
+  "pw_extra.png": "/work/w4/dev/own/a330parts/flaptrack.png",
+  "ge_extra.png": "/work/w4/dev/own/a330parts/engine.png",
+  "ge_fan.png": "/work/w4/dev/own/a330parts/fan_ge.png",
+  "pw_fan.png": null,
+  "rr_fan.png": "/work/w4/dev/own/a330parts/fan_rr.png",
+  "pw_inside.png": null,
+  "windshield.png": "/work/w4/dev/own/a330/glass.png",
+  "windshield_pane.png": "/work/w4/dev/own/a330/a332_frame.png"
+ },
+ "doors": {},
+ "real": [
+  58.82,
+  60.3
+ ],
+ "realHeight": 17.39,
+ "skip": "^(sphere|noseradio|wingLights|land-light|landing-[lr]$|taxi-light)",
+ "liveries": {
+  "Default": {
+   "paint": "/work/w4/dev/own/a330/a332_base.png"
+  },
+  "Turkish": {
+   "paint": "/work/w4/dev/own/a330/a332_Turkish.png"
+  },
+  "ChinaSouthern": {
+   "paint": "/work/w4/dev/own/a330/a332_ChinaSouthern.png"
+  },
+  "Hawaiian": {
+   "paint": "/work/w4/dev/own/a330/a332_Hawaiian.png"
+  },
+  "KLM": {
+   "paint": "/work/w4/dev/own/a330/a332_KLM.png",
+   "tex": {
+    "windshield_pane.png": "/work/w4/dev/own/a330/a332_KLM_frame.png"
+   }
+  },
+  "Delta": {
+   "paint": "/work/w4/dev/own/a330/a332_Delta.png"
+  },
+  "AirTransat": {
+   "paint": "/work/w4/dev/own/a330/a332_AirTransat.png"
+  }
+ },
+ "cuts": {
+  "L1": {
+   "side": -1,
+   "z": [
+    5.16,
+    6.36
+   ],
+   "y": [
+    5.67,
+    7.82
+   ],
+   "kind": "slide",
+   "r": 0.14,
+   "line": 0,
+   "move": {
+    "out": 0.32,
+    "fwd": 1.35
+   }
+  },
+  "L2": {
+   "side": -1,
+   "z": [
+    14.05,
+    15.21
+   ],
+   "y": [
+    5.67,
+    7.82
+   ],
+   "kind": "slide",
+   "r": 0.14,
+   "line": 0,
+   "move": {
+    "out": 0.42,
+    "fwd": 1.35
+   }
+  },
+  "L4": {
+   "side": -1,
+   "z": [
+    44.57,
+    45.85
+   ],
+   "y": [
+    5.73,
+    7.94
+   ],
+   "kind": "slide",
+   "r": 0.14,
+   "line": 0,
+   "move": {
+    "out": 0.42,
+    "fwd": 1.45
+   }
+  },
+  "R1": {
+   "side": 1,
+   "z": [
+    5.16,
+    6.35
+   ],
+   "y": [
+    5.63,
+    7.74
+   ],
+   "kind": "slide",
+   "r": 0.14,
+   "line": 0,
+   "move": {
+    "out": 0.32,
+    "fwd": 1.35
+   }
+  },
+  "R4": {
+   "side": 1,
+   "z": [
+    44.55,
+    45.82
+   ],
+   "y": [
+    5.67,
+    7.87
+   ],
+   "kind": "slide",
+   "r": 0.14,
+   "line": 0,
+   "move": {
+    "out": 0.42,
+    "fwd": 1.45
+   }
+  },
+  "C1": {
+   "side": 1,
+   "z": [
+    7.89,
+    10.61
+   ],
+   "y": [
+    3.55,
+    5.52
+   ],
+   "kind": "cargo",
+   "r": 0.1,
+   "line": 1,
+   "move": {
+    "axis": "z",
+    "angle": 118,
+    "pivot": "top"
+   }
+  },
+  "C2": {
+   "side": 1,
+   "z": [
+    37.1,
+    39.75
+   ],
+   "y": [
+    3.34,
+    5.42
+   ],
+   "kind": "cargo",
+   "r": 0.1,
+   "line": 1,
+   "move": {
+    "axis": "z",
+    "angle": 118,
+    "pivot": "top"
+   }
+  },
+  "C3": {
+   "side": 1,
+   "z": [
+    40.86,
+    41.78
+   ],
+   "y": [
+    3.6,
+    4.52
+   ],
+   "kind": "cargo",
+   "r": 0.08,
+   "line": 1,
+   "move": {
+    "axis": "z",
+    "angle": 118,
+    "pivot": "top"
+   }
+  }
+ },
+ "cutfrom": "^(fuselage|bellyfairing|cylinder)$",
+ "drop": "(?i)beacon|strobe|contrail"
+}

@@ -1,0 +1,491 @@
+<?xml version="1.0"?>
+<!-- Gear movements of the FlightGear A350-900 (imfrustrated45/a350-family, Models/A350-900.xml, GPL-2.0), moved to the coordinates of the .ac file; oleo travel and bogie tilt added. Made by dev/a359/genxml.py -->
+<PropertyList>
+<animation>
+ <type>rotate</type>
+ <object-name>lgdoor.left.front.001</object-name>
+ <property>gear/gear[0]/position-norm</property>
+ <interpolation>
+ <entry><ind>0</ind><dep>0</dep></entry>
+ <entry><ind>0.14</ind><dep>-68.0</dep></entry>
+ <entry><ind>0.86</ind><dep>-68.0</dep></entry>
+ <entry><ind>1</ind><dep>0</dep></entry>
+ </interpolation>
+ <axis>
+ <x1-m>-31.6573</x1-m>
+ <y1-m>-0.5742</y1-m>
+ <z1-m>-0.5146</z1-m>
+ <x2-m>-28.7476</x2-m>
+ <y2-m>-0.9810</y2-m>
+ <z2-m>-1.1072</z2-m>
+ </axis>
+</animation>
+<animation>
+ <type>rotate</type>
+ <object-name>lgdoor.right.front.001</object-name>
+ <property>gear/gear[0]/position-norm</property>
+ <interpolation>
+ <entry><ind>0</ind><dep>0</dep></entry>
+ <entry><ind>0.14</ind><dep>68.0</dep></entry>
+ <entry><ind>0.86</ind><dep>68.0</dep></entry>
+ <entry><ind>1</ind><dep>0</dep></entry>
+ </interpolation>
+ <axis>
+ <x1-m>-31.6573</x1-m>
+ <y1-m>0.5742</y1-m>
+ <z1-m>-0.5146</z1-m>
+ <x2-m>-28.7476</x2-m>
+ <y2-m>0.9810</y2-m>
+ <z2-m>-1.1072</z2-m>
+ </axis>
+</animation>
+<animation>
+ <type>rotate</type>
+ <object-name>lgdoor.left.front.003</object-name>
+ <property>gear/gear[0]/position-norm</property>
+ <interpolation>
+ <entry><ind>0.3</ind><dep>-70</dep></entry>
+ <entry><ind>0.1</ind><dep>0</dep></entry>
+ </interpolation>
+ <axis>
+ <x1-m>-28.7476</x1-m>
+ <y1-m>-0.5211</y1-m>
+ <z1-m>-1.3452</z1-m>
+ <x2-m>-27.8918</x2-m>
+ <y2-m>-0.5665</y2-m>
+ <z2-m>-1.4170</z2-m>
+ </axis>
+</animation>
+<animation>
+ <type>rotate</type>
+ <object-name>lgdoor.right.front.003</object-name>
+ <property>gear/gear[0]/position-norm</property>
+ <interpolation>
+ <entry><ind>0.3</ind><dep>70</dep></entry>
+ <entry><ind>0.1</ind><dep>0</dep></entry>
+ </interpolation>
+ <axis>
+ <x1-m>-28.7476</x1-m>
+ <y1-m>0.5211</y1-m>
+ <z1-m>-1.3452</z1-m>
+ <x2-m>-27.8918</x2-m>
+ <y2-m>0.5665</y2-m>
+ <z2-m>-1.4170</z2-m>
+ </axis>
+</animation>
+<animation>
+ <type>rotate</type>
+ <object-name>tyres.001</object-name>
+ <object-name>front.strut.low.001</object-name>
+ <object-name>front.strut.high.001</object-name>
+ <object-name>lamps</object-name>
+ <object-name>lamp_chrome</object-name>
+ <object-name>nose.scissor.down.001</object-name>
+ <object-name>nose.scissor.up.001</object-name>
+ <object-name>nose.arm1.001</object-name>
+ <object-name>front.strut.high.2</object-name>
+ <property>gear/gear[0]/position-norm</property>
+ <interpolation>
+ <entry><ind>0.3</ind><dep>100</dep></entry>
+ <entry><ind>0.8</ind><dep>0</dep></entry>
+ </interpolation>
+ <center>
+ <x-m>-27.9470</x-m>
+ <y-m>0</y-m>
+ <z-m>-0.7445</z-m>
+ </center>
+ <axis>
+ <x>0</x>
+ <y>1</y>
+ <z>0</z>
+ </axis>
+</animation>
+<animation><type>translate</type><object-name>tyres.001</object-name><object-name>front.strut.low.001</object-name><object-name>front.strut.high.2</object-name><property>gear/gear[0]/position-norm</property><interpolation><entry><ind>0</ind><dep>0.3</dep></entry><entry><ind>0.93</ind><dep>0.3</dep></entry><entry><ind>1</ind><dep>0.61</dep></entry></interpolation><axis><x>0</x><y>0</y><z>1</z></axis></animation>
+<animation>
+ <type>rotate</type>
+ <object-name>nose.arm1.001</object-name>
+ <property>gear/gear[0]/position-norm</property>
+ <interpolation>
+ <entry><ind>0.3</ind><dep>150</dep></entry>
+ <entry><ind>0.8</ind><dep>0</dep></entry>
+ </interpolation>
+ <axis>
+ <x>0</x>
+ <y>-1</y>
+ <z>0</z>
+ </axis>
+ <center>
+ <x-m>-28.2411</x-m>
+ <y-m>0</y-m>
+ <z-m>-2.0813</z-m>
+ </center>
+</animation>
+<animation>
+ <type>rotate</type>
+ <object-name>right.main.door.001</object-name>
+ <object-name>right.strut.up.001</object-name>
+ <object-name>tyres.right.back.001</object-name>
+ <object-name>tyres.right.front.001</object-name>
+ <object-name>right.strut.low.001</object-name>
+ <object-name>right.strut.low.2</object-name>
+ <object-name>right.scissor.up.001</object-name>
+ <object-name>right.scissor.down.001</object-name>
+ <object-name>right.arm1.001</object-name>
+ <object-name>right.arm2.001</object-name>
+ <object-name>right.arm3.001</object-name>
+ <object-name>right.arm4</object-name>
+ <object-name>right.arm5</object-name>
+ <object-name>right.arm6</object-name>
+ <property>gear/gear[2]/position-norm</property>
+ <interpolation>
+ <entry><ind>0.3</ind><dep>81.8</dep></entry>
+ <entry><ind>0.8</ind><dep>0</dep></entry>
+ </interpolation>
+ <center>
+ <x-m>0.4324</x-m>
+ <y-m>5.3736</y-m>
+ <z-m>-0.1759</z-m>
+ </center>
+ <axis>
+ <x>-1</x>
+ <y>0</y>
+ <z>0</z>
+ </axis>
+</animation>
+<animation><type>translate</type><object-name>tyres.right.back.001</object-name><object-name>tyres.right.front.001</object-name><object-name>right.strut.low.001</object-name><object-name>right.strut.low.2</object-name><property>gear/gear[2]/position-norm</property><interpolation><entry><ind>0</ind><dep>0.55</dep></entry><entry><ind>0.93</ind><dep>0.55</dep></entry><entry><ind>1</ind><dep>1.07</dep></entry></interpolation><axis><x>0</x><y>0</y><z>1</z></axis></animation>
+<animation><type>rotate</type><object-name>tyres.right.back.001</object-name><object-name>tyres.right.front.001</object-name><object-name>right.strut.low.001</object-name><property>gear/gear[2]/position-norm</property><interpolation><entry><ind>0.45</ind><dep>0</dep></entry><entry><ind>0.6</ind><dep>-13</dep></entry><entry><ind>0.9</ind><dep>-13</dep></entry><entry><ind>0.96</ind><dep>0</dep></entry></interpolation><center><x-m>0.8621</x-m><y-m>5.3914</y-m><z-m>-4.1557</z-m></center><axis><x>0</x><y>1</y><z>0</z></axis></animation>
+<animation>
+ <type>rotate</type>
+ <object-name>right.main.door.3</object-name>
+ <property>gear/gear[2]/position-norm</property>
+ <interpolation>
+ <entry><ind>0</ind><dep>0</dep></entry>
+ <entry><ind>0.15</ind><dep>90.0</dep></entry>
+ <entry><ind>0.85</ind><dep>90.0</dep></entry>
+ <entry><ind>1</ind><dep>0</dep></entry>
+ </interpolation>
+ <axis>
+ <x1-m>2.6018</x1-m>
+ <y1-m>0.8577</y1-m>
+ <z1-m>-2.1480</z1-m>
+ <x2-m>-0.8718</x2-m>
+ <y2-m>0.8548</y2-m>
+ <z2-m>-2.2245</z2-m>
+ </axis>
+</animation>
+<animation>
+ <type>rotate</type>
+ <object-name>right.main.door.2</object-name>
+ <property>gear/gear[2]/position-norm</property>
+ <interpolation>
+ <entry><ind>0.3</ind><dep>0</dep></entry>
+ <entry><ind>0.7</ind><dep>-100.0</dep></entry>
+ </interpolation>
+ <axis>
+ <x1-m>0.7198</x1-m>
+ <y1-m>5.7919</y1-m>
+ <z1-m>-0.4319</z1-m>
+ <x2-m>0.1890</x2-m>
+ <y2-m>5.7919</y2-m>
+ <z2-m>-0.4913</z2-m>
+ </axis>
+</animation>
+<animation>
+ <type>rotate</type>
+ <object-name>right.arm1.001</object-name>
+ <object-name>right.arm2.001</object-name>
+ <object-name>right.arm5</object-name>
+ <property>gear/gear[2]/position-norm</property>
+ <interpolation>
+ <entry><ind>0.3</ind><dep>60</dep></entry>
+ <entry><ind>0.7</ind><dep>0</dep></entry>
+ </interpolation>
+ <axis>
+ <x1-m>0.5628</x1-m>
+ <y1-m>5.1235</y1-m>
+ <z1-m>-2.0408</z1-m>
+ <x2-m>0.4156</x2-m>
+ <y2-m>5.1741</y2-m>
+ <z2-m>-2.0535</z2-m>
+ </axis>
+</animation>
+<animation>
+ <type>rotate</type>
+ <object-name>right.arm2.001</object-name>
+ <property>gear/gear[2]/position-norm</property>
+ <interpolation>
+ <entry><ind>0.35</ind><dep>-180</dep></entry>
+ <entry><ind>0.8</ind><dep>0</dep></entry>
+ </interpolation>
+ <axis>
+ <x1-m>0.2068</x1-m>
+ <y1-m>4.2673</y1-m>
+ <z1-m>-1.3538</z1-m>
+ <x2-m>0.0619</x2-m>
+ <y2-m>4.3177</y2-m>
+ <z2-m>-1.3618</z2-m>
+ </axis>
+</animation>
+<animation>
+ <type>rotate</type>
+ <object-name>right.arm5</object-name>
+ <property>gear/gear[2]/position-norm</property>
+ <interpolation>
+ <entry><ind>0.3</ind><dep>60</dep></entry>
+ <entry><ind>0.7</ind><dep>0</dep></entry>
+ </interpolation>
+ <axis>
+ <x1-m>0.1479</x1-m>
+ <y1-m>4.1863</y1-m>
+ <z1-m>-1.3409</z1-m>
+ <x2-m>0.0422</x2-m>
+ <y2-m>4.2181</y2-m>
+ <z2-m>-1.3267</z2-m>
+ </axis>
+</animation>
+<animation>
+ <type>rotate</type>
+ <object-name>right.arm3.001</object-name>
+ <object-name>right.arm4</object-name>
+ <object-name>right.arm6</object-name>
+ <property>gear/gear[2]/position-norm</property>
+ <interpolation>
+ <entry><ind>0.3</ind><dep>60</dep></entry>
+ <entry><ind>0.7</ind><dep>0</dep></entry>
+ </interpolation>
+ <axis>
+ <x1-m>0.8334</x1-m>
+ <y1-m>5.1741</y1-m>
+ <z1-m>-2.0535</z1-m>
+ <x2-m>0.6861</x2-m>
+ <y2-m>5.1235</y2-m>
+ <z2-m>-2.0408</z2-m>
+ </axis>
+</animation>
+<animation>
+ <type>rotate</type>
+ <object-name>right.arm4</object-name>
+ <property>gear/gear[2]/position-norm</property>
+ <interpolation>
+ <entry><ind>0.35</ind><dep>-180</dep></entry>
+ <entry><ind>0.8</ind><dep>0</dep></entry>
+ </interpolation>
+ <axis>
+ <x1-m>1.1874</x1-m>
+ <y1-m>4.3187</y1-m>
+ <z1-m>-1.3585</z1-m>
+ <x2-m>1.0420</x2-m>
+ <y2-m>4.2695</y2-m>
+ <z2-m>-1.3510</z2-m>
+ </axis>
+</animation>
+<animation>
+ <type>rotate</type>
+ <object-name>right.arm6</object-name>
+ <property>gear/gear[2]/position-norm</property>
+ <interpolation>
+ <entry><ind>0.3</ind><dep>60</dep></entry>
+ <entry><ind>0.7</ind><dep>0</dep></entry>
+ </interpolation>
+ <axis>
+ <x1-m>1.2110</x1-m>
+ <y1-m>4.2534</y1-m>
+ <z1-m>-1.3188</z1-m>
+ <x2-m>1.1107</x2-m>
+ <y2-m>4.2103</y2-m>
+ <z2-m>-1.3403</z2-m>
+ </axis>
+</animation>
+<animation>
+ <type>rotate</type>
+ <object-name>left.main.door.001</object-name>
+ <object-name>left.strut.up.001</object-name>
+ <object-name>tyres.left.back.001</object-name>
+ <object-name>tyres.left.front.001</object-name>
+ <object-name>left.strut.low.001</object-name>
+ <object-name>left.strut.low.2</object-name>
+ <object-name>left.scissor.up.001</object-name>
+ <object-name>left.scissor.down.001</object-name>
+ <object-name>left.arm1.001</object-name>
+ <object-name>left.arm2.001</object-name>
+ <object-name>left.arm3.001</object-name>
+ <object-name>left.arm4</object-name>
+ <object-name>left.arm5</object-name>
+ <object-name>left.arm6</object-name>
+ <property>gear/gear[1]/position-norm</property>
+ <interpolation>
+ <entry><ind>0.3</ind><dep>81.8</dep></entry>
+ <entry><ind>0.8</ind><dep>0</dep></entry>
+ </interpolation>
+ <center>
+ <x-m>0.4324</x-m>
+ <y-m>-5.3736</y-m>
+ <z-m>-0.1759</z-m>
+ </center>
+ <axis>
+ <x>1</x>
+ <y>0</y>
+ <z>0</z>
+ </axis>
+</animation>
+<animation><type>translate</type><object-name>tyres.left.back.001</object-name><object-name>tyres.left.front.001</object-name><object-name>left.strut.low.001</object-name><object-name>left.strut.low.2</object-name><property>gear/gear[1]/position-norm</property><interpolation><entry><ind>0</ind><dep>0.55</dep></entry><entry><ind>0.93</ind><dep>0.55</dep></entry><entry><ind>1</ind><dep>1.07</dep></entry></interpolation><axis><x>0</x><y>0</y><z>1</z></axis></animation>
+<animation><type>rotate</type><object-name>tyres.left.back.001</object-name><object-name>tyres.left.front.001</object-name><object-name>left.strut.low.001</object-name><property>gear/gear[1]/position-norm</property><interpolation><entry><ind>0.45</ind><dep>0</dep></entry><entry><ind>0.6</ind><dep>-13</dep></entry><entry><ind>0.9</ind><dep>-13</dep></entry><entry><ind>0.96</ind><dep>0</dep></entry></interpolation><center><x-m>0.8621</x-m><y-m>-5.3914</y-m><z-m>-4.1557</z-m></center><axis><x>0</x><y>1</y><z>0</z></axis></animation>
+<animation>
+ <type>rotate</type>
+ <object-name>left.main.door.3</object-name>
+ <property>gear/gear[1]/position-norm</property>
+ <interpolation>
+ <entry><ind>0</ind><dep>0</dep></entry>
+ <entry><ind>0.15</ind><dep>-90.0</dep></entry>
+ <entry><ind>0.85</ind><dep>-90.0</dep></entry>
+ <entry><ind>1</ind><dep>0</dep></entry>
+ </interpolation>
+ <axis>
+ <x1-m>2.6018</x1-m>
+ <y1-m>-0.8577</y1-m>
+ <z1-m>-2.1480</z1-m>
+ <x2-m>-0.8718</x2-m>
+ <y2-m>-0.8548</y2-m>
+ <z2-m>-2.2245</z2-m>
+ </axis>
+</animation>
+<animation>
+ <type>rotate</type>
+ <object-name>left.main.door.2</object-name>
+ <property>gear/gear[1]/position-norm</property>
+ <interpolation>
+ <entry><ind>0.3</ind><dep>0</dep></entry>
+ <entry><ind>0.7</ind><dep>100.0</dep></entry>
+ </interpolation>
+ <axis>
+ <x1-m>0.7198</x1-m>
+ <y1-m>-5.7919</y1-m>
+ <z1-m>-0.4319</z1-m>
+ <x2-m>0.1890</x2-m>
+ <y2-m>-5.7919</y2-m>
+ <z2-m>-0.4913</z2-m>
+ </axis>
+</animation>
+<animation>
+ <type>rotate</type>
+ <object-name>left.arm1.001</object-name>
+ <object-name>left.arm2.001</object-name>
+ <object-name>left.arm5</object-name>
+ <property>gear/gear[1]/position-norm</property>
+ <interpolation>
+ <entry><ind>0.3</ind><dep>-60</dep></entry>
+ <entry><ind>0.7</ind><dep>0</dep></entry>
+ </interpolation>
+ <axis>
+ <x1-m>0.5628</x1-m>
+ <y1-m>-5.1235</y1-m>
+ <z1-m>-2.0408</z1-m>
+ <x2-m>0.4156</x2-m>
+ <y2-m>-5.1741</y2-m>
+ <z2-m>-2.0535</z2-m>
+ </axis>
+</animation>
+<animation>
+ <type>rotate</type>
+ <object-name>left.arm2.001</object-name>
+ <property>gear/gear[1]/position-norm</property>
+ <interpolation>
+ <entry><ind>0.35</ind><dep>180</dep></entry>
+ <entry><ind>0.8</ind><dep>0</dep></entry>
+ </interpolation>
+ <axis>
+ <x1-m>0.2068</x1-m>
+ <y1-m>-4.2673</y1-m>
+ <z1-m>-1.3538</z1-m>
+ <x2-m>0.0619</x2-m>
+ <y2-m>-4.3177</y2-m>
+ <z2-m>-1.3618</z2-m>
+ </axis>
+</animation>
+<animation>
+ <type>rotate</type>
+ <object-name>left.arm5</object-name>
+ <property>gear/gear[1]/position-norm</property>
+ <interpolation>
+ <entry><ind>0.3</ind><dep>-60</dep></entry>
+ <entry><ind>0.7</ind><dep>0</dep></entry>
+ </interpolation>
+ <axis>
+ <x1-m>0.1479</x1-m>
+ <y1-m>-4.1863</y1-m>
+ <z1-m>-1.3409</z1-m>
+ <x2-m>0.0422</x2-m>
+ <y2-m>-4.2181</y2-m>
+ <z2-m>-1.3267</z2-m>
+ </axis>
+</animation>
+<animation>
+ <type>rotate</type>
+ <object-name>left.arm3.001</object-name>
+ <object-name>left.arm4</object-name>
+ <object-name>left.arm6</object-name>
+ <property>gear/gear[1]/position-norm</property>
+ <interpolation>
+ <entry><ind>0.3</ind><dep>-60</dep></entry>
+ <entry><ind>0.7</ind><dep>0</dep></entry>
+ </interpolation>
+ <axis>
+ <x1-m>0.8334</x1-m>
+ <y1-m>-5.1741</y1-m>
+ <z1-m>-2.0535</z1-m>
+ <x2-m>0.6861</x2-m>
+ <y2-m>-5.1235</y2-m>
+ <z2-m>-2.0408</z2-m>
+ </axis>
+</animation>
+<animation>
+ <type>rotate</type>
+ <object-name>left.arm4</object-name>
+ <property>gear/gear[1]/position-norm</property>
+ <interpolation>
+ <entry><ind>0.35</ind><dep>180</dep></entry>
+ <entry><ind>0.8</ind><dep>0</dep></entry>
+ </interpolation>
+ <axis>
+ <x1-m>1.1874</x1-m>
+ <y1-m>-4.3187</y1-m>
+ <z1-m>-1.3585</z1-m>
+ <x2-m>1.0420</x2-m>
+ <y2-m>-4.2695</y2-m>
+ <z2-m>-1.3510</z2-m>
+ </axis>
+</animation>
+<animation>
+ <type>rotate</type>
+ <object-name>left.arm6</object-name>
+ <property>gear/gear[1]/position-norm</property>
+ <interpolation>
+ <entry><ind>0.3</ind><dep>-60</dep></entry>
+ <entry><ind>0.7</ind><dep>0</dep></entry>
+ </interpolation>
+ <axis>
+ <x1-m>1.2110</x1-m>
+ <y1-m>-4.2534</y1-m>
+ <z1-m>-1.3188</z1-m>
+ <x2-m>1.1107</x2-m>
+ <y2-m>-4.2103</y2-m>
+ <z2-m>-1.3403</z2-m>
+ </axis>
+</animation>
+<animation><type>translate</type><object-name>Door_L1</object-name><property>doors/L1</property><interpolation><entry><ind>0</ind><dep>0</dep></entry><entry><ind>.45</ind><dep>.42</dep></entry></interpolation><axis><x>0</x><y>-1</y><z>0</z></axis></animation>
+<animation><type>translate</type><object-name>Door_L1</object-name><property>doors/L1</property><interpolation><entry><ind>.3</ind><dep>0</dep></entry><entry><ind>1</ind><dep>1.48</dep></entry></interpolation><axis><x>-1</x><y>0.2</y><z>0</z></axis></animation>
+<animation><type>translate</type><object-name>Door_L2</object-name><property>doors/L2</property><interpolation><entry><ind>0</ind><dep>0</dep></entry><entry><ind>.45</ind><dep>.42</dep></entry></interpolation><axis><x>0</x><y>-1</y><z>0</z></axis></animation>
+<animation><type>translate</type><object-name>Door_L2</object-name><property>doors/L2</property><interpolation><entry><ind>.3</ind><dep>0</dep></entry><entry><ind>1</ind><dep>1.48</dep></entry></interpolation><axis><x>-1</x><y>0</y><z>0</z></axis></animation>
+<animation><type>translate</type><object-name>Door_L3</object-name><property>doors/L3</property><interpolation><entry><ind>0</ind><dep>0</dep></entry><entry><ind>.45</ind><dep>.42</dep></entry></interpolation><axis><x>0</x><y>-1</y><z>0</z></axis></animation>
+<animation><type>translate</type><object-name>Door_L3</object-name><property>doors/L3</property><interpolation><entry><ind>.3</ind><dep>0</dep></entry><entry><ind>1</ind><dep>1.48</dep></entry></interpolation><axis><x>-1</x><y>0</y><z>0</z></axis></animation>
+<animation><type>translate</type><object-name>Door_L4</object-name><property>doors/L4</property><interpolation><entry><ind>0</ind><dep>0</dep></entry><entry><ind>.45</ind><dep>.42</dep></entry></interpolation><axis><x>0</x><y>-1</y><z>0</z></axis></animation>
+<animation><type>translate</type><object-name>Door_L4</object-name><property>doors/L4</property><interpolation><entry><ind>.3</ind><dep>0</dep></entry><entry><ind>1</ind><dep>1.48</dep></entry></interpolation><axis><x>-1</x><y>-0.1</y><z>0</z></axis></animation>
+<animation><type>translate</type><object-name>Door_R1</object-name><property>doors/R1</property><interpolation><entry><ind>0</ind><dep>0</dep></entry><entry><ind>.45</ind><dep>.42</dep></entry></interpolation><axis><x>0</x><y>1</y><z>0</z></axis></animation>
+<animation><type>translate</type><object-name>Door_R1</object-name><property>doors/R1</property><interpolation><entry><ind>.3</ind><dep>0</dep></entry><entry><ind>1</ind><dep>1.48</dep></entry></interpolation><axis><x>-1</x><y>-0.2</y><z>0</z></axis></animation>
+<animation><type>translate</type><object-name>Door_R2</object-name><property>doors/R2</property><interpolation><entry><ind>0</ind><dep>0</dep></entry><entry><ind>.45</ind><dep>.42</dep></entry></interpolation><axis><x>0</x><y>1</y><z>0</z></axis></animation>
+<animation><type>translate</type><object-name>Door_R2</object-name><property>doors/R2</property><interpolation><entry><ind>.3</ind><dep>0</dep></entry><entry><ind>1</ind><dep>1.48</dep></entry></interpolation><axis><x>-1</x><y>0</y><z>0</z></axis></animation>
+<animation><type>translate</type><object-name>Door_R3</object-name><property>doors/R3</property><interpolation><entry><ind>0</ind><dep>0</dep></entry><entry><ind>.45</ind><dep>.42</dep></entry></interpolation><axis><x>0</x><y>1</y><z>0</z></axis></animation>
+<animation><type>translate</type><object-name>Door_R3</object-name><property>doors/R3</property><interpolation><entry><ind>.3</ind><dep>0</dep></entry><entry><ind>1</ind><dep>1.48</dep></entry></interpolation><axis><x>-1</x><y>0</y><z>0</z></axis></animation>
+<animation><type>translate</type><object-name>Door_R4</object-name><property>doors/R4</property><interpolation><entry><ind>0</ind><dep>0</dep></entry><entry><ind>.45</ind><dep>.42</dep></entry></interpolation><axis><x>0</x><y>1</y><z>0</z></axis></animation>
+<animation><type>translate</type><object-name>Door_R4</object-name><property>doors/R4</property><interpolation><entry><ind>.3</ind><dep>0</dep></entry><entry><ind>1</ind><dep>1.48</dep></entry></interpolation><axis><x>-1</x><y>0.1</y><z>0</z></axis></animation>
+</PropertyList>

@@ -1,0 +1,193 @@
+{
+ "bodies": [
+  {
+   "file": "/work/w4/xml/b752.ac",
+   "xml": [
+    "xml/b752.xml"
+   ]
+  }
+ ],
+ "main": [
+  "752-side.png",
+  "752-door.png"
+ ],
+ "textures": {
+  "752-side.png": null,
+  "752-door.png": null,
+  "752-wing.png": "/work/w4/dev/b752/paint/wing.png",
+  "752-tyre.png": "/work/w4/dev/b752/paint/tyre.png"
+ },
+ "drop": "^$",
+ "doors": {},
+ "cuts": {
+  "L1": {
+   "side": -1,
+   "z": [
+    4.669,
+    5.448
+   ],
+   "y": [
+    4.05,
+    5.865
+   ],
+   "kind": "slide",
+   "r": 0.1,
+   "line": 0,
+   "move": {
+    "out": 0.36,
+    "fwd": 1.02
+   }
+  },
+  "R1": {
+   "side": 1,
+   "z": [
+    4.413,
+    5.203
+   ],
+   "y": [
+    4.05,
+    5.865
+   ],
+   "kind": "slide",
+   "r": 0.1,
+   "line": 0,
+   "move": {
+    "out": 0.36,
+    "fwd": 1.02
+   }
+  },
+  "L2": {
+   "side": -1,
+   "z": [
+    13.612,
+    14.39
+   ],
+   "y": [
+    4.05,
+    5.865
+   ],
+   "kind": "slide",
+   "r": 0.1,
+   "line": 0,
+   "move": {
+    "out": 0.36,
+    "fwd": 1.02
+   }
+  },
+  "R2": {
+   "side": 1,
+   "z": [
+    13.59,
+    14.39
+   ],
+   "y": [
+    4.05,
+    5.865
+   ],
+   "kind": "slide",
+   "r": 0.1,
+   "line": 0,
+   "move": {
+    "out": 0.36,
+    "fwd": 1.02
+   }
+  },
+  "L4": {
+   "side": -1,
+   "z": [
+    37.85,
+    38.657
+   ],
+   "y": [
+    4.05,
+    5.865
+   ],
+   "kind": "slide",
+   "r": 0.1,
+   "line": 0,
+   "move": {
+    "out": 0.36,
+    "fwd": 1.02
+   }
+  },
+  "R4": {
+   "side": 1,
+   "z": [
+    37.845,
+    38.657
+   ],
+   "y": [
+    4.05,
+    5.865
+   ],
+   "kind": "slide",
+   "r": 0.1,
+   "line": 0,
+   "move": {
+    "out": 0.36,
+    "fwd": 1.02
+   }
+  },
+  "C1": {
+   "side": 1,
+   "z": [
+    10.25,
+    11.65
+   ],
+   "y": [
+    2.84,
+    3.92
+   ],
+   "kind": "cargo",
+   "r": 0.12,
+   "move": {
+    "axis": "z",
+    "angle": 112,
+    "pivot": "top"
+   }
+  },
+  "C2": {
+   "side": 1,
+   "z": [
+    31.08,
+    32.48
+   ],
+   "y": [
+    2.8,
+    3.94
+   ],
+   "kind": "cargo",
+   "r": 0.12,
+   "move": {
+    "axis": "z",
+    "angle": 112,
+    "pivot": "top"
+   }
+  }
+ },
+ "cutfrom": "^Hull$",
+ "normals": "xml/b752_normals.npz",
+ "real": [
+  47.32,
+  41.1
+ ],
+ "realHeight": 13.56,
+ "rows": 0.66,
+ "low": {
+  "752-wing.png": 14,
+  "752-tyre.png": 70,
+  "752-door.png": 70
+ },
+ "liveries": {
+  "Default": {
+   "paint": "/work/w4/dev/b752/paint/Default.png"
+  },
+  "UnitedAirlines": {
+   "paint": "/work/w4/dev/b752/paint/UnitedAirlines.png"
+  },
+  "Delta": {
+   "paint": "/work/w4/dev/b752/paint/Delta.png"
+  }
+ },
+ "showUp": "Dr\\d$|^pala"
+}

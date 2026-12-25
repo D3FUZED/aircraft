@@ -1,0 +1,16 @@
+{
+ "bodies": [{"file": "dogsaysmoo/767-300/Models/767-300.ac", "xml": ["dogsaysmoo/767-300/Models/767-300.xml"]}],
+ "main": ["TFL.png"],
+ "textures": {"TFL.png": null, "Wings.png": "dogsaysmoo/767-300/Models/Wings.png"},
+ "doors": {},
+ "real": [54.94, 47.57],
+ "realHeight": 15.85,
+ "rows": 0.5,
+ "asglass": "^Glass_Front",
+ "liveries": {
+  "Default": {"paint": "dogsaysmoo/767-300/Models/template.png"},
+  "Delta": {"paint": "dogsaysmoo/767-300/Models/DAL.png"},
+  "UnitedAirlines": {"paint": "dogsaysmoo/767-300/Models/UAL.png"},
+  "UzbekistanAirways": {"paint": "dogsaysmoo/767-300/Models/template.png", "traffic": "b763", "picture": "flightgear/fgdata/AI/Aircraft/767/Textures/UzbekistanAirways/763-tex.png"}
+ }
+}

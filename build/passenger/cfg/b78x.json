@@ -1,0 +1,309 @@
+{
+ "drop": "(?i)^interior|\\.int$|overlay|handle|hinge|socket|sensor|pitot|static|whisker|wiper|strobe|^light|lights|beacon|lightning|placard|actuator|cables|\\.inner$|seat|^rat|scissor|hyd|antenna\\d|AOA|winglts|turnoff|landlt|lltcover|logolts|navlite|navglass|windows-|tlight|lhfans|rhfans|lhfan$|rhfan$|reversergrid|lhring|rhring|lhinside|rhinside|WingtipFence|cargo\\.aft|cargo\\.fwd|Circle|dorrh|doorrh|doorLF\\.00|EexitX|probe|Spoiler.*Rod|NurbsPath|ULD|fuselage_0|Group20|^Plane$|skid|MLGSlave|MLGTorque|NLGTorque|lhcone0|no0|^eng[12]fan1$",
+ "bodies": [
+  {
+   "file": "/work/w4/dev/b78/787-10.ac",
+   "xml": [
+    "iskenderwang/787-family/Models/animation-common.xml",
+    "iskenderwang/787-family/Models/787-10-GEnx.xml"
+   ]
+  },
+  {
+   "file": "iskenderwang/787-family/Models/GEnx.ac"
+  },
+  {
+   "file": "/work/w4/dev/b78/ducts.ac"
+  }
+ ],
+ "main": [
+  "787-10.png"
+ ],
+ "textures": {
+  "787-10.png": null,
+  "GEnx.png": "iskenderwang/787-family/Models/GEnx.png",
+  "wings.png": "iskenderwang/787-family/Models/wings.png",
+  "landing-gears.png": "/work/w4/dev/b78/landing-gears.png"
+ },
+ "doors": {
+  "C1": {
+   "parts": "^fwdcargodoor",
+   "kind": "cargo",
+   "move": {
+    "axis": "z",
+    "angle": 118,
+    "pivot": "top"
+   }
+  },
+  "C2": {
+   "parts": "^aftcargodoor",
+   "kind": "cargo",
+   "move": {
+    "axis": "z",
+    "angle": 118,
+    "pivot": "top"
+   }
+  },
+  "C3": {
+   "parts": "^bulkcargodoor",
+   "kind": "cargo",
+   "move": {
+    "axis": "z",
+    "angle": -88,
+    "pivot": "top"
+   }
+  }
+ },
+ "cuts": {
+  "L1": {
+   "side": -1,
+   "z": [
+    5.59,
+    6.932
+   ],
+   "y": [
+    4.851,
+    6.866
+   ],
+   "kind": "slide",
+   "r": 0.13,
+   "line": 0,
+   "move": {
+    "out": 0.42,
+    "fwd": 1.5
+   }
+  },
+  "L2": {
+   "side": -1,
+   "z": [
+    20.856,
+    22.198
+   ],
+   "y": [
+    4.851,
+    6.866
+   ],
+   "kind": "slide",
+   "r": 0.13,
+   "line": 0,
+   "move": {
+    "out": 0.42,
+    "fwd": 1.5
+   }
+  },
+  "L3": {
+   "side": -1,
+   "z": [
+    38.07,
+    39.412
+   ],
+   "y": [
+    4.851,
+    6.866
+   ],
+   "kind": "slide",
+   "r": 0.13,
+   "line": 0,
+   "move": {
+    "out": 0.42,
+    "fwd": 1.5
+   }
+  },
+  "L4": {
+   "side": -1,
+   "z": [
+    54.688,
+    56.03
+   ],
+   "y": [
+    4.851,
+    6.866
+   ],
+   "kind": "slide",
+   "r": 0.13,
+   "line": 0,
+   "move": {
+    "out": 0.42,
+    "fwd": 1.5
+   }
+  },
+  "R1": {
+   "side": 1,
+   "z": [
+    5.59,
+    6.932
+   ],
+   "y": [
+    4.851,
+    6.866
+   ],
+   "kind": "slide",
+   "r": 0.13,
+   "line": 0,
+   "move": {
+    "out": 0.42,
+    "fwd": 1.5
+   }
+  },
+  "R2": {
+   "side": 1,
+   "z": [
+    20.856,
+    22.198
+   ],
+   "y": [
+    4.851,
+    6.866
+   ],
+   "kind": "slide",
+   "r": 0.13,
+   "line": 0,
+   "move": {
+    "out": 0.42,
+    "fwd": 1.5
+   }
+  },
+  "R3": {
+   "side": 1,
+   "z": [
+    38.07,
+    39.412
+   ],
+   "y": [
+    4.851,
+    6.866
+   ],
+   "kind": "slide",
+   "r": 0.13,
+   "line": 0,
+   "move": {
+    "out": 0.42,
+    "fwd": 1.5
+   }
+  },
+  "R4": {
+   "side": 1,
+   "z": [
+    54.688,
+    56.03
+   ],
+   "y": [
+    4.851,
+    6.866
+   ],
+   "kind": "slide",
+   "r": 0.13,
+   "line": 0,
+   "move": {
+    "out": 0.42,
+    "fwd": 1.5
+   }
+  }
+ },
+ "cutfrom": "^fuselage$",
+ "bind": [
+  [
+   "gear/gear\\[[12]\\]/compression-norm",
+   "G",
+   [
+    [
+     0,
+     0.333
+    ],
+    [
+     0.07,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  ],
+  [
+   "gear/gear\\[0\\]/compression-norm",
+   "G",
+   [
+    [
+     0,
+     0.0128
+    ],
+    [
+     0.07,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  ]
+ ],
+ "wells": [
+  {
+   "x": [
+    -10.773,
+    -8.053
+   ],
+   "z": [
+    25.172,
+    25.192
+   ],
+   "y": [
+    1.273,
+    3.9930000000000003
+   ],
+   "c": [
+    40,
+    42,
+    45
+   ]
+  },
+  {
+   "x": [
+    8.053,
+    10.773
+   ],
+   "z": [
+    25.172,
+    25.192
+   ],
+   "y": [
+    1.273,
+    3.9930000000000003
+   ],
+   "c": [
+    40,
+    42,
+    45
+   ]
+  }
+ ],
+ "real": [
+  68.28,
+  60.12
+ ],
+ "realHeight": 17.02,
+ "rows": 0.95,
+ "low": {
+  "wings.png": 7,
+  "GEnx.png": 15,
+  "landing-gears.png": 18
+ },
+ "liveries": {
+  "Default": {
+   "paint": "iskenderwang/787-family/Models/787-10.png"
+  },
+  "KLM": {
+   "paint": "/work/originals/iskenderwang/787-family/Models/Liveries-10/GEnx/KLM.png",
+   "tex": {
+    "GEnx.png": "iskenderwang/787-family/Models/Liveries-engines/KLM.png"
+   }
+  },
+  "UnitedAirlines": {
+   "paint": "/work/originals/naviat-dev/fg-liveries/787/Liveries-10/GEnx/UAL-2019.png",
+   "tex": {
+    "GEnx.png": "/work/w4/dev/b78/GEnx_United.png"
+   }
+  }
+ }
+}

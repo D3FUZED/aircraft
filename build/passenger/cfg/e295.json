@@ -1,0 +1,149 @@
+{
+ "bodies": [
+  {
+   "file": "xml/e295.ac",
+   "xml": [
+    "xml/e295.xml"
+   ]
+  }
+ ],
+ "main": [
+  "e295.png"
+ ],
+ "textures": {
+  "wing.png": "/work/w4/dev/own/ejet/wing.png",
+  "door.png": "yv3399/e-jet-family-yv/Models/door.png",
+  "e295.png": null
+ },
+ "doors": {
+  "L1": {
+   "parts": "^door\\.l1(\\.in)?$",
+   "kind": "slide",
+   "xml": [
+    "door-positions/l1/position-norm",
+    1
+   ]
+  },
+  "R1": {
+   "parts": "^door\\.r1(\\.in)?$",
+   "kind": "slide",
+   "xml": [
+    "door-positions/r1/position-norm",
+    1
+   ]
+  },
+  "L2": {
+   "parts": "^door\\.l2(\\.in)?$",
+   "kind": "slide",
+   "xml": [
+    "door-positions/l2/position-norm",
+    1
+   ]
+  },
+  "R2": {
+   "parts": "^door\\.r2(\\.in)?$",
+   "kind": "slide",
+   "xml": [
+    "door-positions/r2/position-norm",
+    1
+   ]
+  }
+ },
+ "real": [
+  41.5,
+  35.12
+ ],
+ "asglass": "^(Windscreen|cylinder(\\.001)?$)",
+ "drop": "(?i)beacon|strobe|nav$|light|contrail|trail",
+ "liveries": {
+  "Default": {
+   "paint": "/work/w4/dev/own/ejet/e295_Default.png"
+  },
+  "KLM": {
+   "paint": "/work/w4/dev/own/ejet/e295_KLM.png"
+  },
+  "Helvetic": {
+   "paint": "/work/w4/dev/own/ejet/e295_Helvetic.png"
+  },
+  "LOT": {
+   "paint": "/work/w4/dev/own/ejet/e295_LOT.png"
+  }
+ },
+ "alias": {
+  "^geardoor\\.f\\.r\\.001$": "geardoor.f.r",
+  "^gear\\.l\\.001$": "tire.l",
+  "^gear\\.r$": "tire.r"
+ },
+ "rows": 0.5,
+ "low": {
+  "door.png": 12
+ },
+ "keep": "^(Windscreen|fuselage(\\.001)?)$",
+ "panesFrom": "^PassengerWindow",
+ "cuts": {
+  "C1": {
+   "side": 1,
+   "z": [
+    7.36,
+    8.48
+   ],
+   "y": [
+    1.41,
+    2.29
+   ],
+   "kind": "cargo",
+   "r": 0.1,
+   "move": {
+    "axis": "z",
+    "angle": 100,
+    "pivot": "top"
+   }
+  },
+  "C2": {
+   "side": 1,
+   "z": [
+    29.97,
+    31.09
+   ],
+   "y": [
+    1.41,
+    2.29
+   ],
+   "kind": "cargo",
+   "r": 0.1,
+   "move": {
+    "axis": "z",
+    "angle": 100,
+    "pivot": "top"
+   }
+  }
+ },
+ "bind": [
+  [
+   "gear\\[[12]\\]/compression-norm",
+   "G",
+   [
+    [
+     0,
+     0
+    ],
+    [
+     0.1,
+     0
+    ],
+    [
+     0.55,
+     0
+    ],
+    [
+     0.8,
+     0.8
+    ],
+    [
+     1,
+     0.8
+    ]
+   ]
+  ]
+ ]
+}

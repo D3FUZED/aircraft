@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<!-- The two fairings "move" 2 mm with the gear. Only purpose: parts that move do not count as covers, so the skin behind their edges is kept and no gap can be seen. -->
+<PropertyList>
+ <animation>
+  <type>translate</type>
+  <object-name>Belly</object-name>
+  <object-name>WingFairing</object-name>
+  <property>gear/gear[0]/position-norm</property>
+  <factor>0.002</factor>
+  <axis><x>0</x><y>0</y><z>1</z></axis>
+ </animation>
+</PropertyList>

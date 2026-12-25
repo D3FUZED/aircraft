@@ -1,0 +1,276 @@
+{
+ "bodies": [
+  {
+   "file": "yv3399/e-jet-family-yv/Models/erj175.ac",
+   "xml": [
+    "yv3399/e-jet-family-yv/Models/E175-Model.xml"
+   ]
+  }
+ ],
+ "main": [
+  "blank175.png",
+  "blank.png"
+ ],
+ "textures": {
+  "blank175.png": null,
+  "wing.png": "/work/w4/dev/own/ejet/wing.png",
+  "door.png": "yv3399/e-jet-family-yv/Models/door.png",
+  "blank.png": null
+ },
+ "doors": {
+  "L1": {
+   "parts": "^door\\.l1(\\.in)?$",
+   "kind": "slide",
+   "xml": [
+    "door-positions/l1/position-norm",
+    1
+   ]
+  },
+  "R1": {
+   "parts": "^door\\.r1(\\.in)?$",
+   "kind": "slide",
+   "xml": [
+    "door-positions/r1/position-norm",
+    1
+   ]
+  },
+  "L2": {
+   "parts": "^door\\.l2(\\.in)?$",
+   "kind": "slide",
+   "xml": [
+    "door-positions/l2/position-norm",
+    1
+   ]
+  },
+  "R2": {
+   "parts": "^door\\.r2(\\.in)?$",
+   "kind": "slide",
+   "xml": [
+    "door-positions/r2/position-norm",
+    1
+   ]
+  }
+ },
+ "real": [
+  31.67,
+  26.0
+ ],
+ "realHeight": 9.86,
+ "asglass": "^(Windscreen|cylinder(\\.00[34])?$)",
+ "drop": "(?i)beacon|strobe|nav$|light|contrail|trail",
+ "liveries": {
+  "Default": {
+   "paint": "/work/w4/dev/own/ejet/e175_Default.png"
+  },
+  "Delta": {
+   "paint": "/work/w4/dev/own/ejet/e175_Delta.png"
+  },
+  "United": {
+   "paint": "/work/w4/dev/own/ejet/e175_United.png"
+  },
+  "AlaskaAirlines": {
+   "paint": "/work/w4/dev/own/ejet/e175_Default.png",
+   "traffic": "e175",
+   "picture": "/work/w4/dev/own/ejet/fg_AlaskaAirlines.png",
+   "clean": {
+    "doors": [
+     [
+      22.1,
+      23.95,
+      2.2,
+      4.75
+     ],
+     [
+      18.9,
+      21.0,
+      1.45,
+      2.75,
+      "thin",
+      1
+     ]
+    ],
+    "band": [
+     3.36,
+     3.81
+    ],
+    "letters": 9.0,
+    "parts": [
+     [
+      5.75,
+      9,
+      1
+     ],
+     [
+      9,
+      22,
+      0
+     ]
+    ],
+    "cockpit": [
+     1.1,
+     3.07,
+     3.2,
+     3.95
+    ],
+    "mend": 1
+   }
+  },
+  "American": {
+   "paint": "/work/w4/dev/own/ejet/e175_Default.png",
+   "traffic": "e175",
+   "picture": "/work/w4/dev/own/ejet/fg_American.png",
+   "clean": {
+    "doors": [
+     [
+      22.1,
+      23.95,
+      2.2,
+      4.75
+     ],
+     [
+      18.9,
+      21.0,
+      1.45,
+      2.75,
+      "thin",
+      1
+     ]
+    ],
+    "band": [
+     3.36,
+     3.81
+    ],
+    "parts": [
+     [
+      5.75,
+      22,
+      1
+     ]
+    ],
+    "cockpit": [
+     1.1,
+     3.07,
+     2.85,
+     3.95
+    ]
+   }
+  },
+  "KLM": {
+   "paint": "/work/w4/dev/own/ejet/e175_Default.png",
+   "traffic": "e175",
+   "picture": "flightgear/fgdata/AI/Aircraft/E70/Textures/KLM/ERJ175-tex.png",
+   "clean": {
+    "doors": [
+     [
+      3.7,
+      5.6,
+      2.2,
+      4.75
+     ],
+     [
+      21.5,
+      24.2,
+      1.7,
+      3.3,
+      "across"
+     ],
+     [
+      22.1,
+      23.95,
+      3.3,
+      4.75
+     ],
+     [
+      6.2,
+      8.75,
+      1.45,
+      2.47,
+      "thin",
+      1
+     ],
+     [
+      18.9,
+      21.0,
+      1.45,
+      2.75,
+      "thin",
+      1
+     ]
+    ],
+    "band": [
+     3.36,
+     3.81
+    ],
+    "parts": [
+     [
+      5.75,
+      22,
+      0
+     ]
+    ],
+    "letters": 12,
+    "white": 1,
+    "cockpit": [
+     1.1,
+     3.07,
+     2.85,
+     3.95
+    ]
+   }
+  },
+  "LOT": {
+   "paint": "/work/w4/dev/own/ejet/e175_LOT.png"
+  },
+  "AirCanada": {
+   "paint": "/work/w4/dev/own/ejet/e175_AirCanada.png"
+  }
+ },
+ "alias": {
+  "^geardoor\\.f\\.r\\.001$": "geardoor.f.r"
+ },
+ "rows": 0.5,
+ "low": {
+  "door.png": 12
+ },
+ "keep": "^cylinder(\\.00[34])?$",
+ "cuts": {
+  "C1": {
+   "side": 1,
+   "z": [
+    6.35,
+    7.45
+   ],
+   "y": [
+    1.5,
+    2.42
+   ],
+   "kind": "cargo",
+   "r": 0.1,
+   "move": {
+    "axis": "z",
+    "angle": 100,
+    "pivot": "top"
+   }
+  },
+  "C2": {
+   "side": 1,
+   "z": [
+    19.35,
+    20.35
+   ],
+   "y": [
+    1.74,
+    2.56
+   ],
+   "kind": "cargo",
+   "r": 0.1,
+   "move": {
+    "axis": "z",
+    "angle": 100,
+    "pivot": "top"
+   }
+  }
+ },
+ "panesFrom": "^cylinder\\.00[34]$",
+ "paneHoles": 1
+}

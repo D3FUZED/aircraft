@@ -1,0 +1,150 @@
+{
+ "rows": 0.5,
+ "bodies": [
+  {
+   "file": "/work/w4/dev/a32x/A321-body.ac",
+   "xml": [
+    "xml/a320.xml"
+   ]
+  },
+  {
+   "file": "/work/w4/dev/a32x/A321-LEAP.ac"
+  }
+ ],
+ "main": [
+  "Fuse-Main.png"
+ ],
+ "textures": {
+  "Fuse-Main.png": null,
+  "engine-leap1a.png": "legoboyvdlp/a320-family-liveries/Liveries/CFM-NEO/2k/CFM-LEAP-white.png",
+  "LandingGears.png": "legoboyvdlp/a320-family/Models/Fuselage/res/LandingGears.png"
+ },
+ "doors": {
+  "L1": {
+   "parts": "^DoorL1",
+   "kind": "slide",
+   "move": {
+    "out": 0.42,
+    "fwd": 1.12
+   }
+  },
+  "R1": {
+   "parts": "^DoorR1",
+   "kind": "slide",
+   "move": {
+    "out": 0.42,
+    "fwd": 1.12
+   }
+  },
+  "L2": {
+   "parts": "^DoorL4",
+   "kind": "slide",
+   "move": {
+    "out": 0.42,
+    "fwd": 1.12
+   }
+  },
+  "R2": {
+   "parts": "^DoorR4",
+   "kind": "slide",
+   "move": {
+    "out": 0.42,
+    "fwd": 1.12
+   }
+  },
+  "C1": {
+   "parts": "^Cargo1",
+   "kind": "cargo",
+   "move": {
+    "axis": "z",
+    "angle": 118,
+    "pivot": "top"
+   }
+  },
+  "C2": {
+   "parts": "^Cargo2",
+   "kind": "cargo",
+   "move": {
+    "axis": "z",
+    "angle": 118,
+    "pivot": "top"
+   }
+  }
+ },
+ "real": [
+  44.51,
+  35.8
+ ],
+ "asglass": "^Windsheild",
+ "realHeight": 11.76,
+ "drop": "(?i)^interior|\\.int$|overlay|handle|hinge|socket|sensor|pitot|static|whisker|wiper|strobe|^light|lights|beacon|lightning|placard|actuator|cables|^(?!Engine|Reverser).*\\.inner$|seat|^rat|scissor|hyd|antenna\\d|AOA|winglts|turnoff|landlt|lltcover|logolts|navlite|navglass|windows-|tlight|lhfans|rhfans|lhfan$|rhfan$|enginecore|reversergrid|lhring|rhring|lhinside|rhinside|WingtipFence|cargo\\.aft|cargo\\.fwd|Circle|dorrh|doorrh|doorLF\\.00|EexitX|probe|Spoiler.*Rod|NurbsPath|ULD|fuselage_0|Group20|^Plane$|skid|MLGSlave|MLGTorque|NLGTorque|lhcone0|no0",
+ "cut": [
+  [
+   -40,
+   -9.5,
+   -8.75,
+   2.6,
+   2.66,
+   40
+  ],
+  [
+   -44.27,
+   -13.77,
+   -8.75,
+   2.6,
+   5.33,
+   42.67
+  ]
+ ],
+ "liveries": {
+  "Default": {
+   "paint": "/work/w4/dev/a32x/paint/a21n/Default.png"
+  },
+  "UzbekistanAirways": {
+   "paint": "/work/w4/dev/a32x/paint/a21n/UzbekistanAirways.png",
+   "cowl": [
+    0,
+    150,
+    215
+   ]
+  },
+  "Delta": {
+   "paint": "/work/w4/dev/a32x/paint/a21n/Delta.png",
+   "cowl": [
+    0,
+    45,
+    98
+   ]
+  },
+  "AmericanAirlines": {
+   "paint": "/work/w4/dev/a32x/paint/a21n/AmericanAirlines.png"
+  },
+  "JetBlue": {
+   "paint": "/work/w4/dev/a32x/paint/a21n/JetBlue.png",
+   "cowl": [
+    0,
+    51,
+    110
+   ]
+  },
+  "EasyJet": {
+   "paint": "/work/w4/dev/a32x/paint/a21n/EasyJet.png",
+   "cowl": [
+    245,
+    100,
+    0
+   ]
+  },
+  "Turkish": {
+   "paint": "/work/w4/dev/a32x/paint/a21n/Turkish.png"
+  },
+  "Aeroflot": {
+   "paint": "/work/w4/dev/a32x/paint/a21n/Aeroflot.png",
+   "cowl": [
+    14,
+    30,
+    84
+   ]
+  }
+ }
+}

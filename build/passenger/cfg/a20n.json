@@ -1,0 +1,125 @@
+{
+ "rows": 0.5,
+ "bodies": [
+  {
+   "file": "legoboyvdlp/a320-family/Models/Fuselage/res/A320-216.ac",
+   "xml": [
+    "legoboyvdlp/a320-family/Models/Fuselage/fuselage.xml"
+   ]
+  },
+  {
+   "file": "legoboyvdlp/a320-family/Models/Fuselage/res/CFMLEAP1A.ac"
+  }
+ ],
+ "main": [
+  "Fuse-Main.png"
+ ],
+ "textures": {
+  "Fuse-Main.png": null,
+  "engine-leap1a.png": "legoboyvdlp/a320-family-liveries/Liveries/CFM-NEO/2k/CFM-LEAP-white.png",
+  "LandingGears.png": "legoboyvdlp/a320-family/Models/Fuselage/res/LandingGears.png"
+ },
+ "doors": {
+  "L1": {
+   "parts": "^DoorL1",
+   "kind": "slide",
+   "move": {
+    "out": 0.42,
+    "fwd": 1.12
+   }
+  },
+  "R1": {
+   "parts": "^DoorR1",
+   "kind": "slide",
+   "move": {
+    "out": 0.42,
+    "fwd": 1.12
+   }
+  },
+  "L2": {
+   "parts": "^DoorL4",
+   "kind": "slide",
+   "move": {
+    "out": 0.42,
+    "fwd": 1.12
+   }
+  },
+  "R2": {
+   "parts": "^DoorR4",
+   "kind": "slide",
+   "move": {
+    "out": 0.42,
+    "fwd": 1.12
+   }
+  },
+  "C1": {
+   "parts": "^Cargo1",
+   "kind": "cargo",
+   "move": {
+    "axis": "z",
+    "angle": 118,
+    "pivot": "top"
+   }
+  },
+  "C2": {
+   "parts": "^Cargo2",
+   "kind": "cargo",
+   "move": {
+    "axis": "z",
+    "angle": 118,
+    "pivot": "top"
+   }
+  }
+ },
+ "real": [
+  37.57,
+  35.8
+ ],
+ "liveries": {
+  "Default": {
+   "paint": "legoboyvdlp/a320-family-liveries/Liveries/PW-NEO/4k/KZR-fuselage.png",
+   "traffic": "a320",
+   "picture": "flightgear/fgdata/AI/Aircraft/A320/Textures/Default/A320-tex.png"
+  },
+  "EasyJet": {
+   "paint": "legoboyvdlp/a320-family-liveries/Liveries/CFM/4k/EZY-fuselage.png"
+  },
+  "BritishAirways": {
+   "paint": "legoboyvdlp/a320-family-liveries/Liveries/CFM-NEO/4k/BAW-fuselage.png",
+   "tex": {
+    "engine-leap1a.png": "legoboyvdlp/a320-family-liveries/Liveries/CFM-NEO/2k/BAW-engine.png"
+   }
+  },
+  "SAS": {
+   "paint": "legoboyvdlp/a320-family-liveries/Liveries/CFM-NEO/4k/SAS-fuselage.png",
+   "tex": {
+    "engine-leap1a.png": "legoboyvdlp/a320-family-liveries/Liveries/CFM-NEO/2k/SAS-engine.png"
+   }
+  },
+  "TAP": {
+   "paint": "legoboyvdlp/a320-family-liveries/Liveries/CFM-NEO/4k/TAP-fuselage.png"
+  },
+  "Lufthansa": {
+   "paint": "legoboyvdlp/a320-family-liveries/Liveries/PW-NEO/4k/DLH-fuselage.png"
+  },
+  "Volaris": {
+   "paint": "legoboyvdlp/a320-family-liveries/Liveries/PW-NEO/4k/VOI-fuselage.png"
+  },
+  "UzbekistanAirways": {
+   "paint": "legoboyvdlp/a320-family-liveries/Liveries/PW-NEO/4k/KZR-fuselage.png",
+   "traffic": "a320",
+   "picture": "flightgear/fgdata/AI/Aircraft/A320/Textures/UzbekistanAirways/A320-tex.png",
+   "cowl": [
+    0,
+    150,
+    215
+   ]
+  },
+  "AirAstana": {
+   "paint": "legoboyvdlp/a320-family-liveries/Liveries/PW-NEO/4k/KZR-fuselage.png"
+  }
+ },
+ "asglass": "^Windsheild",
+ "realHeight": 11.76,
+ "drop": "(?i)^interior|\\.int$|overlay|handle|hinge|socket|sensor|pitot|static|whisker|wiper|strobe|^light|lights|beacon|lightning|placard|actuator|cables|^(?!Engine).*\\.inner$|seat|^rat|scissor|hyd|antenna\\d|AOA|winglts|turnoff|landlt|lltcover|logolts|navlite|navglass|windows-|tlight|lhfans|rhfans|lhfan$|rhfan$|enginecore|reversergrid|lhring|rhring|lhinside|rhinside|WingtipFence|cargo\\.aft|cargo\\.fwd|Circle|dorrh|doorrh|doorLF\\.00|EexitX|probe|Spoiler.*Rod|NurbsPath|ULD|fuselage_0|Group20|^Plane$|skid|MLGSlave|MLGTorque|NLGTorque|lhcone0|no0"
+}

@@ -1,0 +1,7 @@
+const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path'); const root='../p4'; const mime={'.html':'text/html','.js':'text/javascript','.json':'application/json','.webp':'image/webp'};
+const srv=http.createServer((q,s)=>{let f=q.url.split('?')[0]; if(f=='/')f='/index.html'; fs.readFile(path.join(root,path.join('/',f)),(e,d)=>{if(e){s.writeHead(404);return s.end()} s.writeHead(200,{'content-type':mime[path.extname(f)]||'application/octet-stream'}); s.end(d)})});
+const W=ms=>new Promise(r=>setTimeout(r,ms));
+(async()=>{ await new Promise(r=>srv.listen(0,r)); const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']}); const p=await b.newPage({viewport:{width:1440,height:900}}); p.on('pageerror',e=>console.log('PE',e.message));
+await p.goto(`http://localhost:${srv.address().port}/`); await p.waitForFunction('window.__test&&document.querySelector("#load").hidden'); await W(1500);
+await p.click('#swing'); await W(4000); console.log(await p.evaluate(()=>[JSON.stringify(__test.ajar),document.querySelector('#ajar').value,document.querySelector('#stat').innerText])); await p.screenshot({path:'shots/d1.png'}); await p.selectOption('#type','a359'); await W(8000); console.log(await p.evaluate(()=>[JSON.stringify(__test.ajar),document.querySelector('#stat').innerText])); await p.screenshot({path:'shots/d2.png'});
+await b.close(); srv.close(); })();

@@ -1,0 +1,292 @@
+{
+ "bodies": [
+  {
+   "file": "/work/w4/dev/b77w/300.ac",
+   "xml": [
+    "xml/b77w.xml"
+   ]
+  }
+ ],
+ "main": [
+  "skin.png",
+  "body.png"
+ ],
+ "textures": {
+  "skin.png": null,
+  "body.png": null,
+  "AFR2.png": "/work/w4/dev/b77w/tex/AFR2.png",
+  "AFR5.png": "franck-vmd/boeing-777-flightgear/777-VMD/Models/Liveries-300ER/AFR5.png",
+  "AFR6.png": "/work/w4/dev/b77w/tex/AFR6.png",
+  "AFR7.png": "franck-vmd/boeing-777-flightgear/777-VMD/Models/Liveries-300ER/AFR7.png",
+  "AFR9.png": "franck-vmd/boeing-777-flightgear/777-VMD/Models/Liveries-300ER/AFR9.png"
+ },
+ "drop": "^cabinpane$",
+ "gear": "^(Frt|FUd|FLd|[LR](gear|lock|lbrace|Udamper|Bdamper|strut|axle|ramdoor|wing\\.gear|main\\.gear|[FR]door)|[LR]Hwheel)",
+ "glass": "^cockpitglass",
+ "metal": "$^",
+ "dark": "$^",
+ "rows": 0.8,
+ "real": [
+  73.86,
+  64.8
+ ],
+ "realHeight": 18.5,
+ "doors": {},
+ "liveries": {
+  "Default": {
+   "paint": "/work/w4/dev/b77w/paint300/Default.png"
+  },
+  "AirFrance": {
+   "paint": "/work/w4/dev/b77w/paint300/AirFrance.png"
+  },
+  "KLM": {
+   "paint": "/work/w4/dev/b77w/paint300/KLM.png"
+  },
+  "BritishAirways": {
+   "paint": "/work/w4/dev/b77w/paint300/BritishAirways.png"
+  },
+  "UnitedAirlines": {
+   "paint": "/work/w4/dev/b77w/paint300/UnitedAirlines.png"
+  },
+  "Turkish": {
+   "paint": "/work/w4/dev/b77w/paint300/Turkish.png"
+  },
+  "Emirates": {
+   "paint": "/work/w4/dev/b77w/paint300/Emirates.png"
+  },
+  "Aeroflot": {
+   "paint": "/work/w4/dev/b77w/paint300/Aeroflot.png"
+  }
+ },
+ "cuts": {
+  "L1": {
+   "side": -1,
+   "z": [
+    6.26,
+    7.34
+   ],
+   "y": [
+    5.3,
+    7.4
+   ],
+   "kind": "slide",
+   "r": 0.15,
+   "move": {
+    "out": 0.45,
+    "fwd": 1.3
+   }
+  },
+  "R1": {
+   "side": 1,
+   "z": [
+    6.26,
+    7.34
+   ],
+   "y": [
+    5.3,
+    7.4
+   ],
+   "kind": "slide",
+   "r": 0.15,
+   "move": {
+    "out": 0.45,
+    "fwd": 1.3
+   }
+  },
+  "L2": {
+   "side": -1,
+   "z": [
+    16.56,
+    17.64
+   ],
+   "y": [
+    5.3,
+    7.4
+   ],
+   "kind": "slide",
+   "r": 0.15,
+   "move": {
+    "out": 0.45,
+    "fwd": 1.3
+   }
+  },
+  "R2": {
+   "side": 1,
+   "z": [
+    16.56,
+    17.64
+   ],
+   "y": [
+    5.3,
+    7.4
+   ],
+   "kind": "slide",
+   "r": 0.15,
+   "move": {
+    "out": 0.45,
+    "fwd": 1.3
+   }
+  },
+  "L3": {
+   "side": -1,
+   "z": [
+    32.14,
+    33.22
+   ],
+   "y": [
+    5.3,
+    7.4
+   ],
+   "kind": "slide",
+   "r": 0.15,
+   "move": {
+    "out": 0.45,
+    "fwd": 1.3
+   }
+  },
+  "R3": {
+   "side": 1,
+   "z": [
+    32.14,
+    33.22
+   ],
+   "y": [
+    5.3,
+    7.4
+   ],
+   "kind": "slide",
+   "r": 0.15,
+   "move": {
+    "out": 0.45,
+    "fwd": 1.3
+   }
+  },
+  "L4": {
+   "side": -1,
+   "z": [
+    46.04,
+    47.12
+   ],
+   "y": [
+    5.3,
+    7.4
+   ],
+   "kind": "slide",
+   "r": 0.15,
+   "move": {
+    "out": 0.45,
+    "fwd": 1.3
+   }
+  },
+  "R4": {
+   "side": 1,
+   "z": [
+    46.04,
+    47.12
+   ],
+   "y": [
+    5.3,
+    7.4
+   ],
+   "kind": "slide",
+   "r": 0.15,
+   "move": {
+    "out": 0.45,
+    "fwd": 1.3
+   }
+  },
+  "L5": {
+   "side": -1,
+   "z": [
+    59.1,
+    60.18
+   ],
+   "y": [
+    5.3,
+    7.4
+   ],
+   "kind": "slide",
+   "r": 0.15,
+   "move": {
+    "out": 0.45,
+    "fwd": 1.3
+   }
+  },
+  "R5": {
+   "side": 1,
+   "z": [
+    59.1,
+    60.18
+   ],
+   "y": [
+    5.3,
+    7.4
+   ],
+   "kind": "slide",
+   "r": 0.15,
+   "move": {
+    "out": 0.45,
+    "fwd": 1.3
+   }
+  },
+  "C1": {
+   "side": 1,
+   "z": [
+    10.45,
+    13.2
+   ],
+   "y": [
+    3.272,
+    5.252
+   ],
+   "kind": "cargo",
+   "r": 0.1,
+   "move": {
+    "axis": "z",
+    "angle": 118,
+    "pivot": "top"
+   }
+  },
+  "C2": {
+   "side": 1,
+   "z": [
+    50.4,
+    53.2
+   ],
+   "y": [
+    3.272,
+    5.252
+   ],
+   "kind": "cargo",
+   "r": 0.1,
+   "move": {
+    "axis": "z",
+    "angle": 118,
+    "pivot": "top"
+   }
+  },
+  "C3": {
+   "side": 1,
+   "z": [
+    55.96,
+    56.94
+   ],
+   "y": [
+    3.292,
+    4.472
+   ],
+   "kind": "cargo",
+   "r": 0.1,
+   "move": {
+    "axis": "z",
+    "angle": 118,
+    "pivot": "top"
+   }
+  }
+ },
+ "cutfrom": "^skin",
+ "showUp": "(?i)door|gear1",
+ "low": {
+  "skin.png": 34
+ }
+}

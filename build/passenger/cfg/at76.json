@@ -1,0 +1,107 @@
+{
+ "bodies": [
+  {
+   "file": "/work/w4/xml/at76.ac",
+   "xml": [
+    "dogsaysmoo/atr-72-500/Models/ATR-72-500.xml",
+    "xml/at76.xml"
+   ]
+  },
+  {
+   "file": "dogsaysmoo/atr-72-500/Models/ATR-72-500-engine.ac",
+   "offset": [
+    -4.827,
+    -0.61,
+    3.86
+   ]
+  },
+  {
+   "file": "dogsaysmoo/atr-72-500/Models/ATR-72-500-engine.ac",
+   "offset": [
+    -4.827,
+    -0.61,
+    -3.86
+   ]
+  }
+ ],
+ "main": [
+  "EXK.png"
+ ],
+ "textures": {
+  "EXK.png": null,
+  "wheel.png": "dogsaysmoo/atr-72-500/Models/wheel.png"
+ },
+ "skip": "^Prop(Blur\\d|Blades4)$",
+ "drop": "(?i)strobe|beacon",
+ "bind": [
+  [
+   "gear\\[[12]\\]/compression-norm",
+   "G",
+   [
+    [
+     0,
+     0.001
+    ],
+    [
+     0.06,
+     0.001
+    ],
+    [
+     0.2,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  ]
+ ],
+ "doors": {
+  "L1": {
+   "parts": "^(LeftPAXDoor|LeftPAXDoorInt|Stairs|StairHandles)$",
+   "kind": "stairs",
+   "ch": "L",
+   "xml": [
+    "door-positions/pax-left/position-norm",
+    0.97
+   ]
+  },
+  "R1": {
+   "parts": "^RightPAXDoor(Int)?$",
+   "kind": "swing",
+   "ch": "R",
+   "xml": [
+    "door-positions/pax-right/position-norm",
+    1
+   ]
+  },
+  "C1": {
+   "parts": "^CargoDoor(Int)?$",
+   "kind": "cargo",
+   "ch": "C",
+   "xml": [
+    "door-positions/cargo/position-norm",
+    1
+   ]
+  }
+ },
+ "real": [
+  27.17,
+  27.05
+ ],
+ "panesFrom": "^Windows$",
+ "rows": 0.62,
+ "low": {
+  "wheel.png": 5
+ },
+ "liveries": {
+  "Default": {
+   "paint": "/work/w4/dev/at76/Default.png"
+  },
+  "UTair": {
+   "paint": "/work/w4/dev/at76/UTair.png"
+  }
+ },
+ "showUp": "(?i)door|^Belly$|^WingFairing$"
+}

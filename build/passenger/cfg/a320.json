@@ -1,0 +1,176 @@
+{
+ "rows": 0.5,
+ "bodies": [
+  {
+   "file": "/work/w4/dev/a32x/A320-body.ac",
+   "xml": [
+    "xml/a320.xml"
+   ]
+  },
+  {
+   "file": "legoboyvdlp/a320-family/Models/Fuselage/res/CFM56.ac"
+  }
+ ],
+ "main": [
+  "Fuse-Main.png"
+ ],
+ "textures": {
+  "Fuse-Main.png": null,
+  "engine-CFM56.png": "legoboyvdlp/a320-family-liveries/Liveries/CFM/2k/CFM56-white.png",
+  "LandingGears.png": "legoboyvdlp/a320-family/Models/Fuselage/res/LandingGears.png"
+ },
+ "doors": {
+  "L1": {
+   "parts": "^DoorL1",
+   "kind": "slide",
+   "move": {
+    "out": 0.42,
+    "fwd": 1.12
+   }
+  },
+  "R1": {
+   "parts": "^DoorR1",
+   "kind": "slide",
+   "move": {
+    "out": 0.42,
+    "fwd": 1.12
+   }
+  },
+  "L2": {
+   "parts": "^DoorL4",
+   "kind": "slide",
+   "move": {
+    "out": 0.42,
+    "fwd": 1.12
+   }
+  },
+  "R2": {
+   "parts": "^DoorR4",
+   "kind": "slide",
+   "move": {
+    "out": 0.42,
+    "fwd": 1.12
+   }
+  },
+  "C1": {
+   "parts": "^Cargo1",
+   "kind": "cargo",
+   "move": {
+    "axis": "z",
+    "angle": 118,
+    "pivot": "top"
+   }
+  },
+  "C2": {
+   "parts": "^Cargo2",
+   "kind": "cargo",
+   "move": {
+    "axis": "z",
+    "angle": 118,
+    "pivot": "top"
+   }
+  }
+ },
+ "real": [
+  37.57,
+  34.1
+ ],
+ "asglass": "^Windsheild",
+ "realHeight": 11.76,
+ "drop": "(?i)^interior|\\.int$|overlay|handle|hinge|socket|sensor|pitot|static|whisker|wiper|strobe|^light|lights|beacon|lightning|placard|actuator|cables|^(?!Engine|Reverser).*\\.inner$|seat|^rat|scissor|hyd|antenna\\d|AOA|winglts|turnoff|landlt|lltcover|logolts|navlite|navglass|windows-|tlight|lhfans|rhfans|lhfan$|rhfan$|enginecore|reversergrid|lhring|rhring|lhinside|rhinside|^Sharklet|cargo\\.aft|cargo\\.fwd|Circle|dorrh|doorrh|doorLF\\.00|EexitX|probe|Spoiler.*Rod|NurbsPath|ULD|fuselage_0|Group20|^Plane$|skid|MLGSlave|MLGTorque|NLGTorque|lhcone0|no0",
+ "liveries": {
+  "Default": {
+   "paint": "/work/w4/dev/a32x/paint/a320/Default.png"
+  },
+  "AirFrance": {
+   "paint": "/work/w4/dev/a32x/paint/a320/AirFrance.png",
+   "tex": {
+    "engine-CFM56.png": "legoboyvdlp/a320-family-liveries/Liveries/CFM/2k/AFR-engine.png"
+   }
+  },
+  "BritishAirways": {
+   "paint": "/work/w4/dev/a32x/paint/a320/BritishAirways.png",
+   "tex": {
+    "engine-CFM56.png": "/work/w4/dev/a32x/paint/engine/BritishAirways.png"
+   }
+  },
+  "Delta": {
+   "paint": "/work/w4/dev/a32x/paint/a320/Delta.png",
+   "tex": {
+    "engine-CFM56.png": "legoboyvdlp/a320-family-liveries/Liveries/CFM/2k/DAL-engine.png"
+   }
+  },
+  "EasyJet": {
+   "paint": "/work/w4/dev/a32x/paint/a320/EasyJet.png",
+   "tex": {
+    "engine-CFM56.png": "legoboyvdlp/a320-family-liveries/Liveries/CFM/2k/EZY-engine.png"
+   }
+  },
+  "JetBlue": {
+   "paint": "/work/w4/dev/a32x/paint/a320/JetBlue.png",
+   "tex": {
+    "engine-CFM56.png": "/work/w4/dev/a32x/paint/engine/JetBlue.png"
+   }
+  },
+  "Lufthansa": {
+   "paint": "/work/w4/dev/a32x/paint/a320/Lufthansa.png"
+  },
+  "Siberian": {
+   "paint": "/work/w4/dev/a32x/paint/a320/Siberian.png",
+   "tex": {
+    "engine-CFM56.png": "legoboyvdlp/a320-family-liveries/Liveries/CFM/2k/SBI-engine.png"
+   }
+  },
+  "UnitedAirlines": {
+   "paint": "/work/w4/dev/a32x/paint/a320/UnitedAirlines.png",
+   "tex": {
+    "engine-CFM56.png": "/work/w4/dev/a32x/paint/engine/UnitedAirlines.png"
+   }
+  },
+  "UralAirlines": {
+   "paint": "/work/w4/dev/a32x/paint/a320/UralAirlines.png"
+  },
+  "UzbekistanAirways": {
+   "paint": "/work/w4/dev/a32x/paint/a320/UzbekistanAirways.png",
+   "tex": {
+    "engine-CFM56.png": "/work/w4/dev/a32x/paint/engine/UzbekistanAirways.png"
+   }
+  },
+  "Vueling": {
+   "paint": "/work/w4/dev/a32x/paint/a320/Vueling.png",
+   "tex": {
+    "engine-CFM56.png": "/work/w4/dev/a32x/paint/engine/Vueling.png"
+   }
+  },
+  "American": {
+   "paint": "/work/w4/dev/a32x/paint/a320/American.png",
+   "tex": {
+    "engine-CFM56.png": "legoboyvdlp/a320-family-liveries/Liveries/CFM/2k/AAL-engine.png"
+   }
+  },
+  "AirCanada": {
+   "paint": "/work/w4/dev/a32x/paint/a320/AirCanada.png",
+   "tex": {
+    "engine-CFM56.png": "legoboyvdlp/a320-family-liveries/Liveries/CFM/2k/ACA-engine.png"
+   }
+  },
+  "Eurowings": {
+   "paint": "/work/w4/dev/a32x/paint/a320/Eurowings.png",
+   "tex": {
+    "engine-CFM56.png": "legoboyvdlp/a320-family-liveries/Liveries/CFM/2k/EWE-engine.png"
+   }
+  },
+  "AerLingus": {
+   "paint": "/work/w4/dev/a32x/paint/a320/AerLingus.png",
+   "tex": {
+    "engine-CFM56.png": "legoboyvdlp/a320-family-liveries/Liveries/CFM/2k/EIN-engine.png"
+   }
+  },
+  "Finnair": {
+   "paint": "/work/w4/dev/a32x/paint/a320/Finnair.png"
+  },
+  "TAP": {
+   "paint": "/work/w4/dev/a32x/paint/a320/TAP.png"
+  }
+ }
+}

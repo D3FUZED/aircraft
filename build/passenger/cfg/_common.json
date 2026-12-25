@@ -1,0 +1,27 @@
+{
+ "root": "/work/originals/",
+ "texColours": {
+  "black.png": [
+   30,
+   30,
+   32
+  ],
+  "grey.png": [
+   150,
+   152,
+   155
+  ],
+  "Window.png": [
+   30,
+   38,
+   46
+  ]
+ },
+ "default": {
+  "drop": "(?i)^interior|\\.int$|overlay|handle|hinge|socket|sensor|pitot|static|whisker|wiper|strobe|^light|lights|beacon|lightning|placard|actuator|cables|\\.inner$|seat|^rat|scissor|hyd|antenna\\d|AOA|winglts|turnoff|landlt|lltcover|logolts|navlite|navglass|windows-|tlight|lhfans|rhfans|lhfan$|rhfan$|enginecore|reversergrid|lhring|rhring|lhinside|rhinside|WingtipFence|cargo\\.aft|cargo\\.fwd|Circle|dorrh|doorrh|doorLF\\.00|EexitX|probe|Spoiler.*Rod|NurbsPath|ULD|fuselage_0|Group20|^Plane$|skid|MLGSlave|MLGTorque|NLGTorque|lhcone0|no0",
+  "gear": "(?i)gear(?!ib)|wheel|tire|bearing|mlg|nlg|^mg|lhmgd|rhmgd|strut|nosedoor|fdoor|ibdoor|obdoor|steercyl|nlink|lhgd|rhgd|collar|sidestay|lockstay|ngdoor|RGear|NGear|^ngww|lhww|rhww",
+  "glass": "(?i)window|windsh|glass",
+  "metal": "(?i)chrome|slat|ible|oble|vstable|apuexht|tailpipe|exhaust|lead2",
+  "dark": "(?i)engcore|tailpipe|apu\\.intake|bay"
+ }
+}

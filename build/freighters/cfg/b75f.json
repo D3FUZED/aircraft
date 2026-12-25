@@ -1,0 +1,180 @@
+{
+ "bodies": [
+  {
+   "file": "/work/w4/xml/b752.ac",
+   "xml": [
+    "xml/b752.xml"
+   ]
+  }
+ ],
+ "main": [
+  "752-side.png",
+  "752-door.png"
+ ],
+ "textures": {
+  "752-side.png": null,
+  "752-door.png": null,
+  "752-wing.png": "/work/w4/dev/b75f/paint/wing.png",
+  "752-tyre.png": "/work/w4/dev/b75f/paint/tyre.png"
+ },
+ "drop": "^$",
+ "doors": {},
+ "cuts": {
+  "L1": {
+   "side": -1,
+   "z": [
+    4.669,
+    5.448
+   ],
+   "y": [
+    4.05,
+    5.865
+   ],
+   "kind": "slide",
+   "r": 0.1,
+   "line": 1,
+   "move": {
+    "out": 0.36,
+    "fwd": 1.02
+   }
+  },
+  "R1": {
+   "side": 1,
+   "z": [
+    4.413,
+    5.203
+   ],
+   "y": [
+    4.05,
+    5.865
+   ],
+   "kind": "slide",
+   "r": 0.1,
+   "line": 1,
+   "move": {
+    "out": 0.36,
+    "fwd": 1.02
+   }
+  },
+  "C1": {
+   "side": 1,
+   "z": [
+    10.25,
+    11.65
+   ],
+   "y": [
+    2.84,
+    3.92
+   ],
+   "kind": "cargo",
+   "r": 0.12,
+   "move": {
+    "axis": "z",
+    "angle": 112,
+    "pivot": "top"
+   }
+  },
+  "C2": {
+   "side": 1,
+   "z": [
+    31.08,
+    32.48
+   ],
+   "y": [
+    2.8,
+    3.94
+   ],
+   "kind": "cargo",
+   "r": 0.12,
+   "move": {
+    "axis": "z",
+    "angle": 112,
+    "pivot": "top"
+   }
+  },
+  "M1": {
+   "side": -1,
+   "z": [
+    8.2,
+    11.6
+   ],
+   "y": [
+    3.98,
+    6.16
+   ],
+   "kind": "main",
+   "r": 0.12,
+   "line": 1,
+   "move": {
+    "axis": "z",
+    "angle": 145
+   },
+   "deck": {
+    "z": [
+     6.7,
+     36.0
+    ],
+    "w": [
+     [
+      1.72,
+      3.98
+     ],
+     [
+      1.72,
+      4.95
+     ],
+     [
+      1.58,
+      5.4
+     ],
+     [
+      1.42,
+      5.7
+     ],
+     [
+      1.24,
+      5.92
+     ],
+     [
+      0.98,
+      6.15
+     ]
+    ],
+    "tracks": [
+     -1.5,
+     -1.0,
+     -0.4,
+     0.4,
+     1.0,
+     1.5
+    ]
+   }
+  }
+ },
+ "cutfrom": "^Hull$",
+ "normals": "xml/b752_normals.npz",
+ "real": [
+  47.32,
+  38.05
+ ],
+ "realHeight": 13.56,
+ "rows": 0.66,
+ "low": {
+  "752-wing.png": 14,
+  "752-tyre.png": 70,
+  "752-door.png": 70
+ },
+ "liveries": {
+  "FedEx": {
+   "paint": "/work/w4/dev/b75f/paint/FedEx.png"
+  },
+  "UPS": {
+   "paint": "/work/w4/dev/b75f/paint/UPS.png"
+  },
+  "DHL": {
+   "paint": "/work/w4/dev/b75f/paint/DHL.png"
+  }
+ },
+ "showUp": "Dr\\d$|^pala",
+ "skip": "^Winglets$"
+}
