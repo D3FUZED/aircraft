@@ -62,7 +62,8 @@
    "paint": "/work/w4/dev/own/ejet/e190_Default.png"
   },
   "KLM": {
-   "paint": "/work/w4/dev/own/ejet/e190_KLM.png"
+   "paint": "/work/w4/dev/own/ejet/e190_KLM.png",
+   "tone": "klm"
   },
   "AirFranceHop": {
    "paint": "/work/w4/dev/own/ejet/e190_AirFranceHop.png"

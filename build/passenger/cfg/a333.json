@@ -53,7 +53,8 @@
    "paint": "/work/w4/dev/own/a330/a333_KLM.png",
    "tex": {
     "windshield_pane.png": "/work/w4/dev/own/a330/a333_KLM_frame.png"
-   }
+   },
+   "tone": "klm"
   },
   "Delta": {
    "paint": "/work/w4/dev/own/a330/a333_Delta.png"

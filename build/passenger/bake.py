@@ -14,7 +14,10 @@ def load(p,main=False):
         while main and im.width>4096: im=im.reduce(2)
         cache[p]=im
     return cache[p]
+KLM=(.891,.958) # green and blue of KLM's light blue on the A330 and the Embraers, brought to that of the other types (0,164,226)
 def tone(a,k): # colour correction: corners of the colour cube move, everything between follows
+    if k=='klm':
+        c=a.astype('f4'); w=((c[...,1]-c[...,0])/150).clip(0,1)*((c[...,1]/np.maximum(c[...,2],1)-.55)/.2).clip(0,1)*(c[...,2]>c[...,1]); c[...,1]*=1-(1-KLM[0])*w; c[...,2]*=1-(1-KLM[1])*w; return c.round().astype('u1')
     if k!='southwest': return a
     c=a.astype('f4')/255; r,g,b=c[...,0:1],c[...,1:2],c[...,2:3]; K={(0,0,0):(0,0,0),(1,1,1):(255,255,255),(0,0,1):(43,72,170),(1,1,0):(250,184,30),(1,0,0):(205,28,48),(0,1,0):(0,255,0),(0,1,1):(0,255,255),(1,0,1):(255,0,255)}
     o=0
@@ -35,6 +38,10 @@ def paintof(liv): # one airline's picture, with a part taken from a second pictu
     im=load(liv['paint'],True)
     if 'patch' in liv: p,a,b,c,d=liv['patch']; im=im.copy(); w,h=im.size; q=tuple(int(v) for v in (a*w,b*h,c*w,d*h)); im.paste(load(p,True).resize(im.size).crop(q),q[:2])
     return im
+def bypane(D): # skin faces at a window that lie in the picture's mixed corner (the exits over the wing), so that no window is left out
+    P=D['P']; c=P.mean(1); m=np.zeros(len(P),bool); tex=np.array([s['tex'] in C['main'] for s in L['isl']])[D['I']]
+    for x0,y0,z0,h,l in L.get('panes') or []: m|=tex&(np.abs(P[:,:,0]).min(1)>1.2)&(np.abs(P[:,:,0]).max(1)<2.3)&(c[:,0]*x0>0)&(P[:,:,1].min(1)<y0+h)&(P[:,:,1].max(1)>y0-h)&(P[:,:,2].min(1)<z0+l)&(P[:,:,2].max(1)>z0-l)
+    return m
 def panes(a,P,N,ok): # cabin windows for bodies whose windows are not in the paint
     side=(np.abs(P[...,0])>1.2)&(np.abs(P[...,0])<4); m=ok&(np.abs(N[...,0])>.6)&side; z,y=P[...,2],P[...,1]; D=np.full(ok.shape,9.,'f4')
     if L.get('panes'):
@@ -205,7 +212,7 @@ for n,liv in C['liveries'].items():
             if PL is None:
                 import time; t0=time.time(); lf=ld+'/lay.npy'; D=dict(np.load(ld+'/tri.npz'))
                 if os.path.exists(lf) and os.path.getmtime(lf)>os.path.getmtime(ld+'/tri.npz'): Q=np.load(lf); PL=(Q[...,:3],Q[...,3:6],Q[...,6]>0)
-                else: PL=lay(D,np.array([s['tex'] in C['main'] and s['cen']>.8 for s in L['isl']])[D['I']]&(D['K']==0)); np.save(lf,np.concatenate([PL[0],PL[1],PL[2][...,None]],2).astype('f4'))
+                else: PL=lay(D,(np.array([s['tex'] in C['main'] and s['cen']>.8 for s in L['isl']])[D['I']]|bypane(D))&(D['K']==0)); np.save(lf,np.concatenate([PL[0],PL[1],PL[2][...,None]],2).astype('f4'))
                 print('positions',round(time.time()-t0,1),'s',flush=True)
             a=panes(a.astype('f4'),*PL).round().clip(0,255).astype('u1')
     if 'cowls' in liv: a=cowls(np.asarray(a),liv)

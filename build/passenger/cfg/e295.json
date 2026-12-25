@@ -60,7 +60,8 @@
    "paint": "/work/w4/dev/own/ejet/e295_Default.png"
   },
   "KLM": {
-   "paint": "/work/w4/dev/own/ejet/e295_KLM.png"
+   "paint": "/work/w4/dev/own/ejet/e295_KLM.png",
+   "tone": "klm"
   },
   "Helvetic": {
    "paint": "/work/w4/dev/own/ejet/e295_Helvetic.png"
