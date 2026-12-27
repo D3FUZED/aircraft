@@ -1,6 +1,7 @@
 # geom.py: where every point of an aircraft's picture lies on the aircraft, and which part it is. Reads only the game's own files (model.json through dump.mjs, meta.json, windows.json, Default.webp).
 import os,json,re,numpy as np
 from comp import comps
+from PIL import Image,ImageDraw
 H=os.path.dirname(os.path.abspath(__file__)); B=H+'/work'; A=os.path.abspath(H+'/../../assets/aircraft'); W,HT,SS=2048,1024,2
 META=json.load(open(A+'/meta.json')); WIN=json.load(open(A+'/windows.json'))
 BODY,FIN,ENG,TIP,GDOOR=1,2,3,4,5
@@ -67,13 +68,16 @@ def build(t,force=False):
     rad=np.c_[cen[:,0],cen[:,1]-yc]; rn=np.linalg.norm(rad,axis=1); out=(n[:,:2]*rad).sum(1)/np.maximum(rn,1e-6)
     one=np.zeros(len(P),bool) # wings, tailplanes and engines: pieces on one side only that reach out
     for i in np.unique(c): q=P[c==i][...,0]; one[c==i]=(q.min()>-.35 or q.max()<.35) and np.abs(q).max()>F['R']*1.35
-    b=~one&(np.abs(cen[:,0])<F['R']+.12)&((cen[:,1]<crown+.12)|((np.abs(n[:,0])<.5)&(cen[:,1]<crown+.9*F['k'])))&((out>.05)|(np.abs(n[:,2])>.5))&~gear&(cen[:,1]>F['belly']-.75*F['k']); cls[b]=BODY
+    b=~one&(np.abs(cen[:,0])<F['R']+.12)&((cen[:,1]<crown+.12)|((np.abs(n[:,0])<.5)&(cen[:,1]<crown+.9*F['k'])))&((out>.05)|(np.abs(n[:,2])>.5)|((cen[:,2]>F['tail']-3)&(n[:,0]*cen[:,0]>0)&(np.abs(n[:,0])>.5)))&~gear&(cen[:,1]>F['belly']-.75*F['k']); cls[b]=BODY
     f=(np.abs(cen[:,0])<.75)&(cen[:,1]>crown)&(cen[:,2]>F['L']*.05)&(np.abs(n[:,0])>.3)&(cen[:,1]<F['fintop']+.1); cls[f]=FIN
     fc={i for i in np.unique(c[f]) if (f&(c==i)).sum()>.6*(c==i).sum()}; cls[np.isin(c,list(fc))&(np.abs(n[:,0])>.3)]=FIN
     for k,e in enumerate(E):
         m=np.isin(c,e['ids']); r=np.c_[cen[:,0]-e['x'],cen[:,1]-e['y']]; o=(n[:,:2]*r).sum(1)/np.maximum(np.linalg.norm(r,axis=1),1e-6); nr=np.linalg.norm(n[:,:2],axis=1); cls[m&(o>(.12 if t in('at76','at7f') else .6)*np.maximum(nr,.2))&(cen[:,1]<e['y']+1.08*e['r'])]=ENG
     cls[(np.abs(cen[:,0])>half*.9)&(np.abs(n[:,0])>.45)&(cls==0)&(t in TIPS)]=TIP
     cls[gdoor&(np.abs(cen[:,0])<F['R']+1.2)&(cen[:,1]>F['belly']-2.2*F['k'])]=GDOOR
+    if t=='c208': # two pieces that the measures above miss: the lower part of the rudder and the lower half of the pod under the belly
+        cls[(cls==0)&(part==0)&(np.abs(cen[:,0])<.12)&(np.abs(n[:,0])>.8)&(cen[:,1]>2)&(cen[:,2]>4.6)]=FIN
+        side=n[:,0]*np.sign(cen[:,0]); cls[(cls==0)&((part==0)|((part==5)&(side>.9)))&(np.abs(cen[:,0])<.75)&(cen[:,1]>.4)&(cen[:,1]<1.12)&(cen[:,2]>-4.1)&(cen[:,2]<2.6)&(side>-.2)&(n[:,1]<.5)]=BODY
     w,h=W*SS,HT*SS; idx=np.full((h,w),-1,'i4'); Q=np.stack([U[...,0]*w-.5,U[...,1]*h-.5],2).astype('f8'); order=np.nonzero(cls)[0]
     Aff=np.full((len(P),3,3),np.nan)
     for k in order:
@@ -81,9 +85,14 @@ def build(t,force=False):
         if abs(d)<1e-6: continue
         Aff[k]=np.linalg.solve(np.c_[q,np.ones(3)],P[k].astype('f8')).T; lo=np.floor(q.min(0)).astype(int).clip(0); hi=np.minimum(np.ceil(q.max(0)).astype(int),[w-1,h-1]); X,Y=np.meshgrid(np.arange(lo[0],hi[0]+1),np.arange(lo[1],hi[1]+1))
         u=((q[1,1]-q[2,1])*(X-q[2,0])+(q[2,0]-q[1,0])*(Y-q[2,1]))/d; v=((q[2,1]-q[0,1])*(X-q[2,0])+(q[0,0]-q[2,0])*(Y-q[2,1]))/d; m=(u>=-1e-4)&(v>=-1e-4)&(1-u-v>=-1e-4); idx[Y[m],X[m]]=k
+    # The covers under the flaps and the undersides of the wings of some types lie right beside the belly in the picture, or on its edge. They have no paint, so the belly gives way.
+    away=Image.new('L',(w,h)); pen=ImageDraw.Draw(away)
+    for k in np.nonzero((cls==0)&(np.abs(cen[:,0])>F['R']*2.4))[0]: pen.polygon([tuple(map(float,q)) for q in Q[k]],fill=255)
+    # Only the belly itself: doors, and the rear of the body on the A321 and the A330, share a place there with something else.
+    belly=(cls==BODY)&(part==0)&(cen[:,2]<M['nose']+M['len']*.75); away=np.asarray(away)>0; idx[away&(idx>=0)&belly[idx]&(n[idx,1]<0)]=-1
     for i in range(10): # run on a little past the edge of every piece
         for dy,dx in ((0,1),(0,-1),(1,0),(-1,0)):
-            r=np.roll(idx,(dy,dx),(0,1)); m=(idx<0)&(r>=0); idx[m]=r[m]
+            r=np.roll(idx,(dy,dx),(0,1)); m=(idx<0)&(r>=0)&~(away&belly[r]); idx[m]=r[m]
     ys,xs=np.nonzero(idx>=0); k=idx[ys,xs]; pos=np.einsum('nij,nj->ni',Aff[k],np.stack([xs,ys,np.ones(len(xs))],1)).astype('f4')
     top=[]; bz=(cls==BODY)&(np.abs(cen[:,0])>.42*F['k'])&(np.abs(cen[:,0])<.95*F['k'])&(n[:,1]>.3)&(cen[:,1]>yc); zz=np.linspace(0,F['tail'],40)
     for z in zz: m=bz&(P[:,:,2].min(1)<=z)&(P[:,:,2].max(1)>=z); top.append(P[m][:,:,1].max() if m.any() else np.nan)

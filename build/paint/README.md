@@ -32,7 +32,7 @@ Once: `bash setup.sh` (it needs Python, Node and Playwright with its browser). R
 - **Along the body**: `0` nose to `1` tail, or `["L1",2]`: 2 metres behind the front door. Metres are those of an A320 and grow with wider aircraft. Other starting points: `nose`, `tail`, `L2` (rear door), `wing`, `wing0`, `wing1`, `mid`, `fin` (where the front edge of the fin meets the body), `finend` (where its rear edge does).
 - **Up the body** (`shapes`): `-1` underside, `0` the row of windows, `1` the top. The floor of the doors is about `-0.45`.
 - **On the fin and the tail** (`"on":"fin"` or `"tail"`, which is fin and body together): `[s,t]`, `s` 0 front edge to 1 rear edge, `t` 0 where the fin meets the body to 1 its top. Below 0 it goes on down the body: the row of windows is near `-0.25`.
-- **`shapes`** are painted one over the other, in order. Each has `color` and one of: `below`, `above` (a line from nose to tail), `between` (two lines), `behind`, `before` (a line from top to bottom), `poly` (an outline). `"smooth":false` for straight edges and corners. `alpha` for see-through. `side`: `left` or `right` only. A gradual change: `"color":a,"to":b,"grad":[from,until],"way":"x"` (or `"y"`), and `"to":"none"` fades out. `"xv":true` lets a shape on `tail` use the places of the body.
+- **`shapes`** are painted one over the other, in order. Each has `color` and one of: `below`, `above` (a line from nose to tail), `between` (two lines), `behind`, `before` (a line from top to bottom), `poly` (an outline). `"smooth":false` for straight edges and corners. `alpha` for see-through. Black with `"alpha":-2` is an eraser: it makes what is below it lighter, until the grey outline of a door is gone. `side`: `left` or `right` only. A gradual change: `"color":a,"to":b,"grad":[from,until],"way":"x"` (or `"y"`), and `"to":"none"` fades out. `"xv":true` lets a shape on `tail` use the places of the body.
 - **`titles`**: `logo` or `text` (with `font`, `weight`, `italic`, `spacing`, `slant`), `x`, `align` (`front`: `x` is the end nearest to the nose; `back`; `middle`), `v` metres above the row of windows (windows are 0.35 high, so a title above them starts near 0.3), `h` its height in metres, `maxw` its largest share of the length. `"flip":true` mirrors a sign on the right side, for a bird or a globe that faces forward on both. `right:{...}` for what is different on the right side. A sign and words next to each other: `{"row":[{"logo":..,"h":..,"v":..},{"text":..,"h":..,"v":..}],"gap":0.3,"x":..}`: on the right side the order as one reads it stays, as on real aircraft.
 - **`emblems`** on the fin: `at` `[s,t]`, `h` its height as a share of the fin's height, `rot`, `"flip":true` when the bird flies forward on both sides, `"on":"tail"` when it runs down over the body.
 - **`enginesigns`**: `x` from the front of the cover, `v` above its middle, `h`, all in radii of the engine; `face` `out`, `in` or `both`; `flip`. **`engineshapes`**: `behind`, `before`, `below`, `poly`, same measure. **`tipsigns`**: `side`, `face`, `at` (0 bottom to 1 top), `h` as a share.
@@ -61,7 +61,26 @@ The first 130 airlines ran into these:
 - **`erase` and `part` measure what is left** after the one before. `recolor` wants the colour exactly as the drawing writes it, `#fc0` and not `#ffcc00`.
 - **An SVG that is cut off or moves.** The kit cuts a drawing to its edges. Two tiny marks in opposite corners, or a rectangle in the colour of the body behind it, keep its size. Flags in arcs have to be `0` or `1`, not `1.00`.
 - **The wrong aircraft in the photos.** A registration is the best tag, but older photos show its former owner. The highest photo number is the newest. Run `photos.py` once at a time for each airline, or its pictures overwrite each other.
-- **The picture is older than its description.** After the last change, paint every type again.
+- **The picture is older than its description.** After the last change, paint every type again. `check.py` shows an old picture without a word, also when `kit.py` stopped halfway: compare the times of the files.
+- **Two at once.** Two runs of `kit.py` for the same airline just after its SVG changed leave a broken `work/cache/img_*.png`, and every later run stops on it. Delete that file, paint one type first and split up the rest.
+- **A group in `types` wins over a single type.** With a list for `b77` and one for `b772`, the one for `b772` is never used. And a list replaces the whole list: repeat every other title or sign in it.
+- **An emblem is painted after every shape.** On `a21n` a drawing that covers the tail therefore covers the grey shape for the wheels too: add a small grey drawing as the last emblem, `"on":"tail"` at `[1.5,-0.15]`, `h` 0.5.
+- **What the wing shows underneath.** On `a21n` and `a321` a flap under the left wing takes its colour from the lower rear of the body, and on `b772` and `b77w` the wing root takes it from the lower right side behind the wing. Keep those places light, or a patch shows.
+- **Letters over a door or an exit.** `check.py` is too small to see it. Look at the front third with `side.py`, on both sides. The room is in the table below.
+- **`v` is the middle of a title,** and `h` counts its tails (p, g, y) too. Letters in the roof's curve look flat: `v` plus half of `h` stays below 1.35, on `e175` and `e190` too, where there is the least room.
+- **What no paint reaches:** the metal front edge of the fin on the 737s, `b788` and `a359`, the dark line of the rudder on `b772`, `b77w`, `a20n` and `b752`, some strips under the tail cone of wide types, a triangle under the rudder of `c208`, and "BOEING 767" at the rear of `b763`. Compare with `Default.webp` before you try to paint them away.
+- **What is hidden from the side:** the tailplane covers the lowest quarter of the fin and the rear of the body, the wing the middle of the body. Put nothing there that the idea depends on.
+
+Room for a name, in metres of the A320 behind the front door:
+
+| Type | Next door or exit | Type | Next door or exit |
+| --- | --- | --- | --- |
+| `a320`, `a20n` | 8, exits over the wing | `a333` | 7.2 to 8.0 |
+| `a321` | 7.7 to 8.8 | `a359` | 6.9 to 7.8 |
+| `b752` | about 9 | `b772`, `b77w` | 5.9 to 6.6 |
+| `a332`, `b788` | 5.1 to 5.9 | `b789`, `b78x` | 7.4 and 9.5 |
+
+A longer name goes behind that door, or gets smaller. On `at76` it stands behind the wing, at `["L1",14.6]`: propeller and engine hide the front.
 
 ## Rules
 

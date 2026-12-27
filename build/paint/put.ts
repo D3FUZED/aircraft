@@ -13,4 +13,5 @@ for (const t of on) {
   copyFileSync(at(picture), at(`../../assets/aircraft/${t}/${name}.webp`)); model.paint = [...new Set([...model.paint, name])].sort();
 }
 writeFileSync(at(list), JSON.stringify(meta)); console.log(`${name} is on ${on.join(', ')}`);
-if (!readFileSync(at('../../src/client/view/looks.ts'), 'utf8').includes(`'${name}'`)) console.log(`No airline wears it yet: add its letters to PAINT in src/client/view/looks.ts, such as ABC: ['${name}']`);
+// An invented airline is worn by whoever `invented.json` names for it.
+if (!['view/looks.ts', 'airlines/invented.json'].some((f) => new RegExp(`['"]${name}['"]`).test(readFileSync(at('../../src/client/' + f), 'utf8')))) console.log(`No airline wears it yet: add its letters to PAINT in src/client/view/looks.ts, such as ABC: ['${name}']`);
