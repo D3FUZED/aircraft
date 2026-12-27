@@ -13,7 +13,7 @@ There is no warranty, to the extent the law allows. The names and paints of the 
 | `build/wreck/` | The broken 737-800 after a crash: the scripts in `tools/`, what they make in `data/`, and in `game/` the smaller version that the game shows, made by `make.mjs`. The scripts begin with the finished 737-800 of the game (`b738/model.json` and its white paint) and need Blender's `bpy`. Each says at its top what goes in and what comes out |
 | `game/` | The finished aircraft, as the website of the game hands them out. `aircraft/` has the shapes, pictures and lists, and `files.txt` a fingerprint of each. The website sends the shapes in a smaller form, which `pack/` makes: `npm install && node pack.mjs <folder>` there |
 
-`VERSION` says which version this is. Each version has a tag with the same name, and the website has a copy of the one that belongs to it.
+`VERSION` says which version this is, and the history has the ones before it. The website has a copy of the version that belongs to it.
 
 Pictures whose origin we could not confirm are not here and not in the game either. We drew our own instead: the sheets and the scripts that draw them are in `build/passenger/dev/own/`. The fan of the 737's engines was a photograph (`fans-spiral.png`, which some settings still name). In the game that spot is plain dark (`build/paint/mend.py`). Sheets of airlines that the game does not have are not here, although some scripts and settings name them. Pictures and files that were made with the help of AI tools can have a mark that says so.
 
