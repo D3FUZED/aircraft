@@ -1,0 +1,21 @@
+{
+  "on": ["a333", "a332"],
+  "body": "#fdfdfd",
+  "fin": "#fdfdfd",
+  "engine": "#fdfdfd",
+  "tip": "#dd2c20",
+  "shapes": [
+    {"poly": [[0.375, 1.4], [0.4, 0.95], [0.43, 0.76], [0.47, 0.52], [0.51, 0.38], [0.56, 0.33], [0.66, 0.33], [0.74, 0.38], [["L2", -1], 0.44], [["L2", 1.5], 0.55], [["finend", -2], 0.74], [["finend", -0.1], 1.0], [["finend", 0.1], 1.4]], "smooth": false, "color": "#dd2c20"},
+    {"on": "fin", "xv": true, "poly": [[["fin", -1.2], 0.5], [["fin", -1.2], 9], [1.1, 9], [1.1, 0.5]], "smooth": false, "color": "#dd2c20"},
+    {"on": "fin", "poly": [[-0.05, 0.2], [-0.05, 0.96], [0.085, 0.96], [0.03, 0.2]], "smooth": false, "color": "#fdfdfd"}
+  ],
+  "emblems": [
+    {"logo": "file:TWB-t.svg", "at": [0.64, 0.415], "h": 0.63}
+  ],
+  "titles": [
+    {"logo": "flyt:trinity-airways-twb", "part": [0.22, 0, 1, 1], "color": "#453f3d", "x": ["L1", 1.65], "v": 0.47, "h": 0.5}
+  ],
+  "types": {
+    "a332": {"titles": [{"logo": "flyt:trinity-airways-twb", "part": [0.22, 0, 1, 1], "color": "#453f3d", "x": ["L1", 1.15], "v": 0.47, "h": 0.52}]}
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "on": ["a21n"],
+  "body": "#fdfdfd",
+  "fin": "#fdfdfd",
+  "engine": "#fdfdfd",
+  "tip": "#fdfdfd",
+  "tipin": "#fdfdfd",
+  "titles": [
+    {"logo": "symbol:tap-air-portugal-tap", "recolor": {"#72bf44": "#5bb033", "#bfd730": "#b9d32c"}, "wrap": false, "x": ["L1", 1.15], "v": -0.2, "h": 3.72, "stretch": 1.03},
+    {"logo": "file:TAP-air.svg", "h": 0.98, "x": ["L1", 10.0], "v": 0.86},
+    {"row": [{"text": "fly", "color": "#a9b82c", "h": 0.62, "v": 1.0, "font": "open-sans", "weight": 500, "italic": true}, {"text": "tap", "color": "#c01a22", "h": 0.56, "v": 0.97, "font": "open-sans", "weight": 500, "italic": true}, {"text": ".com", "color": "#a9b82c", "h": 0.345, "v": 1.0, "font": "open-sans", "weight": 500, "italic": true}], "gap": 0.03, "x": ["L2", -1.6], "align": "back"}
+  ],
+  "emblems": [
+    {"logo": "symbol:tap-air-portugal-tap", "recolor": {"#72bf44": "#5bb033", "#bfd730": "#b9d32c"}, "at": [0.03, 0.516], "h": 1.0, "right": {"at": [0.857, 0.516]}},
+    {"logo": "file:TAP-fin.svg", "rot": 90, "at": [0.495, 0.38], "h": 0.0741, "right": {"at": [0.675, 0.38]}}
+  ],
+  "tipsigns": [
+    {"logo": "file:TAP-tip.svg", "face": "both", "flip": true, "at": 0.62, "h": 0.82}
+  ]
+}

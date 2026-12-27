@@ -1,0 +1,25 @@
+{
+  "on": ["b738", "a320", "b38m"],
+  "body": "#fdfdfd",
+  "fin": "#fdfdfd",
+  "shapes": [
+    {"on": "fin", "poly": [[0.0, 1.2], [0.0, 0.0], [0.0, -0.3], [1.3, -0.3], [1.3, 1.2]], "smooth": false, "color": "#15295c"}
+  ],
+  "emblems": [
+    {"logo": "file:ROT-tail.svg", "at": [0.47, 0.44], "h": 0.77, "flip": true}
+  ],
+  "titles": [
+    {"logo": "flyt:tarom-rot", "part": [0.405, 0.37, 1, 0.74], "color": "#15295c", "x": ["L1", 0.55], "v": 0.02, "h": 1.42},
+    {"text": "TRANSPORTURILE AERIENE ROMÂNE", "font": "jost", "weight": 500, "color": "#15295c", "x": 0.51, "v": 0.56, "h": 0.4}
+  ],
+  "engine": "#15295c",
+  "tip": "#15295c",
+  "enginesigns": [],
+  "tipsigns": [
+    {"logo": "symbol:tarom-rot", "color": "#fdfdfd", "face": "out", "at": 0.45, "h": 0.2, "flip": true}
+  ],
+  "types": {
+    "a320": {"shapes": [{"on": "fin", "poly": [[-0.7, 1.2], [-0.7, 0.01], [0.0, 0.0], [0.0, -0.14], [1.12, -0.14], [1.12, 1.2]], "smooth": false, "color": "#15295c"}], "tipsigns": [], "enginesigns": [{"logo": "symbol:tarom-rot", "color": "#fdfdfd", "x": 1.35, "v": 0.1, "h": 0.75, "flip": true}]},
+    "b38m": {"fin": "#fdfdfd", "shapes": [{"on": "tail", "xv": true, "behind": [[0.77, 8], [0.77, 3], [0.757, 1.5], [0.744, 1], [0.732, 0.5], [0.716, 0], [0.684, -0.42], [0.645, -0.8], [0.61, -1.0], [0.59, -1.3]], "color": "#cdd1d3"}, {"on": "tail", "xv": true, "behind": [[0.8, 8], [0.8, 3], [0.788, 1.5], [0.778, 1], [0.763, 0.53], [0.745, 0], [0.713, -0.36], [0.684, -0.62], [0.645, -0.86], [0.62, -1.0], [0.6, -1.3]], "color": "#0c2a6a"}], "titles": [{"logo": "flyt:tarom-rot", "part": [0.405, 0.37, 1, 0.74], "color": "#0c2a6a", "x": ["L1", 0.9], "v": 0.04, "h": 1.36}, {"logo": "flyt:tarom-rot", "part": [0.405, 0.74, 1, 1], "color": "#0c2a6a", "x": ["L1", 0.9], "v": -1.02, "h": 0.33, "right": {"align": "back", "x": ["L1", 8.66]}}], "emblems": [{"logo": "file:ROT-tail.svg", "at": [0.49, 0.43], "h": 0.79, "flip": true}], "engine": "#fdfdfd", "engineshapes": [{"poly": [[2.6, 1.2], [1.95, 0.5], [1.35, -0.15], [0.75, -0.74], [0.4, -1.2], [0.4, -3], [9, -3], [9, 1.2]], "color": "#cdd1d3"}, {"poly": [[2.87, 1.2], [2.2, 0.5], [1.57, -0.15], [0.91, -0.74], [0.5, -1.2], [0.5, -3], [9, -3], [9, 1.2]], "color": "#0c2a6a"}], "enginesigns": [{"logo": "symbol:tarom-rot", "color": "#fdfdfd", "x": 2.45, "v": -0.25, "h": 0.5, "flip": true}], "tip": "#0c2a6a", "tipsigns": []}
+  }
+}

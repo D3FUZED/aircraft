@@ -1,0 +1,21 @@
+{
+  "on": ["a359", "b77w"],
+  "body": "#fdfdfd",
+  "fin": "#005a5c",
+  "engine": "#dfe9e8",
+  "tip": "#005a5c",
+  "shapes": [
+    {"below": [[0, -0.13], [0.5, -0.13], [0.75, -0.13], [1, -0.13]], "color": "#cddedd"},
+    {"below": [[0, -0.66], [0.06, -0.66], [0.5, -0.66], [0.75, -0.66], [0.88, -0.7], [1, -0.9]], "color": "#eceae6"}
+  ],
+  "emblems": [
+    {"logo": "file:CPA-left.svg", "color": "#fdfdfd", "at": [0.41, 0.47], "h": 0.8, "rot": -5, "flip": true}
+  ],
+  "titles": [
+    {"logo": "file:CPA-title.svg", "x": ["L1", 0.27], "v": 0.74, "h": 0.575},
+    {"logo": "file:CPA-left.svg", "x": ["L1", -2.45], "v": -0.5, "h": 1.1, "rot": -5, "right": {"logo": "symbol:cathay-pacific-cpa", "rot": 5}}
+  ],
+  "types": {
+    "b77w": {"panes": false, "titles": [{"logo": "file:CPA-cargo.svg", "color": "#005a5c", "x": ["L1", 2.5], "v": 0.9, "h": 1.2}, {"logo": "file:CPA-left.svg", "x": ["L1", 0.45], "v": -0.1, "h": 1.5, "rot": -5, "right": {"logo": "symbol:cathay-pacific-cpa", "rot": 5}}]}
+  }
+}

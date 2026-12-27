@@ -1,0 +1,17 @@
+{
+  "on": ["b77w", "a332", "a20n"],
+  "body": "#fdfdfd",
+  "fin": "#fdfdfd",
+  "engine": "#e4e6e8",
+  "tip": "#fdfdfd",
+  "emblems": [
+    {"logo": "game:CES", "at": [0.52, 0.42], "h": 0.52, "flip": true}
+  ],
+  "titles": [
+    {"logo": "file:CES-zh.svg", "x": ["L1", 1.0], "v": 0.75, "h": 0.72, "right": {"logo": "file:CES-zhr.svg"}},
+    {"logo": "flyt:china-eastern-airlines-ces", "part": [0.33, 0.63, 1, 1], "x": ["L1", 9.0], "v": 0.7, "h": 0.6}
+  ],
+  "types": {
+    "wide": {"titles": [{"logo": "file:CES-zh.svg", "x": ["L1", 0.65], "v": 0.75, "h": 0.66, "right": {"logo": "file:CES-zhr.svg"}}, {"logo": "flyt:china-eastern-airlines-ces", "part": [0.33, 0.63, 1, 1], "x": ["L1", 7.0], "v": 0.7, "h": 0.6}]}
+  }
+}

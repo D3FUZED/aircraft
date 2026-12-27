@@ -1,0 +1,26 @@
+{
+  "on": ["b772", "a332"],
+  "body": "#fdfdfd",
+  "fin": "#fdfdfd",
+  "panes": false,
+  "shapes": [
+    {"below": [[0, -0.25], [1, -0.25]], "color": "#dfe2e5"},
+    {"between": [[[0, -0.195], [1, -0.195]], [[0, -0.3], [1, -0.3]]], "color": "#1b4b9a"},
+    {"between": [[[0, -0.112], [1, -0.112]], [[0, -0.14], [1, -0.14]]], "color": "#1b4b9a"}
+  ],
+  "titles": [
+    {"logo": "flyt:air-china-cargo-cao", "part": [0.26, 0.59, 1, 0.9], "x": ["L1", 1.6], "v": 0.36, "h": 0.57},
+    {"logo": "flyt:air-china-cargo-cao", "part": [0.26, 0.12, 1, 0.55], "x": ["L1", 9.5], "v": 0.38, "h": 0.66}
+  ],
+  "emblems": [
+    {"logo": "game:CCA", "at": [0.64, 0.33], "h": 0.49, "flip": true}
+  ],
+  "engine": "#eef0f1",
+  "tip": "#fdfdfd",
+  "tipsigns": [
+    {"logo": "game:CCA", "at": 0.55, "h": 0.25, "flip": true}
+  ],
+  "types": {
+    "a332": {"shapes": [{"below": [[0, -0.25], [1, -0.25]], "color": "#dfe2e5"}, {"between": [[[0, -0.2], [1, -0.2]], [[0, -0.36], [1, -0.36]]], "color": "#1b4b9a"}, {"between": [[[0, -0.115], [1, -0.115]], [[0, -0.145], [1, -0.145]]], "color": "#1b4b9a"}], "titles": [{"logo": "flyt:air-china-cargo-cao", "part": [0.26, 0.59, 1, 0.9], "x": ["L1", 1.7], "v": 0.4, "h": 0.54}, {"logo": "flyt:air-china-cargo-cao", "part": [0.26, 0.12, 1, 0.55], "x": ["L1", 9.5], "v": 0.4, "h": 0.66}], "emblems": [{"logo": "game:CCA", "at": [0.63, 0.4], "h": 0.52, "flip": true}]}
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "on": ["b38m", "b789", "b788", "b738"],
+  "body": "#fdfdfd",
+  "fin": "#0f70d2",
+  "emblems": [
+    {"logo": "symbol:air-europa-aea", "color": "#fdfdfd", "at": [0.53, 0.365], "h": 0.32, "right": {"at": [0.57, 0.365]}}
+  ],
+  "titles": [
+    {"logo": "flyt:air-europa-aea", "erase": [[0, 0, 0.29, 1]], "color": "#1166cf", "x": ["L1", 1.0], "v": 0.2, "h": 2.0}
+  ],
+  "engine": "#fdfdfd",
+  "tip": "#fdfdfd",
+  "types": {
+    "b73x": {"tip": "#0b72d3", "emblems": [{"logo": "symbol:air-europa-aea", "color": "#fdfdfd", "at": [0.54, 0.38], "h": 0.35, "right": {"at": [0.58, 0.38]}}]},
+    "b38m": {"tipsigns": [{"logo": "symbol:air-europa-aea", "color": "#fdfdfd", "face": "out", "at": 0.439, "h": 0.132, "dx": -0.11}, {"logo": "symbol:air-europa-aea", "color": "#fdfdfd", "face": "in", "at": 0.782, "h": 0.051, "dx": 0.78}]},
+    "b738": {"tipsigns": [{"logo": "symbol:air-europa-aea", "color": "#fdfdfd", "face": "out", "at": 0.443, "h": 0.134, "dx": -0.15}, {"logo": "symbol:air-europa-aea", "color": "#fdfdfd", "face": "out", "at": 0.423, "h": 0.137, "dx": 9.79}, {"logo": "symbol:air-europa-aea", "color": "#fdfdfd", "face": "in", "at": 0.783, "h": 0.051, "dx": 0.74}]}
+  }
+}

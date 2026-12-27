@@ -1,0 +1,18 @@
+{
+  "on": ["b738"],
+  "body": "#fdfdfd",
+  "fin": "#12319a",
+  "engine": "#12319a",
+  "tip": "#eceef0",
+  "emblems": [
+    {"logo": "file:VRH-bird.svg", "flip": true, "at": [0.53, 0.385], "h": 0.67}
+  ],
+  "titles": [
+    {"text": "Varesh", "font": "tinos", "weight": 700, "color": "#12319a", "x": ["L1", 1.5], "v": 0, "h": 1.5},
+    {"text": "Airlines", "font": "tinos", "weight": 700, "spacing": 0.42, "color": "#f9b916", "x": ["L1", 2.9], "v": 0.68, "h": 0.33},
+    {"text": "هواپیمایی وارش", "font": "amiri", "weight": 700, "color": "#12319a", "x": ["L2", -7.4], "v": 0.72, "h": 0.5}
+  ],
+  "enginesigns": [
+    {"logo": "file:VRH-bird.svg", "flip": true, "x": 1.2, "v": 0.2, "h": 0.75}
+  ]
+}

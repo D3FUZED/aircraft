@@ -1,0 +1,16 @@
+{
+  "on": ["a21n", "a321", "b39m"],
+  "body": "#ffffff",
+  "shapes": [
+    {"on": "tail", "poly": [[-0.6, -0.9], [-0.1, 0.0], [0.3, 0.6], [1.3, 1.5], [1.6, 1.0], [1.5, -1.2]], "smooth": false, "color": "#00d66c"}
+  ],
+  "fin": "#00d66c",
+  "emblems": [
+    {"logo": "game:TRA", "at": [0.52, 0.45], "h": 0.42, "color": "#ffffff"}
+  ],
+  "titles": [
+    {"logo": "flyt:transavia-tra", "x": ["L1", 1.2], "v": 0.75, "h": 1.3}
+  ],
+  "engine": "#ffffff",
+  "tip": "#00d66c"
+}

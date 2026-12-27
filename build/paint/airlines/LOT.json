@@ -1,0 +1,23 @@
+{
+  "on": ["b38m", "b738"],
+  "body": "#fdfdfd",
+  "fin": "#17296e",
+  "engine": "#f4f4f4",
+  "tip": "#17296e",
+  "shapes": [
+    {"on": "tail", "poly": [[-0.4, -0.035], [0.4, -0.08], [1.04, -0.135], [1.04, -0.085], [0.4, -0.058]], "smooth": false, "color": "#d8202c"}
+  ],
+  "emblems": [
+    {"logo": "file:LOT-left.svg", "color": "#fdfdfd", "at": [0.585, 0.39], "h": 0.53, "flip": true}
+  ],
+  "titles": [
+    {"logo": "file:LOT-name.svg", "color": "#17296e", "x": ["L1", 0.95], "v": -0.5, "h": 2.15},
+    {"text": "POLISH AIRLINES", "font": "titillium-web", "weight": 600, "italic": true, "color": "#17296e", "x": ["L1", 7.55], "v": 0.62, "h": 0.5, "spacing": 0.1}
+  ],
+  "enginesigns": [
+    {"logo": "flyt:lot-polish-airlines-lot", "color": "#17296e", "x": 1.0, "v": 0.3, "h": 0.3}
+  ],
+  "tipsigns": [
+    {"logo": "file:LOT-left.svg", "color": "#fdfdfd", "at": 0.5, "h": 0.3, "flip": true}
+  ]
+}

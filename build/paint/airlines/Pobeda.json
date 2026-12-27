@@ -1,0 +1,20 @@
+{
+  "on": ["b738"],
+  "body": "#fdfdfd",
+  "fin": "#fdfdfd",
+  "engine": "#1a90e6",
+  "tip": "#66baf2",
+  "shapes": [
+    {"below": [[0, -0.55], [0.03, -0.72], [0.08, -0.78], [0.7, -0.79], [0.8, -0.95], [1, -1.2]], "color": "#66b4ea"}
+  ],
+  "emblems": [
+    {"logo": "file:PBD-tail.svg", "on": "tail", "flip": true, "at": [0.1387, 0.4565], "h": 1.1687}
+  ],
+  "titles": [
+    {"side": "left", "row": [{"logo": "game:PBD", "part": [0, 0, 0.682, 1], "color": "#1a90e6", "h": 1.02, "v": 0.88}, {"logo": "file:PBD-title-dots.svg", "h": 0.55, "v": 0.645}], "gap": 0.14, "x": ["L1", 0.85]},
+    {"side": "right", "logo": "flyt:pobeda-pbd", "recolor": {"#14a0e6": "#1a90e6", "#5abced": "#48a9ee", "#89cff2": "#7cc5f3"}, "x": ["L1", 0.85], "v": 0.8, "h": 1.1}
+  ],
+  "enginesigns": [
+    {"logo": "file:PBD-dots.svg", "x": 1.75, "v": 0.05, "h": 0.5, "flip": true}
+  ]
+}

@@ -1,5 +1,5 @@
 {
- "date": "25 December 2026",
+ "date": "25 and 26 December 2026",
  "names": {
   "a320": "Airbus A320",
   "a321": "Airbus A321",
@@ -42,9 +42,9 @@
    "from": [
     "github.com/legoboyvdlp/A320-family `4fc54363a4b84e8373cbaad5bf719b67dded8eee`",
     "paint from github.com/legoboyvdlp/A320-family-liveries `55a6695b87c00bd90e5d59ae1893dc7cb66e189e`",
-    "United's paint and part of the white A320neo from fgdata AI/Aircraft/A320"
+    "the paint of United and the colours of Uzbekistan Airways, Ural Airlines and Vueling, and part of the white A320neo, from fgdata AI/Aircraft/A320; the bird on Uzbekistan Airways' engines from fgdata AI/Aircraft/767; its letters written by the makers of this game"
    ],
-   "authors": "Josh Davidson, Jonathan Redpath, merspieler, Matthew Maring, Thorsten Herrmann, Semir Gebran, Nia, Andrea Vezzali, and Immersive Design Group for the aircraft it is based on. Paint: Jonathan Redpath, Semir Gebran, merspieler, Pilot2938, Mille viri mysteria, Klaudiae. fgdata: Brett Harrison"
+   "authors": "Josh Davidson, Jonathan Redpath, merspieler, Matthew Maring, Thorsten Herrmann, Semir Gebran, Nia, Andrea Vezzali, and Immersive Design Group for the aircraft it is based on. Paint: Jonathan Redpath, Semir Gebran, merspieler, Pilot2938, Mille viri mysteria, Klaudiae. fgdata: Brett Harrison, Ian (Yves) Tolosa"
   },
   "a330": {
    "label": "A330-200, A330-300",
@@ -65,9 +65,10 @@
     "a359"
    ],
    "from": [
-    "github.com/ImFrustrated45/A350-Family `3629e8bb496742e4b9656492d474ff321f2a37fe`"
+    "github.com/ImFrustrated45/A350-Family `3629e8bb496742e4b9656492d474ff321f2a37fe`",
+    "colours of Singapore Airlines from fgdata AI/Aircraft/A350"
    ],
-   "authors": "Josh Looi (im_frustrated45), Asta16, Kweku Adu (Captain Jake), Matthew Maring, Juuso Tapaninen, Brendan O'Gara (Sbyx), Chris Leung (ACJZA), Chris Andrews, Joshua Davidson, Andrea Vezzali (vezza), Marsdolphin, merspieler, IAHM-COL, legoboyvdlp, RenanMsV, godarklight, JWocky, juse1235 and others",
+   "authors": "Josh Looi (im_frustrated45), Asta16, Kweku Adu (Captain Jake), Matthew Maring, Juuso Tapaninen, Brendan O'Gara (Sbyx), Chris Leung (ACJZA), Chris Andrews, Joshua Davidson, Andrea Vezzali (vezza), Marsdolphin, merspieler, IAHM-COL, legoboyvdlp, RenanMsV, godarklight, JWocky, juse1235, Pilot2938 and others. fgdata: Ian (Yves) Tolosa",
    "copyright": "Copyright (c) 2025 Josh Looi (Im_Frustrated45), Matthew Maring (mattmaring), Tapaninen (jormapaappa1235), Brendan O'Gara (Sbyx), Chris Leung (ACJZA), Chris Andrews (DARK-L), Joshua Davidson (it0uchpods/411)"
   },
   "b738": {
@@ -78,9 +79,9 @@
    "from": [
     "github.com/YV3399/737-800YV `2bc7d18907d4b9037d6e2eb38df6e1ab6e217abe`",
     "colours of Alaska, United and KLM from fgdata AI/Aircraft/738 and 739",
-    "white paint drawn by the makers of this game"
+    "white paint, and the colours of TUI around its own letters and smile, drawn by the makers of this game"
    ],
-   "authors": "Michael Soitanen, Gabriel Hernandez (YV3399), Josh Davidson, legoboyvdlp, RenanMsV, Xavier Del Campo Romero, Fil0s0v, Zeke (KJ7NLL), D-ECHO, ACJZA, David Culp, Syd Adams, Innis Cunningham, pakistan-1, Kaito, CaptB, Diego Kzañaz, Thilo277, Andrea Vezzali (vezza). Paint: Brandon Amaro (omega13a), Jonathan Redpath, Suleman Siddiqui, japanair772. fgdata: Brett Harrison, Ian (Yves) Tolosa; KLM by Gooneybird"
+   "authors": "Michael Soitanen, Gabriel Hernandez (YV3399), Josh Davidson, legoboyvdlp, RenanMsV, Xavier Del Campo Romero, Fil0s0v, Zeke (KJ7NLL), D-ECHO, ACJZA, David Culp, Syd Adams, Innis Cunningham, pakistan-1, Kaito, CaptB, Diego Kzañaz, Thilo277, Andrea Vezzali (vezza). Paint: Brandon Amaro (omega13a), Jonathan Redpath, Suleman Siddiqui, japanair772, IskenderWang, Laurent Basset. fgdata: Brett Harrison, Ian (Yves) Tolosa; KLM by Gooneybird"
   },
   "b739": {
    "label": "737-700, 737-900",
@@ -150,7 +151,8 @@
    "from": [
     "github.com/IskenderWang/787-family `02626b5b659d89b9399943ee167bbb0b46f0c871`",
     "United's paint from github.com/naviat-dev/FG-Liveries `eae9eaf1d079afd4a558ad115209d25cf9346205`",
-    "paint also from fgdata AI/Aircraft/787"
+    "paint also from fgdata AI/Aircraft/787",
+    "Uzbekistan Airways' bird from fgdata AI/Aircraft/767"
    ],
    "authors": "IskenderWang, Marsdolphin, Pilot2938, Nicolás Castellán, Naviat, Omega95 (Narendran Muraleedharan), Redneck, Jentron, Scotth1, Bicyus, Awexome, Hooray, Zan, Nicky, Thorsten, Oliver T, Joshua W, Makoto Sakaguchi, Thomas Albrecht (radi), Jonathan Redpath, MSA-S23, evaair, gabrielyv, Wesley, Zac. FG-Liveries: Israel Emmanuel. fgdata: Ian (Yves) Tolosa"
   },
@@ -163,10 +165,10 @@
    ],
    "from": [
     "github.com/YV3399/E-jet-family-YV `1338d8f4a3cb884171f7136488e069e219d06611`",
-    "colours of Air Canada, Alaska, American, Delta and Lufthansa, and KLM on the 175, from fgdata AI/Aircraft/E70 and E90",
+    "colours of Air Canada, Alaska, American, Delta, LOT and Lufthansa, and KLM on the 175, from fgdata AI/Aircraft/E70 and E90",
     "wings, engines inside, wheels and metal parts drawn by the makers of this game"
    ],
-   "authors": "Gabriel Hernandez (YV3399), D-ECHO, Tobias Dammers, Semir Gebran (CaptB), Stefan Frank, legoboyvldp, Joshua Davidson, Merspieler, Thilo277, derekverbrugge, RenanMsV. First version: Narendran Muraleedharan, Skyop, HanselVB, AndersG, Brandano, Geir, James, Tristan, Chris, Jonathan. Paint: TheOmegaHangar, John Taillor, SP-DAM. fgdata: Ian (Yves) Tolosa"
+   "authors": "Gabriel Hernandez (YV3399), D-ECHO, Tobias Dammers, Semir Gebran (CaptB), Stefan Frank, legoboyvldp, Joshua Davidson, Merspieler, Thilo277, derekverbrugge, RenanMsV. First version: Narendran Muraleedharan, Skyop, HanselVB, AndersG, Brandano, Geir, James, Tristan, Chris, Jonathan. Paint: TheOmegaHangar, John Taillor, SP-DAM, Pilot2938. fgdata: Ian (Yves) Tolosa"
   },
   "atr": {
    "label": "ATR 72",

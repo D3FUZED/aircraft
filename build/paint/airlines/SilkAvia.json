@@ -1,0 +1,16 @@
+{
+  "on": ["at76"],
+  "body": "#fdfdfd",
+  "fin": "#fdfdfd",
+  "engine": "#fdfdfd",
+  "tip": "#fdfdfd",
+  "titles": [
+    {"logo": "game:USA", "color": "#e0131c", "x": 0.148, "v": -0.8, "h": 1.58}
+  ],
+  "emblems": [
+    {"logo": "file:USA-ribbon.svg", "on": "tail", "at": [-0.597, 0.132], "h": 1.2972, "flip": true}
+  ],
+  "enginesigns": [
+    {"logo": "symbol:silk-avia-usa", "color": "#e0131c", "x": 1.9, "v": 0.0, "h": 1.3}
+  ]
+}

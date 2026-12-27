@@ -1,0 +1,19 @@
+{
+  "on": ["b77w"],
+  "body": "#cfd7d9",
+  "fin": "#213791",
+  "engine": "#213791",
+  "tip": "#cfd7d9",
+  "panes": false,
+  "shapes": [
+    {"below": [[0.1, -1.2], [0.13, -0.95], [0.3, -0.93], [0.5, -0.93], [1, -0.93]], "color": "#213791"}
+  ],
+  "emblems": [
+    {"logo": "file:NCR-tail.svg", "on": "tail", "at": [-1.8888, 0.1503], "h": 1.9455, "flip": true},
+    {"text": "We Deliver The World", "font": "arimo", "weight": 500, "color": "#e3e8ea", "on": "tail", "at": [-1.1224, -0.1378], "h": 0.1}
+  ],
+  "titles": [
+    {"logo": "game:NCR", "erase": [[0, 0.88, 1, 1]], "color": "#213791", "stretch": 0.92, "x": ["L1", -1.25], "v": 0.6, "h": 2.1},
+    {"text": "www.nationalairlines.aero", "font": "arimo", "weight": 500, "color": "#36437e", "x": ["L1", -1.65], "v": -1.35, "h": 0.5}
+  ]
+}

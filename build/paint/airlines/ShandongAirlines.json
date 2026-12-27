@@ -1,0 +1,20 @@
+{
+  "on": ["b738"],
+  "body": "#fdfdfd",
+  "fin": "#18214f",
+  "engine": "#fdfdfd",
+  "tip": "#18214f",
+  "emblems": [
+    {"logo": "symbol:shandong-airlines-cdg", "color": "#fdfdfd", "at": [0.62, 0.4], "h": 0.42, "flip": true}
+  ],
+  "titles": [
+    {"logo": "file:CDG-left.svg", "right": {"logo": "file:CDG-right.svg"}, "x": ["L1", -1.55], "v": 0.08, "h": 1.67},
+    {"logo": "file:CDG-zh.svg", "right": {"logo": "file:CDG-zhr.svg"}, "x": ["L1", 5.45], "v": 0.8, "h": 0.78},
+    {"text": "SHANDONG AIRLINES", "font": "marcellus", "weight": 400, "color": "#18214f", "stretch": 0.84, "x": ["L1", 11.75], "v": 0.78, "h": 0.55}
+  ],
+  "tipsigns": [
+    {"logo": "symbol:shandong-airlines-cdg", "color": "#fdfdfd", "flip": true, "face": "out", "at": 0.42, "h": 0.2, "dx": -0.03},
+    {"logo": "symbol:shandong-airlines-cdg", "color": "#fdfdfd", "flip": true, "face": "out", "at": 0.4, "h": 0.2, "dx": 9.91},
+    {"logo": "symbol:shandong-airlines-cdg", "color": "#fdfdfd", "flip": true, "face": "in", "at": 0.785, "h": 0.075, "dx": 0.865}
+  ]
+}

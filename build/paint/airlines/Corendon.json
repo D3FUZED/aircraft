@@ -1,0 +1,24 @@
+{
+  "on": ["b39m", "a359"],
+  "body": "#fdfdfd",
+  "shapes": [
+    {"behind": [[0.555, -1.05], [0.587, -0.93], [0.625, -0.6], [0.665, -0.15], [0.7, 0.35], [0.735, 1.0]], "color": "#ffcb05"},
+    {"behind": [[0.565, -1.05], [0.597, -0.93], [0.635, -0.6], [0.675, -0.15], [0.71, 0.35], [0.745, 1.0]], "color": "#d8140f"}
+  ],
+  "fin": "#d8140f",
+  "emblems": [
+    {"logo": "file:CND-left.svg", "side": "left", "at": [1.0767, 1.0207], "h": 0.4188, "rot": 48},
+    {"logo": "file:CND-right.svg", "side": "right", "at": [1.0032, 0.9704], "h": 0.4336, "rot": -47}
+  ],
+  "titles": [
+    {"logo": "game:CND", "recolor": {"#d81e05": "#d8140f", "#ffc61e": "#ffcb05"}, "x": ["L1", 0.72], "v": 0.45, "h": 1.82}
+  ],
+  "engine": "#d8140f",
+  "tip": "#d8140f",
+  "tipsigns": [
+    {"logo": "game:CND", "recolor": {"#d81e05": "#ffffff"}, "rot": 52, "at": 0.5, "h": 0.1, "face": "out"}
+  ],
+  "types": {
+    "a359": {"body": "#fdfdfd", "shapes": [], "fin": "#0a2ba0", "engine": "#0a2ba0", "tip": "#1fb395", "tipsigns": [], "emblems": [{"logo": "symbol:world2fly-wfl", "recolor": {"#da1b23": "#fb2f20", "#43c0b8": "#5fdcc0", "#2093d2": "#4da3f0"}, "at": [0.55, 0.42], "h": 0.44}], "titles": [{"logo": "flyt:world2fly-wfl", "recolor": {"#0e3078": "#0a32a5", "#da1b23": "#fb2f20", "#43c0b8": "#5fdcc0", "#2093d2": "#4da3f0"}, "x": ["L1", 0.12], "v": 0.83, "h": 1.6}, {"logo": "game:CND", "x": ["L1", 4.2], "v": -0.5, "h": 0.49, "right": {"x": ["L1", 4.2]}}]}
+  }
+}

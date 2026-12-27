@@ -1,0 +1,17 @@
+{
+  "on": ["a320"],
+  "body": "#fdfdfd",
+  "fin": "#fdfdfd",
+  "engine": "#fdfdfd",
+  "tip": "#e02246",
+  "titles": [
+    {"logo": "game:ABY", "color": "#e02246", "x": ["L1", 0.85], "v": 0.2, "h": 1.4},
+    {"x": ["L1", 10.2], "v": 0.62, "h": 0.42, "text": "العربية للطيران", "font": "cairo", "weight": 700, "color": "#e02246"}
+  ],
+  "emblems": [
+    {"logo": "file:ABY-tail.svg", "on": "tail", "flip": true, "at": [0.441, 0.1366], "h": 1.7274}
+  ],
+  "enginesigns": [
+    {"logo": "file:ABY-bird.svg", "color": "#e02246", "flip": true, "x": 1.75, "v": 0.15, "h": 0.95}
+  ]
+}

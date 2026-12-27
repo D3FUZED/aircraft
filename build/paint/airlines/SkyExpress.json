@@ -1,0 +1,20 @@
+{
+  "on": ["a20n", "a21n"],
+  "body": "#fdfdfd",
+  "fin": "#fdfdfd",
+  "titles": [
+    {"logo": "flyt:sky-express-seh", "color": "#213480", "x": ["L1", 0.46], "v": -0.61, "h": 2.68},
+    {"text": "Greece is bliss", "font": "montserrat", "weight": 500, "color": "#213480", "x": ["L2", -1.0], "align": "back", "v": -0.62, "h": 0.545}
+  ],
+  "emblems": [
+    {"logo": "file:SEH-tail.svg", "on": "tail", "at": [0.32, 0.1275], "h": 1.745, "flip": true}
+  ],
+  "engine": "#213480",
+  "enginesigns": [
+    {"text": "skyexpress.gr", "font": "montserrat", "weight": 600, "color": "#fdfdfd", "x": 1.55, "v": 0.15, "h": 0.25}
+  ],
+  "tip": "#da2861",
+  "types": {
+    "a21n": {"titles": [{"logo": "flyt:sky-express-seh", "part": [0, 0, 1, 0.64], "color": "#234496", "x": ["L1", 0.55], "v": -0.1, "h": 2.0}, {"logo": "flyt:sky-express-seh", "part": [0, 0.64, 1, 1], "color": "#234496", "x": ["L1", 0.55], "v": -1.62, "h": 0.57, "right": {"x": ["L1", 2.8]}}, {"text": "Greece is bliss", "font": "montserrat", "weight": 500, "color": "#234496", "x": ["L2", -2.0], "align": "back", "v": -0.62, "h": 0.545}], "emblems": [{"logo": "file:SEH-tail.svg", "recolor": {"#213480": "#234496"}, "on": "tail", "at": [0.32, 0.1275], "h": 1.745, "flip": true}], "engine": "#234496", "enginesigns": [{"text": "skyexpress.com", "font": "montserrat", "weight": 600, "color": "#fdfdfd", "x": 1.55, "v": 0.15, "h": 0.25}]}
+  }
+}

@@ -3,7 +3,8 @@ import sys,os,json; H=os.path.dirname(os.path.abspath(__file__)); sys.path.inser
 import numpy as np
 from PIL import Image
 C=np.array([(230,230,230),(177,215,138),(70,168,198),(15,123,182),(0,65,106),(160,170,180)],float) # from top to bottom
-a=np.asarray(Image.open('/work/originals/flightgear/fgdata/AI/Aircraft/738/Textures/AlaskaAirlines/738-tex.png').convert('RGB')).astype(float)
+try: a=np.asarray(Image.open('/work/originals/flightgear/fgdata/AI/Aircraft/738/Textures/AlaskaAirlines/738-tex.png').convert('RGB')).astype(float)
+except FileNotFoundError: a=None # only Alaska needs it: the other airlines can be drawn without that sheet
 def edges(x,y0,y1):
     c=a[y0:y1,x]; d=np.abs(c[:,None]-C[None]).max(2); r=np.where(d.min(1)<9,d.argmin(1),-1); runs=[]
     for i,v in enumerate(r):

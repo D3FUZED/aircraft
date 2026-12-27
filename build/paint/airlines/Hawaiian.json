@@ -1,0 +1,16 @@
+{
+  "on": ["a21n"],
+  "body": "#fdfdfd",
+  "fin": "#fdfdfd",
+  "engine": "#fdfdfd",
+  "tip": "#fdfdfd",
+  "emblems": [
+    {"logo": "file:ASA-a21n.svg", "on": "tail", "at": [-1.9303, 0.1727], "h": 1.8366, "flip": true}
+  ],
+  "titles": [
+    {"logo": "flyt:hawaiian-airlines-asa", "part": [0, 0.695, 1, 0.87], "color": "#3b2468", "stretch": 1.1, "x": ["L1", 0.75], "v": 0.71, "h": 0.87}
+  ],
+  "tipsigns": [
+    {"logo": "file:ASA-tip.svg", "at": 0.42, "h": 0.24}
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "on": ["at76"],
+  "body": "#1f2124",
+  "fin": "#1f2124",
+  "engine": "#1f2124",
+  "tip": "#1f2124",
+  "titles": [
+    {"logo": "flyt:alsie-express-mmd", "recolor": {"#68a2ba": "#80d3ec", "#9a989b": "#fdfaf6"}, "x": ["L1", -2.0], "v": -1.42, "h": 1.25},
+    {"logo": "file:MMD-exit.svg", "x": ["L1", 2.1], "align": "middle", "v": 0.0, "h": 1.2},
+    {"side": "left", "logo": "file:MMD-doorl.svg", "x": ["L1", 22.6], "align": "middle", "v": -0.3, "h": 2.75},
+    {"side": "right", "logo": "file:MMD-doorr.svg", "x": ["L1", 22.6], "align": "middle", "v": -0.63, "h": 1.74}
+  ]
+}

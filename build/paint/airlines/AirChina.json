@@ -1,0 +1,22 @@
+{
+  "on": ["b38m"],
+  "body": "#fdfdfd",
+  "fin": "#fdfdfd",
+  "engine": "#eef0f1",
+  "tip": "#fdfdfd",
+  "shapes": [
+    {"below": [[0, -0.24], [1, -0.24]], "color": "#e9ebed"},
+    {"between": [[[0, -0.265], [1, -0.265]], [[0, -0.43], [1, -0.43]]], "color": "#1b3f95"},
+    {"between": [[[0, -0.17], [1, -0.17]], [[0, -0.2], [1, -0.2]]], "color": "#1b3f95"}
+  ],
+  "titles": [
+    {"logo": "flyt:air-china-cca", "part": [0.32, 0, 1, 0.55], "color": "#15151a", "x": ["L1", 2.25], "v": 0.72, "h": 0.58},
+    {"logo": "file:CCA-zh.svg", "x": ["L1", 6.5], "v": 0.75, "h": 0.78}
+  ],
+  "emblems": [
+    {"logo": "game:CCA", "at": [0.6, 0.35], "h": 0.47, "flip": true}
+  ],
+  "tipsigns": [
+    {"logo": "game:CCA", "at": 0.6, "h": 0.2, "flip": true}
+  ]
+}

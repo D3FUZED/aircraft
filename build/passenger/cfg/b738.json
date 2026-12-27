@@ -82,10 +82,17 @@
    "paint": "/work/w4/dev/own/b737/b738_KLM.png"
   },
   "Tuifly": {
-   "paint": "yv3399/737-800yv/Models/Liveries-800/TUI-blue.png"
+   "paint": "/work/w4/dev/own/b737/b738_Tuifly.png"
   },
   "Norwegian": {
-   "paint": "yv3399/737-800yv/Models/Liveries-800/NAX.png"
+   "paint": "yv3399/737-800yv/Models/Liveries-800/NAX.png",
+   "patch": [
+    "/work/w4/dev/own/b737/b738_Default.png",
+    0.1431,
+    0.7852,
+    0.1489,
+    0.7918
+   ]
   },
   "SAS": {
    "paint": "yv3399/737-800yv/Models/Liveries-800/SAS.png"
@@ -107,10 +114,24 @@
    "paint": "yv3399/737-800yv/Models/Liveries-800/AFL.png"
   },
   "FlyDubai": {
-   "paint": "yv3399/737-800yv/Models/Liveries-800/FDB.png"
+   "paint": "yv3399/737-800yv/Models/Liveries-800/FDB.png",
+   "patch": [
+    "/work/w4/dev/own/b737/b738_Default.png",
+    0.1431,
+    0.7852,
+    0.1489,
+    0.7918
+   ]
   },
   "Turkish": {
-   "paint": "yv3399/737-800yv/Models/Liveries-800/THY.png"
+   "paint": "yv3399/737-800yv/Models/Liveries-800/THY.png",
+   "patch": [
+    "/work/w4/dev/own/b737/b738_Default.png",
+    0.1431,
+    0.7852,
+    0.1489,
+    0.7918
+   ]
   }
  },
  "doors": {

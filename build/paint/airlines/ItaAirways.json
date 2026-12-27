@@ -1,0 +1,22 @@
+{
+  "on": ["a20n", "a21n", "a320"],
+  "body": "#1f6dc7",
+  "fin": "#2c7ad3",
+  "shapes": [
+    {"on": "tail", "poly": [[0.082, 1.05], [0.733, 0], [0.421, -1.2], [0.507, -1.2], [0.819, 0], [0.376, 1.05]], "smooth": false, "color": "#0c6b45"},
+    {"on": "tail", "poly": [[0.376, 1.05], [0.819, 0], [0.507, -1.2], [0.603, -1.2], [0.914, 0], [0.705, 1.05]], "smooth": false, "color": "#fdfdfd"},
+    {"on": "tail", "poly": [[0.705, 1.05], [0.914, 0], [0.603, -1.2], [0.693, -1.2], [1.005, 0], [1.03, 1.05]], "smooth": false, "color": "#d5222b"}
+  ],
+  "titles": [
+    {"logo": "game:ITY", "recolor": {"#006e44": "#fdfdfd", "#c2251b": "#d5222b"}, "x": ["L1", 3.15], "align": "middle", "v": 0.74, "h": 0.98},
+    {"logo": "flyt:ita-airways-ity", "part": [0, 0.68, 1, 1], "color": "#fdfdfd", "x": ["L1", 3.15], "align": "middle", "v": -0.46, "h": 0.5}
+  ],
+  "emblems": [
+    {"logo": "file:ITY-tiles.svg", "on": "fin", "at": [0.32, 0.5], "h": 1.0, "alpha": 0.28, "flip": true}
+  ],
+  "engine": "#fdfdfd",
+  "enginesigns": [
+    {"logo": "file:ITY-engine.svg", "x": 1.45, "v": 0.0, "h": 0.95}
+  ],
+  "tip": "#fdfdfd"
+}

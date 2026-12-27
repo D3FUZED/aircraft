@@ -1,0 +1,20 @@
+{
+  "on": ["a320", "b738"],
+  "body": "#dcdee1",
+  "fin": "#dcdee1",
+  "engine": "#c9142e",
+  "tip": "#c9142e",
+  "shapes": [
+    {"below": [[["L2", -12.6], -2.5], [["L2", -12.2], -0.62], [["L2", -9], -0.5], [["L2", -4], -0.35], [["L2", 0], -0.28], [["L2", 1.5], -0.05], [["L2", 2.6], 0.3], [["L2", 3.2], 0.8], [["L2", 3.6], 3]], "color": "#c9142e"}
+  ],
+  "emblems": [
+    {"logo": "file:SDM-fin320.svg", "flip": true, "at": [0.2102, 0.4835], "h": 1.1322}
+  ],
+  "titles": [
+    {"logo": "file:SDM-body.svg", "flip": true, "x": ["L2", -15], "v": 0.36, "h": 4.52},
+    {"row": [{"logo": "flyt:rossiya-airlines-sdm"}], "color": "#c9142e", "x": ["L1", 1.0], "v": 0.75, "h": 0.95, "right": {"row": [{"logo": "symbol:rossiya-airlines-sdm"}, {"text": "ROSSIYA", "font": "montserrat", "weight": 600, "stretch": 1.42, "spacing": 0.06, "h": 0.5}], "gap": 0.4}}
+  ],
+  "types": {
+    "b738": {"tip": "#dcdee1", "tipsigns": [{"logo": "symbol:rossiya-airlines-sdm", "color": "#c9142e", "at": 0.33, "h": 0.2}], "emblems": [{"logo": "file:SDM-fin738.svg", "flip": true, "at": [-0.2635, 0.4864], "h": 1.1088}]}
+  }
+}

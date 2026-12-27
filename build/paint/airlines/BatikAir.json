@@ -1,0 +1,23 @@
+{
+  "on": ["b38m", "a333"],
+  "body": "#fdfdfd",
+  "fin": "#fdfdfd",
+  "engine": "#fdfdfd",
+  "tip": "#fdfdfd",
+  "emblems": [
+    {"logo": "file:MXD-tail.svg", "on": "tail", "at": [-0.4398, 0.2449], "h": 1.6173, "flip": true}
+  ],
+  "titles": [
+    {"row": [{"logo": "game:MXD", "part": [0, 0, 0.635, 1], "recolor": {"#c02555": "#ab1833"}, "h": 2.08, "v": 0.16}, {"logo": "file:MXD-flag.svg", "h": 1.45, "v": 0.27}], "gap": 0.55, "x": ["L1", 0.77]},
+    {"text": "MALAYSIA", "font": "barlow-condensed", "weight": 800, "color": "#6d1526", "stretch": 1.12, "x": ["L1", 5.25], "v": -0.9, "h": 0.66, "right": {"x": ["L1", 0.55]}}
+  ],
+  "enginesigns": [
+    {"logo": "game:MXD", "erase": [[0.2225, 0, 1, 1], [0.858, 0.38, 1, 1]], "recolor": {"#c02555": "#ab1833"}, "x": 1.55, "v": 0.1, "h": 0.95}
+  ],
+  "tipsigns": [
+    {"logo": "game:MXD", "erase": [[0.2225, 0, 1, 1], [0.858, 0.38, 1, 1]], "recolor": {"#c02555": "#ab1833"}, "face": "out", "at": 0.45, "h": 0.13}
+  ],
+  "types": {
+    "a333": {"tip": "#2d1f66", "tipsigns": [], "enginesigns": [], "emblems": [{"logo": "file:MXD-tail-a333.svg", "on": "fin", "at": [0.1056, 0.5569], "h": 1.1127, "flip": true}], "titles": [{"logo": "game:MXD", "part": [0, 0, 0.635, 1], "recolor": {"#c02555": "#ab1833"}, "x": ["L1", 0.63], "v": -0.45, "h": 3.0, "right": {"x": ["L1", 2.95]}}, {"text": "MALAYSIA", "font": "barlow-condensed", "weight": 800, "color": "#8c1730", "stretch": 1.12, "x": ["L1", 7.45], "v": -1.47, "h": 0.56, "right": {"x": ["L1", 0.6]}}]}
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "on": ["b738"],
+  "body": "#fdfdfd",
+  "fin": "#fdfdfd",
+  "engine": "#e65b38",
+  "tip": "#e65b38",
+  "emblems": [
+    {"logo": "file:KMF-tail.svg", "on": "tail", "at": [-2.1675, 0.2389], "h": 1.6321, "flip": true},
+    {"logo": "file:KMF-ring.svg", "at": [0.56, 0.38], "h": 0.4, "flip": true}
+  ],
+  "titles": [
+    {"logo": "flyt:kam-air-kmf", "part": [0.17, 0, 1, 1], "color": "#264a78", "x": ["L1", 1.75], "v": 0.78, "h": 0.93, "stretch": 1.08},
+    {"text": "www.kamair.com", "font": "arimo", "weight": 700, "italic": true, "color": "#264a78", "x": ["L2", -7.1], "v": -0.62, "h": 0.46}
+  ],
+  "enginesigns": [
+    {"logo": "file:KMF-bird.svg", "x": 1.75, "v": 0.05, "h": 0.62, "flip": true}
+  ],
+  "tipsigns": [
+    {"logo": "file:KMF-bird.svg", "at": 0.4, "h": 0.16}
+  ]
+}

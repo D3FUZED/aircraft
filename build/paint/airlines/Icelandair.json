@@ -1,0 +1,27 @@
+{
+  "on": ["b38m", "a21n", "b39m", "b752"],
+  "body": "#fdfdfd",
+  "fin": "#18278c",
+  "shapes": [
+    {"behind": [[["fin", 0.45], 1.6], [["fin", 0], 1.0], [["fin", -0.8], 0.08], [["fin", -1.7], -0.48], [["fin", -2.7], -0.92], [["fin", -3.5], -1.3]], "color": "#5cc4ee"},
+    {"behind": [[["fin", 1.7], 1.6], [["fin", 1.25], 1.0], [["fin", 0.1], -0.14], [["fin", -1.15], -0.8], [["fin", -2.1], -1.3]], "color": "#18278c"},
+    {"behind": [[["finend", 0.1], 1.6], [["finend", -0.1], 0.8], [["finend", -0.65], -0.6], [["finend", -0.85], -2]], "color": "#fdfdfd"},
+    {"on": "fin", "poly": [[-0.12, -0.1], [0.085, -0.1], [0.185, 0], [0.62, 0.868], [1.3, 0.868], [1.3, 1.3], [-0.02, 1.3], [-0.02, 0]], "smooth": false, "color": "#5cc4ee"},
+    {"on": "fin", "poly": [[-0.1, -0.1], [0, 0], [0, 1.2], [-9, 1.2], [-9, -0.1]], "smooth": false, "color": "#fdfdfd"},
+    {"on": "fin", "xv": true, "poly": [[["finend", 0.35], -0.5], [["finend", 0.35], 1.1], [1.1, 1.1], [1.1, -0.5]], "smooth": false, "color": "#fdfdfd"}
+  ],
+  "titles": [
+    {"logo": "flyt:icelandair-ice", "part": [0, 0.4, 0.772, 0.84], "color": "#18278c", "stretch": 1.1, "x": ["L1", 1.9], "v": 0.0, "h": 1.72}
+  ],
+  "emblems": [
+    {"logo": "file:ICE.svg", "at": [0.5, 0.27], "h": 0.25, "flip": true}
+  ],
+  "engine": "#18278c",
+  "tip": "#18278c",
+  "tipsigns": [
+    {"logo": "file:ICE.svg", "face": "in", "at": 0.45, "h": 0.16, "flip": true}
+  ],
+  "types": {
+    "a21n": {"titles": [{"logo": "flyt:icelandair-ice", "part": [0, 0.4, 0.772, 0.84], "color": "#18278c", "stretch": 1.1, "x": ["L1", 3.0], "v": 0.0, "h": 1.63}], "emblems": [{"logo": "file:ICE.svg", "at": [0.5, 0.34], "h": 0.29, "flip": true}], "shapes": [{"behind": [[["fin", 0.45], 1.6], [["fin", 0], 1.0], [["fin", -0.8], 0.08], [["fin", -1.7], -0.48], [["fin", -2.7], -0.92], [["fin", -3.5], -1.3]], "color": "#5cc4ee"}, {"behind": [[["fin", 1.45], 1.6], [["fin", 1.0], 1.0], [["fin", -0.15], -0.14], [["fin", -1.4], -0.8], [["fin", -2.35], -1.3]], "color": "#18278c"}, {"behind": [[["finend", 0.1], 1.6], [["finend", -0.1], 0.8], [["finend", -0.65], -0.6], [["finend", -0.85], -2]], "color": "#fdfdfd"}, {"on": "fin", "poly": [[-0.12, -0.1], [0.085, -0.1], [0.185, 0], [0.62, 0.868], [1.3, 0.868], [1.3, 1.3], [-0.02, 1.3], [-0.02, 0]], "smooth": false, "color": "#5cc4ee"}, {"on": "fin", "poly": [[-0.1, -0.1], [0, 0], [0, 1.2], [-9, 1.2], [-9, -0.1]], "smooth": false, "color": "#fdfdfd"}, {"on": "fin", "xv": true, "poly": [[["finend", 0.35], -0.5], [["finend", 0.35], 1.1], [1.1, 1.1], [1.1, -0.5]], "smooth": false, "color": "#fdfdfd"}]}
+  }
+}

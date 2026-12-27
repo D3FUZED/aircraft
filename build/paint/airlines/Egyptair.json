@@ -1,0 +1,20 @@
+{
+  "on": ["a21n", "b38m"],
+  "body": "#fdfdfd",
+  "fin": "#14275a",
+  "engine": "#fdfdfd",
+  "tip": "#fdfdfd",
+  "emblems": [
+    {"logo": "file:MSR-fin.svg", "at": [0.26, 0.5], "h": 1.08, "flip": true}
+  ],
+  "titles": [
+    {"logo": "file:MSR-body-left.svg", "right": {"logo": "file:MSR-body-right.svg"}, "x": ["L1", 0.8], "v": -0.253, "h": 4.02, "wrap": false},
+    {"logo": "flyt:egyptair-msr", "part": [0, 0, 0.84, 1], "color": "#14275a", "x": ["L1", 9.9], "v": 0, "h": 1.9}
+  ],
+  "shapes": [
+    {"on": "fin", "poly": [[1.04, -2], [1.04, 0.15], [4, 0.15], [4, -2]], "smooth": false, "color": "#fdfdfd"}
+  ],
+  "types": {
+    "a21n": {"shapes": [{"on": "fin", "poly": [[1.04, -2], [1.04, 0.15], [4, 0.15], [4, -2]], "smooth": false, "color": "#fdfdfd"}, {"on": "fin", "xv": true, "before": [[0.8, 9], [0.8, -9]], "smooth": false, "color": "#fdfdfd"}]}
+  }
+}

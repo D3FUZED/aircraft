@@ -1,0 +1,19 @@
+{
+  "on": ["a321", "a20n"],
+  "body": "#fdfdfd",
+  "fin": "#fdfdfd",
+  "engine": "#fdfdfd",
+  "tip": "#fdfdfd",
+  "emblems": [
+    {"logo": "file:AFR-tail.svg", "flip": true, "at": [0.6749, 0.6281], "h": 1.132}
+  ],
+  "titles": [
+    {"logo": "flyt:air-france-afr", "x": ["L1", 1.0], "v": 0.62, "h": 0.6}
+  ],
+  "enginesigns": [
+    {"logo": "file:AFR-seahorse.svg", "x": 0.75, "v": 0.15, "h": 0.5, "flip": true}
+  ],
+  "types": {
+    "a20n": {"tip": "#10205a", "titles": [{"logo": "flyt:air-france-afr", "x": ["L1", 1.1], "v": 0.74, "h": 0.78}, {"logo": "file:AFR-seahorse.svg", "flip": true, "x": ["L1", -1.55], "v": -0.02, "h": 0.62}], "enginesigns": [{"logo": "file:AFR-seahorse.svg", "x": 1.45, "v": 0.12, "h": 0.82, "flip": true}]}
+  }
+}

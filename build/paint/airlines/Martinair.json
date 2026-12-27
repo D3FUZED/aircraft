@@ -1,0 +1,27 @@
+{
+  "on": ["b77w"],
+  "body": "#00a4e4",
+  "fin": "#fdfdfd",
+  "engine": "#fdfdfd",
+  "tip": "#fdfdfd",
+  "panes": false,
+  "shapes": [
+    {"below": [[0, -0.36], [0.035, -0.47], [0.077, -0.477], [0.167, -0.385], [0.288, -0.25], [0.42, -0.2], [0.56, -0.19], [0.8, -0.16], [0.89, -0.09], [0.953, -0.02], [1, 0.1]], "color": "#00387b"},
+    {"below": [[0, -0.41], [0.035, -0.52], [0.077, -0.527], [0.167, -0.435], [0.288, -0.3], [0.42, -0.25], [0.56, -0.24], [0.8, -0.21], [0.89, -0.14], [0.953, -0.07], [1, 0.05]], "color": "#fdfdfd"}
+  ],
+  "titles": [
+    {"row": [{"logo": "game:KLM", "color": "#fdfdfd", "h": 1.03, "v": 0.68}, {"text": "Royal Dutch Airlines", "font": "inter", "weight": 500, "h": 0.37, "v": 0.38, "color": "#fdfdfd"}], "gap": 0.2, "x": 0.157},
+    {"logo": "file:MPH-cargo.svg", "x": 0.284, "v": 0.4, "h": 1.42},
+    {"row": [{"text": "Operated by", "font": "inter", "weight": 500, "color": "#5a5a5a", "h": 0.2, "v": -2.06}, {"logo": "symbol:martinair-mph", "h": 0.5, "v": -2.0}, {"logo": "flyt:martinair-mph", "part": [0.29, 0, 1, 1], "h": 0.42, "v": -1.98}], "gap": 0.15, "x": 0.165, "right": {"row": [{"text": "Operated by", "font": "inter", "weight": 500, "color": "#5a5a5a", "h": 0.2, "v": -2.06}, {"logo": "flyt:martinair-mph", "part": [0.29, 0, 1, 1], "h": 0.42, "v": -1.98}, {"logo": "file:MPH-right.svg", "h": 0.5, "v": -2.0}]}}
+  ],
+  "emblems": [
+    {"logo": "game:KLM", "at": [0.5, 0.43], "h": 0.25},
+    {"logo": "file:MPH-cargo-grey.svg", "at": [0.52, 0.2], "h": 0.07}
+  ],
+  "enginesigns": [
+    {"logo": "game:KLM", "x": 1.6, "v": 0.2, "h": 0.5}
+  ],
+  "tipsigns": [
+    {"logo": "game:KLM", "at": 0.4, "h": 0.3}
+  ]
+}

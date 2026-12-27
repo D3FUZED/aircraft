@@ -1,0 +1,23 @@
+{
+  "on": ["a321", "a320"],
+  "body": "#fdfdfd",
+  "shapes": [
+    {"behind": [[0.705, 1.2], [0.735, 1.0], [0.775, 0.6], [0.818, 0.2], [0.838, -0.07], [0.857, -0.27], [0.868, -0.5], [0.874, -1.2]], "color": "#144a9c"}
+  ],
+  "fin": "#144a9c",
+  "emblems": [
+    {"logo": "file:UZS-lion.svg", "at": [0.535, 0.39], "h": 0.82, "flip": true}
+  ],
+  "titles": [
+    {"logo": "flyt:air-samarkand-uzs", "erase": [[0, 0, 0.19, 1]], "color": "#1b3a86", "x": ["L1", 1.1], "v": 0.8, "h": 0.78},
+    {"text": "fly easy", "font": "mulish", "weight": 600, "color": "#1b3a86", "x": ["L1", 10.3], "v": 0.62, "h": 0.38}
+  ],
+  "engine": "#144a9c",
+  "enginesigns": [
+    {"logo": "symbol:air-samarkand-uzs", "color": "#f4f2ec", "x": 2.1, "v": 0.1, "h": 1.0}
+  ],
+  "tip": "#144a9c",
+  "types": {
+    "a321": {"titles": [{"logo": "flyt:air-samarkand-uzs", "erase": [[0, 0, 0.19, 1]], "color": "#1b3a86", "x": ["L1", 0.9], "v": 0.8, "h": 0.72}, {"text": "fly easy", "font": "mulish", "weight": 600, "color": "#1b3a86", "x": ["L1", 9.6], "v": 0.62, "h": 0.38}], "tipsigns": [{"logo": "symbol:air-samarkand-uzs", "color": "#f4f2ec", "face": "out", "at": 0.453, "h": 0.206, "dx": 0.49}, {"logo": "symbol:air-samarkand-uzs", "color": "#f4f2ec", "face": "out", "at": 0.531, "h": 0.177, "dx": 1.88}, {"logo": "symbol:air-samarkand-uzs", "color": "#f4f2ec", "face": "in", "at": 0.441, "h": 0.211, "dx": 0.41}]}
+  }
+}

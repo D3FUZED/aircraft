@@ -1,0 +1,23 @@
+{
+  "on": ["a21n"],
+  "body": "#fdfdfd",
+  "fin": "#fdfdfd",
+  "engine": "#fdfdfd",
+  "tip": "#fdfdfd",
+  "shapes": [
+    {"on": "tail", "poly": [[-0.17, 0.0], [-0.3, 0.02], [-0.3, 0.2], [-0.02, 0.24], [-0.02, 1.2], [1.05, 1.2], [1.02, 0.0], [0.93, -1.2], [-0.98, -1.2]], "smooth": false, "color": "#05164d"},
+    {"poly": [[["L1", 0.52], -0.12], [["L1", 0.76], -0.12], [["L1", 0.76], 0.16], [["L1", 0.52], 0.16]], "smooth": false, "color": "#f6b01e"}
+  ],
+  "emblems": [
+    {"logo": "game:DLH", "color": "#ffffff", "at": [0.53, 0.335], "h": 0.47, "flip": true}
+  ],
+  "titles": [
+    {"logo": "flyt:lufthansa-dlh", "part": [0.28, 0, 1, 1], "color": "#05164d", "x": ["L1", 0.8], "v": 0.76, "h": 1.02},
+    {"logo": "game:DLH", "color": "#05164d", "flip": true, "x": ["L1", -1.75], "align": "middle", "v": -0.75, "h": 0.55}
+  ],
+  "tipsigns": [
+    {"logo": "game:DLH", "color": "#05164d", "flip": true, "face": "in", "dx": 0.3, "at": 0.42, "h": 0.25},
+    {"logo": "game:DLH", "color": "#05164d", "flip": true, "face": "out", "dx": 0.72, "at": 0.61, "h": 0.16},
+    {"logo": "game:DLH", "color": "#05164d", "flip": true, "face": "out", "dx": -0.94, "at": 0.54, "h": 0.215}
+  ]
+}

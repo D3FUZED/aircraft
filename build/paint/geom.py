@@ -1,0 +1,95 @@
+# geom.py: where every point of an aircraft's picture lies on the aircraft, and which part it is. Reads only the game's own files (model.json through dump.mjs, meta.json, windows.json, Default.webp).
+import os,json,re,numpy as np
+from comp import comps
+H=os.path.dirname(os.path.abspath(__file__)); B=H+'/work'; A=os.path.abspath(H+'/../../assets/aircraft'); W,HT,SS=2048,1024,2
+META=json.load(open(A+'/meta.json')); WIN=json.load(open(A+'/windows.json'))
+BODY,FIN,ENG,TIP,GDOOR=1,2,3,4,5
+RAD={'e175':1.505,'e190':1.505,'e295':1.505,'at76':1.43,'at7f':1.43} # half the width where the measuring below goes wrong
+SHAPE={'at7f':'at76','b75f':'b752','b76f':'b763'}
+TIPS={'a320','a321','a20n','a21n','b737','b738','b739','b38m','b39m','b752','a332','a333','a359','a388','e175','e190','e295'}
+def straight(t,P): # some aircraft stand a little nose down: turned back, so that a row of windows runs level
+    w=WIN.get(t) or WIN.get(SHAPE.get(t)) or {}; k=w.get('k',SLOPE.get(t,0)); P=P.copy(); P[...,1]-=k*P[...,2]; return P
+WY={'a20n':4.40,'a320':4.38,'a321':4.36,'a332':6.18,'a333':6.22,'a359':5.97,'a388':6.25,'at76':2.32,'at7f':2.32,'b752':4.98,'b75f':4.98,'b763':5.15,'b76f':5.15,'b772':6.28,'b788':5.92,'e175':3.62,'e190':3.56,'e295':3.86} # height of the row of cabin windows, found with winrow.py, where windows.json has none
+SLOPE={'a332':0.0255,'a333':0.024,'b772':0.009,'b788':0.0045}
+def frame(t): # the measures that places are counted from
+    M=META[t]; a,part,c=comps(t); a=a.copy(); a[...,:3]=P=straight(t,a[...,:3]); cen=P.mean(1); A3=np.linalg.norm(np.cross(P[:,1]-P[:,0],P[:,2]-P[:,0]),axis=1)/2; crown=M['crown']; L=M['len']
+    mid=(np.abs(cen[:,2])<L*.32)&(np.abs(cen[:,0])<3.8)&(cen[:,1]<crown+.05)&(cen[:,1]>crown*.45); z=cen[:,2]
+    n=np.cross(P[:,1]-P[:,0],P[:,2]-P[:,0]); n/=np.maximum(1e-9,np.linalg.norm(n,axis=1,keepdims=True))
+    front=(z>M['nose']+L*.17)&(z<M['nose']+L*.30)&(np.abs(cen[:,0])<3.8)&(A3>.004)&(part==0); q=P[front].reshape(-1,3); q=q[q[:,1]>crown*.12]
+    cuts=[] # cut the body across in front of the wing: its top, its underside and its width
+    big=[P[c==i] for i in np.unique(c) if (part[c==i]==0).mean()>.2 and np.abs(P[c==i][...,0]).min()<.6 and np.abs(P[c==i][...,0]).max()>.8]; B=np.concatenate(big) if big else P[part==0]
+    for zz in np.linspace(M['nose']+L*.17,M['nose']+L*.30,12):
+        pts=[]
+        for i,j in ((0,1),(1,2),(2,0)):
+            z0,z1=B[:,i,2],B[:,j,2]; m=(z0-zz)*(z1-zz)<0; k=((zz-z0[m])/(z1[m]-z0[m]))[:,None]; pts.append(B[m][:,i]+k*(B[m][:,j]-B[m][:,i]))
+        q=np.concatenate(pts); q=q[np.abs(q[:,0])<3.8]
+        if len(q)>5: cuts.append((q[np.abs(q[:,0])<.6][:,1].max(),q[np.abs(q[:,0])<.6][:,1].min(),np.abs(q[:,0]).max()))
+    cuts=np.array(cuts); crown=float(np.median(cuts[:,0])); belly=float(np.median(cuts[:,1])); R=RAD.get(t) or float(np.median(cuts[:,2])); D=crown-belly
+    fin=(np.abs(cen[:,0])<.7)&(cen[:,1]>crown+.15)&(z>L*.1)&(np.abs(n[:,0])>.35); f=P[fin].reshape(-1,3); top=f[:,1].max()
+    T=P[fin]; lines=[]
+    for y in np.linspace(crown+.12*(top-crown),crown+.94*(top-crown),14):
+        zs=[]
+        for i,j in ((0,1),(1,2),(2,0)):
+            y0,y1=T[:,i,1],T[:,j,1]; m=(y0-y)*(y1-y)<0; k=(y-y0[m])/(y1[m]-y0[m]); zs.append(T[m,i,2]+k*(T[m,j,2]-T[m,i,2]))
+        zs=np.concatenate(zs); 
+        if len(zs): lines.append((y,zs.min(),zs.max()))
+    l=np.array(lines); up=l[len(l)//3:]; le=np.polyfit(up[:,0],up[:,1],1); te=np.polyfit(up[:,0],up[:,2],1) # straight edges of the fin, without the fillet in front of it
+    win=WIN.get(t) or {}; wy=WY.get(t) or win.get('y') or belly+.60*D; d={x['name']:x for x in M['doors']}
+    f={'t':t,'crown':crown,'belly':float(belly),'R':float(R),'D':float(D),'win':float(wy),'nose':M['nose'],'tail':M['tail'],'L':L,'k':float(R/1.975),'fintop':float(top),'le':le.tolist(),'te':te.tolist(),'span':M['span'],
+       'lines':l.tolist()}
+    f['L1']=d['L1']['hi'][2] if 'L1' in d and d['L1']['hi'][2]<0 else M['nose']+.14*L; back=[x for x in M['doors'] if x['name'][0]=='L' and x['lo'][2]>L*.12]; f['L2']=max(back,key=lambda x:x['lo'][2])['lo'][2] if back else M['tail']-.22*L; f['finroot']=float(np.polyval(le,crown)); f['finend']=float(np.polyval(te,crown))
+    return f,a,part,c,n,A3
+def engines(P,part,c,A3,n,L): # the covers: large round pieces under the wings
+    out=[]; box={}
+    for i in np.unique(c):
+        m=c==i; p=P[m].reshape(-1,3); lo,hi=p.min(0),p.max(0); box[i]=(m,lo,hi,A3[m].sum())
+    for side in (-1,1):
+        E=[(i,)+b for i,b in box.items() if b[1][0]*side>1.2 and b[2][0]*side>1.2 and 1.<b[2][2]-b[1][2]<9 and b[3]>2 and .55<(b[2][0]-b[1][0])/(b[2][1]-b[1][1])<1.6 and (part[b[0]]==0).all() and b[2][0]-b[1][0]>.7]
+        groups=[]
+        for e in sorted(E,key=lambda e:-e[4]):
+            x=(e[2][0]+e[3][0])/2; g=[q for q in groups if abs(q['x']-x)<1.2]
+            if g: continue
+            groups.append({'x':x,'y':(e[2][1]+e[3][1])/2,'r':max(e[3][0]-e[2][0],e[3][1]-e[2][1])/2,'lo':e[2],'hi':e[3],'id':e[0]})
+        for g in groups:
+            ids=[]
+            for i,(m,lo,hi,ar) in box.items():
+                p=P[m].reshape(-1,3); r=np.hypot(p[:,0]-g['x'],p[:,1]-g['y'])
+                if ar>.25 and np.median(r)>.72*g['r'] and r.max()<1.22*g['r'] and (part[m]==0).all() and hi[2]>g['lo'][2]-4 and lo[2]<g['hi'][2]+.6: ids.append(i)
+            ids=ids or [g['id']]; q=P[np.isin(c,ids)].reshape(-1,3); out.append({'x':float(g['x']),'y':float(g['y']),'r':float(g['r']),'z0':float(q[:,2].min()),'z1':float(q[:,2].max()),'ids':ids})
+    return out
+def build(t,force=False):
+    fn=f'{B}/cache/{t}.npz'; src=[f'{B}/geo/{t}.f32',os.path.abspath(__file__)]
+    if not force and os.path.exists(fn) and os.path.getmtime(fn)>max(map(os.path.getmtime,src)):
+        d=np.load(fn,allow_pickle=False); r={k:d[k] for k in d.files if k!='frame'}; r['frame']=json.loads(str(d['frame'])); return r
+    F,a,part,c,n,A3=frame(t); P=a[...,:3]; U=a[...,3:]; E=engines(P,part,c,A3,n,F['L']); F['eng']=[{k:v for k,v in e.items() if k!='ids'} for e in E]; cen=P.mean(1); M=META[t]
+    cls=np.zeros(len(P),'i1'); half=F['span']/2; crown=F['crown']; yc=(crown+F['belly'])/2
+    G={i+1 for i,m in enumerate(M['moves']) if m['ch']=='G'}; GD=[i for i in G if re.search('door|gd',M['moves'][i-1]['name'],re.I)]; gear=np.isin(part,list(G)); gdoor=np.isin(part,GD)
+    rad=np.c_[cen[:,0],cen[:,1]-yc]; rn=np.linalg.norm(rad,axis=1); out=(n[:,:2]*rad).sum(1)/np.maximum(rn,1e-6)
+    one=np.zeros(len(P),bool) # wings, tailplanes and engines: pieces on one side only that reach out
+    for i in np.unique(c): q=P[c==i][...,0]; one[c==i]=(q.min()>-.35 or q.max()<.35) and np.abs(q).max()>F['R']*1.35
+    b=~one&(np.abs(cen[:,0])<F['R']+.12)&((cen[:,1]<crown+.12)|((np.abs(n[:,0])<.5)&(cen[:,1]<crown+.9*F['k'])))&((out>.05)|(np.abs(n[:,2])>.5))&~gear&(cen[:,1]>F['belly']-.75*F['k']); cls[b]=BODY
+    f=(np.abs(cen[:,0])<.75)&(cen[:,1]>crown)&(cen[:,2]>F['L']*.05)&(np.abs(n[:,0])>.3)&(cen[:,1]<F['fintop']+.1); cls[f]=FIN
+    fc={i for i in np.unique(c[f]) if (f&(c==i)).sum()>.6*(c==i).sum()}; cls[np.isin(c,list(fc))&(np.abs(n[:,0])>.3)]=FIN
+    for k,e in enumerate(E):
+        m=np.isin(c,e['ids']); r=np.c_[cen[:,0]-e['x'],cen[:,1]-e['y']]; o=(n[:,:2]*r).sum(1)/np.maximum(np.linalg.norm(r,axis=1),1e-6); nr=np.linalg.norm(n[:,:2],axis=1); cls[m&(o>(.12 if t in('at76','at7f') else .6)*np.maximum(nr,.2))&(cen[:,1]<e['y']+1.08*e['r'])]=ENG
+    cls[(np.abs(cen[:,0])>half*.9)&(np.abs(n[:,0])>.45)&(cls==0)&(t in TIPS)]=TIP
+    cls[gdoor&(np.abs(cen[:,0])<F['R']+1.2)&(cen[:,1]>F['belly']-2.2*F['k'])]=GDOOR
+    w,h=W*SS,HT*SS; idx=np.full((h,w),-1,'i4'); Q=np.stack([U[...,0]*w-.5,U[...,1]*h-.5],2).astype('f8'); order=np.nonzero(cls)[0]
+    Aff=np.full((len(P),3,3),np.nan)
+    for k in order:
+        q=Q[k]; d=(q[1,1]-q[2,1])*(q[0,0]-q[2,0])+(q[2,0]-q[1,0])*(q[0,1]-q[2,1])
+        if abs(d)<1e-6: continue
+        Aff[k]=np.linalg.solve(np.c_[q,np.ones(3)],P[k].astype('f8')).T; lo=np.floor(q.min(0)).astype(int).clip(0); hi=np.minimum(np.ceil(q.max(0)).astype(int),[w-1,h-1]); X,Y=np.meshgrid(np.arange(lo[0],hi[0]+1),np.arange(lo[1],hi[1]+1))
+        u=((q[1,1]-q[2,1])*(X-q[2,0])+(q[2,0]-q[1,0])*(Y-q[2,1]))/d; v=((q[2,1]-q[0,1])*(X-q[2,0])+(q[0,0]-q[2,0])*(Y-q[2,1]))/d; m=(u>=-1e-4)&(v>=-1e-4)&(1-u-v>=-1e-4); idx[Y[m],X[m]]=k
+    for i in range(10): # run on a little past the edge of every piece
+        for dy,dx in ((0,1),(0,-1),(1,0),(-1,0)):
+            r=np.roll(idx,(dy,dx),(0,1)); m=(idx<0)&(r>=0); idx[m]=r[m]
+    ys,xs=np.nonzero(idx>=0); k=idx[ys,xs]; pos=np.einsum('nij,nj->ni',Aff[k],np.stack([xs,ys,np.ones(len(xs))],1)).astype('f4')
+    top=[]; bz=(cls==BODY)&(np.abs(cen[:,0])>.42*F['k'])&(np.abs(cen[:,0])<.95*F['k'])&(n[:,1]>.3)&(cen[:,1]>yc); zz=np.linspace(0,F['tail'],40)
+    for z in zz: m=bz&(P[:,:,2].min(1)<=z)&(P[:,:,2].max(1)>=z); top.append(P[m][:,:,1].max() if m.any() else np.nan)
+    top=np.array(top); ok=~np.isnan(top); root=np.interp(np.linspace(0,F['tail'],40),zz[ok],top[ok]); F['root']=[zz.tolist(),root.tolist()]; ck=cls[k]; near=((ck==FIN)|(ck==BODY))&(pos[:,2]>0)&(np.abs(pos[:,0])<.62*F['k']); nx=np.abs(n[k,0]); up=pos[:,1]>np.interp(pos[:,2],zz,root)+.05*F['k']; isfin=near&up&(nx>.45); ck=np.where(near&~isfin&(pos[:,1]<np.interp(pos[:,2],zz,root)+.05*F['k']),BODY,np.where(isfin,FIN,ck)).astype('i1')
+    r=dict(ys=ys.astype('i2'),xs=xs.astype('i2'),P=pos,N=n[k].astype('f4'),cls=ck); np.savez(fn,frame=json.dumps(F),**r); r['frame']=F; return r
+if __name__=='__main__':
+    import sys,time
+    for t in (sys.argv[1:] or sorted(META)):
+        t0=time.time(); g=build(t,True); F=g['frame']; print(t,{k:(round(v,2) if isinstance(v,float) else v) for k,v in F.items() if k not in('lines','eng')},[{k:round(v,2) for k,v in e.items()} for e in F['eng']],{n:int((g['cls']==i).sum()/4) for n,i in (('body',1),('fin',2),('eng',3),('tip',4),('gdoor',5))},round(time.time()-t0,1),'s')

@@ -1,0 +1,19 @@
+{
+  "on": ["a20n", "a321", "a21n"],
+  "body": "#fdfdfd",
+  "fin": "#fdfdfd",
+  "engine": "#f8bd0c",
+  "tip": "#f8bd0c",
+  "emblems": [
+    {"logo": "file:VLG-dots.svg", "on": "tail", "flip": true, "at": [0.2585, 0.2209], "h": 1.7209}
+  ],
+  "titles": [
+    {"logo": "file:VLG-com.svg", "x": ["L1", 1.0], "v": 0.93, "h": 1.43}
+  ],
+  "enginesigns": [
+    {"logo": "file:VLG-engine.svg", "x": 1.5, "v": 0.05, "h": 0.42}
+  ],
+  "types": {
+    "a321": {"titles": [{"logo": "file:VLG-com.svg", "x": ["L1", 0.6], "v": 0.93, "h": 1.43}]}
+  }
+}

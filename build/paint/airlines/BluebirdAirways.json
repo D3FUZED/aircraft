@@ -1,0 +1,16 @@
+{
+  "on": ["b738"],
+  "body": "#fdfdfd",
+  "fin": "#1c3697",
+  "engine": "#1c3697",
+  "tip": "#1c3697",
+  "emblems": [
+    {"logo": "symbol:bluebird-airways-bbg", "color": "#fdfdfd", "at": [0.6, 0.43], "h": 0.46, "flip": true}
+  ],
+  "titles": [
+    {"row": [{"text": "blue", "font": "open-sans", "weight": 600, "color": "#8db2e8", "h": 0.93, "v": 0.73}, {"logo": "symbol:bluebird-airways-bbg", "color": "#1c3c98", "h": 1.64, "v": 0.39}, {"text": "ird", "font": "open-sans", "weight": 700, "color": "#1c3c98", "h": 0.93, "v": 0.73}], "gap": 0.12, "x": ["L1", 1.4]}
+  ],
+  "enginesigns": [
+    {"text": "bluebirdair.com", "font": "open-sans", "weight": 700, "italic": true, "color": "#fdfdfd", "x": 1.95, "v": 0.05, "h": 0.29}
+  ]
+}

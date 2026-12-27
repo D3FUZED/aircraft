@@ -1,0 +1,21 @@
+{
+  "on": ["b772"],
+  "body": "#fdfdfd",
+  "fin": "#fdfdfd",
+  "engine": "#e6e8ea",
+  "tip": "#fdfdfd",
+  "panes": false,
+  "titles": [
+    {"logo": "flyt:china-cargo-airlines-ckk", "part": [0, 0, 0.235, 1], "recolor": {"#282788": "#2a2c70"}, "x": ["L1", 2.0], "v": 0.6, "h": 0.64, "flip": true},
+    {"logo": "flyt:china-cargo-airlines-ckk", "part": [0.2845, 0.2, 0.4037, 0.7], "x": ["L1", 3.5], "align": "middle", "v": 0.6, "h": 0.69},
+    {"logo": "flyt:china-cargo-airlines-ckk", "part": [0.4037, 0.2, 0.523, 0.7], "x": ["L1", 4.4], "align": "middle", "v": 0.6, "h": 0.69},
+    {"logo": "flyt:china-cargo-airlines-ckk", "part": [0.523, 0.2, 0.6422, 0.7], "x": ["L1", 5.3], "align": "middle", "v": 0.6, "h": 0.69},
+    {"logo": "flyt:china-cargo-airlines-ckk", "part": [0.6422, 0.2, 0.7615, 0.7], "x": ["L1", 6.2], "align": "middle", "v": 0.6, "h": 0.69},
+    {"logo": "flyt:china-cargo-airlines-ckk", "part": [0.7615, 0.2, 0.8808, 0.7], "x": ["L1", 7.1], "align": "middle", "v": 0.6, "h": 0.69},
+    {"logo": "flyt:china-cargo-airlines-ckk", "part": [0.8808, 0.2, 1.0, 0.7], "x": ["L1", 8.0], "align": "middle", "v": 0.6, "h": 0.69},
+    {"logo": "flyt:china-cargo-airlines-ckk", "part": [0.28, 0.75, 0.707, 1], "color": "#2a2c70", "x": ["L1", 8.9], "v": 0.6, "h": 0.5}
+  ],
+  "emblems": [
+    {"logo": "game:CES", "at": [0.55, 0.365], "h": 0.49, "flip": true}
+  ]
+}

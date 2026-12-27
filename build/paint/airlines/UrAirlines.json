@@ -1,0 +1,14 @@
+{
+  "on": ["a320"],
+  "body": "#fdfdfd",
+  "fin": "#fdfdfd",
+  "engine": "#f4f5f6",
+  "tip": "#fdfdfd",
+  "titles": [
+    {"logo": "symbol:ur-airlines-ubd", "color": "#ae8a55", "x": ["L1", 0.8], "v": 0.6, "h": 0.68, "flip": true},
+    {"logo": "flyt:ur-airlines-ubd", "part": [0.153, 0.638, 1, 1], "color": "#1c2b5e", "x": ["L1", 2.14], "v": 0.55, "h": 0.6, "erase": [[0, 0, 0.1595, 0.66]]}
+  ],
+  "enginesigns": [
+    {"logo": "symbol:ur-airlines-ubd", "color": "#ae8a55", "x": 2.0, "v": 0.17, "h": 0.8, "flip": true}
+  ]
+}

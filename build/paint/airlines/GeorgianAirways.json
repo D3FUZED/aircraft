@@ -1,0 +1,17 @@
+{
+  "on": ["b738"],
+  "body": "#fdfdfd",
+  "fin": "#fdfdfd",
+  "engine": "#fdfdfd",
+  "tip": "#d40f2e",
+  "emblems": [
+    {"logo": "file:TGZ-flag.svg", "recolor": {"#fdfdfd": "#d40f2e", "#d5181b": "#fdfdfd"}, "at": [0.415, 0.505], "h": 0.85, "flip": true}
+  ],
+  "titles": [
+    {"text": "Georgia", "font": "playfair-display", "weight": 600, "italic": true, "spacing": 0.14, "color": "#d40f2e", "x": ["L1", 1.211], "v": 0.93, "h": 0.63, "right": {"x": ["L1", 13.737]}},
+    {"logo": "file:TGZ-ge.svg", "x": ["L1", 6.105], "v": 0.58, "h": 0.47, "right": {"x": ["L1", 1.684]}}
+  ],
+  "tipsigns": [
+    {"logo": "file:TGZ-tip.svg", "at": 0.71, "h": 0.19}
+  ]
+}

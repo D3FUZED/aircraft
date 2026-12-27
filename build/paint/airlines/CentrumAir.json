@@ -1,0 +1,25 @@
+{
+  "on": ["b76f", "a320", "a21n", "a333", "a20n", "at76", "b763"],
+  "body": "#fdfdfd",
+  "fin": "#fdfdfd",
+  "shapes": [
+    {"on": "fin", "poly": [[0, 0.4], [1, 0.22], [1.6, 0.22], [1.6, 1.3], [-0.6, 1.3], [-0.6, 0.4]], "smooth": false, "color": "#d0148a"},
+    {"on": "fin", "poly": [[-0.05, 0.0], [1.02, 0.17], [1.02, -0.3], [-0.05, -0.3]], "smooth": false, "color": "#1645bd"}
+  ],
+  "titles": [
+    {"logo": "game:MFX", "part": [0, 0, 1, 0.31], "x": ["L1", 1.0], "v": 0.72, "h": 0.86, "color": "#17191f"},
+    {"logo": "file:MFX-left.svg", "right": {"logo": "file:MFX-right.svg"}, "x": ["L1", 0.9], "v": -0.78, "h": 1.25}
+  ],
+  "engine": "#fdfdfd",
+  "tip": "#fdfdfd",
+  "enginesigns": [
+    {"text": "CENTRUM-AIR.COM", "font": "inter", "weight": 700, "italic": true, "color": "#1b3f9e", "x": 1.6, "v": 0.05, "h": 0.15, "face": "out"}
+  ],
+  "types": {
+    "a320": {"shapes": [{"on": "fin", "poly": [[0, 0.31], [1, 0.29], [1.6, 0.29], [1.6, 0.875], [-0.6, 0.875], [-0.6, 0.31]], "smooth": false, "color": "#b02a96"}, {"on": "fin", "poly": [[-0.05, 0.0], [1.02, 0.255], [1.02, -0.3], [-0.05, -0.3]], "smooth": false, "color": "#2044b8"}], "titles": [{"row": [{"logo": "game:MFX", "part": [0, 0, 0.773, 0.31]}, {"text": "AIR", "font": "archivo", "weight": 700, "italic": true, "stretch": 1.12}], "gap": 0.06, "color": "#17191f", "x": ["L1", 1.1], "v": 0.78, "h": 0.72}, {"logo": "file:MFX-blue-left.svg", "right": {"logo": "file:MFX-blue-right.svg"}, "x": ["L1", 0.95], "v": -0.78, "h": 1.05}], "enginesigns": [{"text": "centrum-air.com", "font": "inter", "weight": 700, "italic": true, "color": "#1c3fc0", "x": 1.7, "v": 0.2, "h": 0.24, "face": "out"}]},
+    "a20n": {"shapes": [{"below": [[0.17, -1.0], [0.26, -0.82], [0.42, -0.63], [0.5, -0.27], [0.543, -0.02], [0.65, 0.37], [0.737, 0.8], [0.8, 1.05]], "color": "#1645bd"}, {"on": "fin", "poly": [[0, 0.38], [1, 0.19], [1.6, 0.19], [1.6, 1.3], [-0.6, 1.3], [-0.6, 0.38]], "smooth": false, "color": "#d0148a"}, {"on": "fin", "poly": [[-0.05, 0.0], [1.02, 0.14], [1.02, -0.3], [-0.05, -0.3]], "smooth": false, "color": "#1645bd"}], "engine": "#1645bd", "tip": "#d0148a", "enginesigns": [], "titles": [{"row": [{"logo": "game:MFX", "part": [0, 0, 0.773, 0.31]}, {"text": "-AIR.COM", "font": "archivo", "weight": 800, "italic": true, "stretch": 1.22}], "gap": 0.06, "color": "#17191f", "x": ["L1", 1.0], "v": 0.74, "h": 0.76}, {"logo": "file:MFX-left.svg", "right": {"logo": "file:MFX-right.svg"}, "x": ["L1", 0.85], "v": -0.78, "h": 1.12}]},
+    "a21n": {"shapes": [{"below": [[0.19, -1.0], [0.3, -0.82], [0.48, -0.63], [0.6, -0.27], [0.64, -0.02], [0.72, 0.37], [0.785, 0.8], [0.83, 1.05]], "color": "#1645bd"}, {"on": "fin", "poly": [[0, 0.38], [1, 0.19], [1.6, 0.19], [1.6, 1.3], [-0.6, 1.3], [-0.6, 0.38]], "smooth": false, "color": "#d0148a"}, {"on": "fin", "poly": [[-0.05, 0.0], [1.02, 0.14], [1.02, -0.3], [-0.05, -0.3]], "smooth": false, "color": "#1645bd"}], "engine": "#1645bd", "tip": "#d0148a", "enginesigns": [], "titles": [{"row": [{"logo": "game:MFX", "part": [0, 0, 0.773, 0.31]}, {"text": "-AIR.COM", "font": "archivo", "weight": 800, "italic": true, "stretch": 1.22}], "gap": 0.06, "color": "#17191f", "x": ["L1", 1.0], "v": 0.74, "h": 0.76}, {"logo": "file:MFX-left.svg", "right": {"logo": "file:MFX-right.svg"}, "x": ["L1", 0.85], "v": -0.78, "h": 1.12}]},
+    "b76f": {"fin": "#fdfdfd", "shapes": [], "enginesigns": [], "titles": [{"row": [{"text": "MY", "color": "#f0522b"}, {"text": "FREIGHTER", "color": "#1d242d"}], "font": "montserrat", "weight": 800, "gap": 0.38, "x": ["L1", 1.4], "v": 0.72, "h": 0.74}]},
+    "at76": {"titles": [{"logo": "game:MFX", "part": [0, 0, 1, 0.31], "x": ["L1", 0.3], "v": 0.72, "h": 0.62, "color": "#17191f"}, {"logo": "file:MFX-left.svg", "right": {"logo": "file:MFX-right.svg"}, "x": ["L1", 0.3], "v": -0.72, "h": 0.8}], "enginesigns": []}
+  }
+}

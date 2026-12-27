@@ -1,0 +1,14 @@
+{
+  "on": ["b772"],
+  "body": "#fdfdfd",
+  "fin": "#fdfdfd",
+  "engine": "#c9cdd1",
+  "tip": "#fdfdfd",
+  "panes": false,
+  "titles": [
+    {"logo": "game:BOX", "recolor": {"#5f6a6d": "#44454e", "#fc0": "#fbab18"}, "x": ["L1", 0.3], "v": 0.44, "h": 2.15}
+  ],
+  "emblems": [
+    {"logo": "game:BOX", "recolor": {"#5f6a6d": "#44454e", "#fc0": "#fbab18"}, "at": [0.335, 0.5], "h": 0.205, "rot": 44.8, "right": {"rot": -44.8}}
+  ]
+}

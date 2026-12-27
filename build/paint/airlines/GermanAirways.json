@@ -1,0 +1,17 @@
+{
+  "on": ["e190"],
+  "body": "#fdfdfd",
+  "fin": "#fdfdfd",
+  "engine": "#fdfdfd",
+  "tip": "#94142f",
+  "emblems": [
+    {"logo": "file:GER-fin.svg", "flip": true, "at": [0.2842, 0.442], "h": 1.2172}
+  ],
+  "titles": [
+    {"logo": "file:GER-body.svg", "flip": true, "x": ["L2", -0.588], "v": -0.78, "h": 7.1},
+    {"row": [{"logo": "flyt:german-regional-airlines-ger", "part": [0, 0, 1, 0.64], "h": 0.95, "v": 0.86}, {"logo": "flyt:german-regional-airlines-ger", "part": [0, 0.745, 1, 0.935], "h": 0.8, "v": 0.82}], "gap": 0.4, "x": ["L1", 0.95]}
+  ],
+  "tipsigns": [
+    {"logo": "file:GER-tip.svg", "at": 0.5, "h": 1.02}
+  ]
+}

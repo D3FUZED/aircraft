@@ -1,0 +1,27 @@
+{
+  "on": ["a21n", "a320", "a332"],
+  "body": "#fdfdfd",
+  "fin": "#171f72",
+  "shapes": [
+    {"on": "fin", "poly": [[-4, -0.6], [-4, 0.45], [-0.12, 0.45], [-0.03, 0.2], [0, 0.05], [0, -0.6]], "smooth": false, "color": "#fdfdfd"},
+    {"poly": [[["L2", 1.35], 1.2], [["L2", -4.2], -1.2], [["finend", -1.4], -1.2], [["finend", -0.5], 1.2]], "smooth": false, "color": "#171f72"}
+  ],
+  "titles": [
+    {"logo": "flyt:qanot-sharq-qnt", "x": ["L1", 1.0], "v": 0.62, "h": 0.8, "color": "#1c2180"},
+    {"logo": "file:QNT-visit.svg", "x": ["L1", 1.0], "v": -0.78, "h": 1.5}
+  ],
+  "emblems": [
+    {"logo": "file:QNT.svg", "at": [0.47, 0.42], "h": 0.7, "flip": true}
+  ],
+  "engine": "#171f72",
+  "enginesigns": [
+    {"text": "qanotsharq.com", "font": "barlow-condensed", "weight": 700, "color": "#ffffff", "x": 1.5, "v": 0.5, "h": 0.24}
+  ],
+  "tip": "#171f72",
+  "tipsigns": [
+    {"logo": "file:QNT.svg", "color": "#ffffff", "at": 0.5, "h": 0.17, "flip": true}
+  ],
+  "types": {
+    "a332": {"titles": [{"logo": "flyt:qanot-sharq-qnt", "x": ["L1", 0.9], "v": 0.62, "h": 0.72, "color": "#1c2180"}, {"logo": "file:QNT-visit.svg", "x": ["L1", 0.9], "v": -0.72, "h": 1.35}], "enginesigns": [{"text": "qanotsharq.com", "font": "barlow-condensed", "weight": 700, "color": "#ffffff", "x": 1.75, "v": 0.45, "h": 0.3}]}
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "on": ["a321", "a359", "a333"],
+  "body": "#fdfdfd",
+  "fin": "#fdfdfd",
+  "titles": [
+    {"logo": "game:FIN", "color": "#0b1560", "x": ["L1", 0.9], "v": 0.13, "h": 1.86}
+  ],
+  "emblems": [
+    {"logo": "symbol:finnair-fin", "color": "#0b1560", "at": [0.5, 0.42], "h": 0.38, "flip": true}
+  ],
+  "engine": "#fdfdfd",
+  "tip": "#fdfdfd",
+  "types": {
+    "wide": {"titles": [{"logo": "game:FIN", "color": "#0b1560", "x": ["L1", 0.75], "v": 0.27, "h": 1.75}], "emblems": [{"logo": "symbol:finnair-fin", "color": "#0b1560", "at": [0.5, 0.41], "h": 0.39, "flip": true}]}
+  }
+}

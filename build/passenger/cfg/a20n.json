@@ -82,7 +82,12 @@
    "picture": "flightgear/fgdata/AI/Aircraft/A320/Textures/Default/A320-tex.png"
   },
   "EasyJet": {
-   "paint": "legoboyvdlp/a320-family-liveries/Liveries/CFM/4k/EZY-fuselage.png"
+   "paint": "/work/w4/dev/a20n/EasyJet.png",
+   "cowl": [
+    245,
+    100,
+    0
+   ]
   },
   "BritishAirways": {
    "paint": "legoboyvdlp/a320-family-liveries/Liveries/CFM-NEO/4k/BAW-fuselage.png",
@@ -97,7 +102,7 @@
    }
   },
   "TAP": {
-   "paint": "legoboyvdlp/a320-family-liveries/Liveries/CFM-NEO/4k/TAP-fuselage.png"
+   "paint": "/work/w4/dev/a20n/TAP.png"
   },
   "Lufthansa": {
    "paint": "legoboyvdlp/a320-family-liveries/Liveries/PW-NEO/4k/DLH-fuselage.png"
@@ -106,14 +111,10 @@
    "paint": "legoboyvdlp/a320-family-liveries/Liveries/PW-NEO/4k/VOI-fuselage.png"
   },
   "UzbekistanAirways": {
-   "paint": "legoboyvdlp/a320-family-liveries/Liveries/PW-NEO/4k/KZR-fuselage.png",
-   "traffic": "a320",
-   "picture": "flightgear/fgdata/AI/Aircraft/A320/Textures/UzbekistanAirways/A320-tex.png",
-   "cowl": [
-    0,
-    150,
-    215
-   ]
+   "paint": "/work/w4/dev/a32x/uzbek/a20n.png",
+   "tex": {
+    "engine-leap1a.png": "/work/w4/dev/a32x/uzbek/leap.png"
+   }
   },
   "AirAstana": {
    "paint": "legoboyvdlp/a320-family-liveries/Liveries/PW-NEO/4k/KZR-fuselage.png"

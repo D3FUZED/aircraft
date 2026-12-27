@@ -1,0 +1,13 @@
+{
+  "on": ["a21n", "a20n"],
+  "body": "#fdfdfd",
+  "fin": "#fbad18",
+  "engine": "#f4f4f4",
+  "tip": "#fbad18",
+  "emblems": [
+    {"logo": "flyt:pegasus-airlines-pgt", "color": "#d2202f", "at": [0.29, 0.5], "h": 0.155, "rot": 52, "right": {"rot": -52}}
+  ],
+  "titles": [
+    {"text": "flypgs.com", "font": "encode-sans", "weight": 650, "slant": 0.13, "stretch": 0.86, "color": "#d2202f", "x": ["L1", 0.75], "v": -0.2, "h": 2.3}
+  ]
+}

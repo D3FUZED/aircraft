@@ -1,0 +1,22 @@
+{
+  "on": ["a21n", "b38m", "b738"],
+  "body": "#fdfdfd",
+  "fin": "#fdfdfd",
+  "shapes": [
+    {"on": "tail", "xv": true, "behind": [[0.88, 9], [0.855, 2.4], [0.843, 1.6], [0.835, 1.05], [0.815, 0.45], [0.796, -0.2], [0.7775, -0.57], [0.761, -0.88], [0.75, -1.3]], "color": "#1595e0"}
+  ],
+  "emblems": [
+    {"logo": "symbol:ajet-tkj", "color": "#fdfdfd", "at": [0.37, 0.365], "h": 0.72, "flip": true}
+  ],
+  "titles": [
+    {"logo": "flyt:ajet-tkj", "x": ["L1", 0.55], "v": -0.2, "h": 2.5, "recolor": {"#2e323b": "#16203f", "#0074d2": "#1a92dc", "#0076d6": "#1a92dc"}}
+  ],
+  "engine": "#fdfdfd",
+  "tip": "#1595e0",
+  "types": {
+    "a21n": {"shapes": [{"on": "tail", "xv": true, "behind": [[0.79, 9], [0.79, 2.2], [0.805, 1.9], [0.83, 1.5], [0.835, 1.05], [0.815, 0.45], [0.796, -0.2], [0.7775, -0.57], [0.761, -0.88], [0.75, -1.3]], "color": "#1595e0"}, {"behind": [[0.9965, 5], [0.9965, -5]], "smooth": false, "color": "#e8e8e8"}], "tipsigns": [{"logo": "symbol:ajet-tkj", "color": "#fdfdfd", "flip": true, "face": "out", "at": 0.541, "h": 0.203, "dx": -0.83}, {"logo": "symbol:ajet-tkj", "color": "#fdfdfd", "flip": true, "face": "out", "at": 0.655, "h": 0.152, "dx": 0.88}, {"logo": "symbol:ajet-tkj", "color": "#fdfdfd", "flip": true, "face": "in", "at": 0.462, "h": 0.238, "dx": 0.46}]},
+    "b73x": {"shapes": [{"on": "tail", "xv": true, "behind": [[0.8, 9], [0.8, 1.97], [0.829, 1.88], [0.8225, 1.4], [0.8157, 1.0], [0.8085, 0.75], [0.8005, 0.5], [0.792, 0.25], [0.7825, 0], [0.77, -0.3], [0.756, -0.6], [0.734, -1.0], [0.722, -1.3]], "color": "#1595e0", "smooth": false}], "emblems": [{"logo": "symbol:ajet-tkj", "color": "#fdfdfd", "flip": true, "at": [0.5, 0.33], "h": 0.56}]},
+    "b38m": {"tipsigns": [{"logo": "symbol:ajet-tkj", "color": "#fdfdfd", "flip": true, "face": "out", "at": 0.439, "h": 0.235, "dx": -0.23}, {"logo": "symbol:ajet-tkj", "color": "#fdfdfd", "flip": true, "face": "in", "at": 0.782, "h": 0.092, "dx": 0.66}]},
+    "b738": {"tipsigns": [{"logo": "symbol:ajet-tkj", "color": "#fdfdfd", "flip": true, "face": "out", "at": 0.443, "h": 0.239, "dx": -0.26}, {"logo": "symbol:ajet-tkj", "color": "#fdfdfd", "flip": true, "face": "out", "at": 0.423, "h": 0.244, "dx": 9.68}, {"logo": "symbol:ajet-tkj", "color": "#fdfdfd", "flip": true, "face": "in", "at": 0.783, "h": 0.092, "dx": 0.64}]}
+  }
+}
