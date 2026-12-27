@@ -1,0 +1,8 @@
+{
+ "private": true,
+ "type": "module",
+ "license": "GPL-2.0-only",
+ "dependencies": {
+  "three": "0.188.0"
+ }
+}
