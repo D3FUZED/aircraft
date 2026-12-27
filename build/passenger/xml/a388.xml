@@ -1,0 +1,312 @@
+<?xml version="1.0"?>
+<!-- Gear movements for the A380-800. Hinges, angles and most timing from lincolnworks-flightgear/a380-omega Models/A380.xml (GPL-2.0, N. Muraleedharan and others); oleo travel, torque links, bogie tilt and the backward swing of the body gear added. Made by dev/a388/genxml.py -->
+<PropertyList>
+<animation>
+ <type>rotate</type>
+ <object-name>nosegrdoor_fl</object-name>
+ <property>gear/gear[0]/position-norm</property>
+ <interpolation><entry><ind>0</ind><dep>0</dep></entry><entry><ind>0.25</ind><dep>-110</dep></entry><entry><ind>0.75</ind><dep>-110</dep></entry><entry><ind>1</ind><dep>0</dep></entry></interpolation>
+ <axis><x1-m>10.0835</x1-m><y1-m>-0.7332</y1-m><z1-m>2.9678</z1-m><x2-m>11.4415</x2-m><y2-m>-0.7333</y2-m><z2-m>2.726</z2-m></axis>
+</animation>
+<animation>
+ <type>rotate</type>
+ <object-name>nosegrdoor_rl</object-name>
+ <property>gear/gear[0]/position-norm</property>
+ <interpolation><entry><ind>0</ind><dep>0</dep></entry><entry><ind>0.15</ind><dep>0</dep></entry><entry><ind>0.55</ind><dep>-65</dep></entry><entry><ind>1</ind><dep>-70</dep></entry></interpolation>
+ <axis><x1-m>11.4415</x1-m><y1-m>-0.7333</y1-m><z1-m>2.726</z1-m><x2-m>12.9565</x2-m><y2-m>-0.7334</y2-m><z2-m>2.5648</z2-m></axis>
+</animation>
+<animation>
+ <type>rotate</type>
+ <object-name>nosegrdoor_fr</object-name>
+ <property>gear/gear[0]/position-norm</property>
+ <interpolation><entry><ind>0</ind><dep>0</dep></entry><entry><ind>0.25</ind><dep>110</dep></entry><entry><ind>0.75</ind><dep>110</dep></entry><entry><ind>1</ind><dep>0</dep></entry></interpolation>
+ <axis><x1-m>10.0835</x1-m><y1-m>0.7332</y1-m><z1-m>2.9678</z1-m><x2-m>11.4415</x2-m><y2-m>0.7333</y2-m><z2-m>2.726</z2-m></axis>
+</animation>
+<animation>
+ <type>rotate</type>
+ <object-name>nosegrdoor_rr</object-name>
+ <property>gear/gear[0]/position-norm</property>
+ <interpolation><entry><ind>0</ind><dep>0</dep></entry><entry><ind>0.15</ind><dep>0</dep></entry><entry><ind>0.55</ind><dep>65</dep></entry><entry><ind>1</ind><dep>70</dep></entry></interpolation>
+ <axis><x1-m>11.4415</x1-m><y1-m>0.7333</y1-m><z1-m>2.726</z1-m><x2-m>12.9565</x2-m><y2-m>0.7334</y2-m><z2-m>2.5648</z2-m></axis>
+</animation>
+<animation>
+ <type>rotate</type>
+ <object-name>NGear</object-name><object-name>NGearStrut</object-name><object-name>NoseWheel</object-name>
+ <property>gear/gear[0]/position-norm</property>
+ <interpolation><entry><ind>0</ind><dep>105</dep></entry><entry><ind>0.25</ind><dep>105</dep></entry><entry><ind>0.75</ind><dep>0</dep></entry><entry><ind>1</ind><dep>0</dep></entry></interpolation>
+ <center><x-m>12.6400</x-m><y-m>0.0000</y-m><z-m>2.9600</z-m></center><axis><x>0</x><y>1</y><z>0</z></axis>
+</animation>
+<animation>
+ <type>translate</type>
+ <object-name>NGearStrut</object-name><object-name>NoseWheel</object-name>
+ <property>gear/gear[0]/position-norm</property>
+ <interpolation><entry><ind>0</ind><dep>0</dep></entry><entry><ind>0.93</ind><dep>0</dep></entry><entry><ind>1</ind><dep>0.41</dep></entry></interpolation>
+ <axis><x>0</x><y>0</y><z>1</z></axis>
+</animation>
+<animation>
+ <type>rotate</type>
+ <object-name>RGear</object-name><object-name>LeftGearBaseRod</object-name><object-name>LeftGearCompressor</object-name><object-name>LeftWheelBack</object-name><object-name>LeftWheelFront</object-name><object-name>LeftGearCompressor1</object-name><object-name>LeftGearCompressor2</object-name><object-name>leftgear.hyd1</object-name>
+ <property>gear/gear[1]/position-norm</property>
+ <interpolation><entry><ind>0</ind><dep>85</dep></entry><entry><ind>0.2</ind><dep>85</dep></entry><entry><ind>0.8</ind><dep>0</dep></entry><entry><ind>1</ind><dep>0</dep></entry></interpolation>
+ <center><x-m>0.0000</x-m><y-m>-5.6700</y-m><z-m>3.5400</z-m></center><axis><x>1</x><y>0</y><z>0</z></axis>
+</animation>
+<animation>
+ <type>rotate</type>
+ <object-name>leftgear.hyd1</object-name>
+ <property>gear/gear[1]/position-norm</property>
+ <interpolation><entry><ind>0</ind><dep>130</dep></entry><entry><ind>0.2</ind><dep>130</dep></entry><entry><ind>0.8</ind><dep>0</dep></entry><entry><ind>1</ind><dep>0</dep></entry></interpolation>
+ <center><x-m>0.0000</x-m><y-m>-5.4400</y-m><z-m>1.7760</z-m></center><axis><x>-1</x><y>0</y><z>0</z></axis>
+</animation>
+<animation>
+ <type>translate</type>
+ <object-name>LeftGearBaseRod</object-name><object-name>LeftGearCompressor</object-name><object-name>LeftWheelBack</object-name><object-name>LeftWheelFront</object-name><object-name>LeftGearCompressor1</object-name>
+ <property>gear/gear[1]/position-norm</property>
+ <interpolation><entry><ind>0</ind><dep>0</dep></entry><entry><ind>0.93</ind><dep>0</dep></entry><entry><ind>1</ind><dep>0.61</dep></entry></interpolation>
+ <axis><x>0</x><y>0</y><z>1</z></axis>
+</animation>
+<animation>
+ <type>rotate</type>
+ <object-name>LeftGearCompressor2</object-name>
+ <property>gear/gear[1]/position-norm</property>
+ <interpolation><entry><ind>0</ind><dep>0</dep></entry><entry><ind>0.93</ind><dep>0</dep></entry><entry><ind>1</ind><dep>32.7495</dep></entry></interpolation>
+ <center><x-m>40.0894</x-m><y-m>0.0000</y-m><z-m>1.3524</z-m></center><axis><x>0</x><y>1</y><z>0</z></axis>
+</animation>
+<animation>
+ <type>rotate</type>
+ <object-name>LeftGearCompressor1</object-name>
+ <property>gear/gear[1]/position-norm</property>
+ <interpolation><entry><ind>0</ind><dep>0</dep></entry><entry><ind>0.93</ind><dep>0</dep></entry><entry><ind>1</ind><dep>-22.5729</dep></entry></interpolation>
+ <center><x-m>40.3400</x-m><y-m>0.0000</y-m><z-m>0.0000</z-m></center><axis><x>0</x><y>1</y><z>0</z></axis>
+</animation>
+<animation>
+ <type>rotate</type>
+ <object-name>LeftGearBaseRod</object-name><object-name>LeftWheelBack</object-name><object-name>LeftWheelFront</object-name>
+ <property>gear/gear[1]/position-norm</property>
+ <interpolation><entry><ind>0</ind><dep>0</dep></entry><entry><ind>0.4</ind><dep>0</dep></entry><entry><ind>0.7</ind><dep>-20</dep></entry><entry><ind>0.9</ind><dep>-20</dep></entry><entry><ind>0.97</ind><dep>0</dep></entry></interpolation>
+ <center><x-m>40.3448</x-m><y-m>0.0000</y-m><z-m>-0.0855</z-m></center><axis><x>0</x><y>1</y><z>0</z></axis>
+</animation>
+<animation>
+ <type>rotate</type>
+ <object-name>gear_cover_m_l</object-name>
+ <property>gear/gear[1]/position-norm</property>
+ <interpolation><entry><ind>0</ind><dep>0</dep></entry><entry><ind>0.14</ind><dep>100</dep></entry><entry><ind>0.84</ind><dep>100</dep></entry><entry><ind>1</ind><dep>0</dep></entry></interpolation>
+ <axis><x1-m>30.56118</x1-m><y1-m>-1.353</y1-m><z1-m>1.70332</z1-m><x2-m>34.0454</x2-m><y2-m>-1.59935</y2-m><z2-m>1.71084</z2-m></axis>
+</animation>
+<animation>
+ <type>rotate</type>
+ <object-name>door1B</object-name>
+ <property>gear/gear[1]/position-norm</property>
+ <interpolation><entry><ind>0</ind><dep>0</dep></entry><entry><ind>0.15</ind><dep>-5</dep></entry><entry><ind>0.75</ind><dep>-65</dep></entry><entry><ind>1</ind><dep>-65</dep></entry></interpolation>
+ <axis><x1-m>39.7995</x1-m><y1-m>-6.903</y1-m><z1-m>3.3725</z1-m><x2-m>41.135</x2-m><y2-m>-6.903</y2-m><z2-m>3.4849</z2-m></axis>
+</animation>
+<animation>
+ <type>translate</type>
+ <object-name>door2B</object-name>
+ <property>gear/gear[1]/position-norm</property>
+ <interpolation><entry><ind>0</ind><dep>0</dep></entry><entry><ind>0.15</ind><dep>0</dep></entry><entry><ind>0.55</ind><dep>1.2</dep></entry><entry><ind>1</ind><dep>1.2</dep></entry></interpolation>
+ <axis><x>0.6</x><y>-1</y><z>0.6</z></axis>
+</animation>
+<animation>
+ <type>rotate</type>
+ <object-name>door2B</object-name>
+ <property>gear/gear[1]/position-norm</property>
+ <interpolation><entry><ind>0</ind><dep>0</dep></entry><entry><ind>0.15</ind><dep>0</dep></entry><entry><ind>0.75</ind><dep>-75</dep></entry><entry><ind>1</ind><dep>-75</dep></entry></interpolation>
+ <axis><x1-m>39.2204</x1-m><y1-m>-5.7926</y1-m><z1-m>3.0484</z1-m><x2-m>40.8589</x2-m><y2-m>-5.7926</y2-m><z2-m>3.1768</z2-m></axis>
+</animation>
+<animation>
+ <type>rotate</type>
+ <object-name>LGear</object-name><object-name>RightGearBaseRod</object-name><object-name>RightGearCompressor</object-name><object-name>RightWheelBack</object-name><object-name>RightWheelFront</object-name><object-name>RightGearCompressor1</object-name><object-name>RightGearCompressor2</object-name><object-name>rightgear.hyd1</object-name>
+ <property>gear/gear[2]/position-norm</property>
+ <interpolation><entry><ind>0</ind><dep>85</dep></entry><entry><ind>0.2</ind><dep>85</dep></entry><entry><ind>0.8</ind><dep>0</dep></entry><entry><ind>1</ind><dep>0</dep></entry></interpolation>
+ <center><x-m>0.0000</x-m><y-m>5.6700</y-m><z-m>3.5400</z-m></center><axis><x>-1</x><y>0</y><z>0</z></axis>
+</animation>
+<animation>
+ <type>rotate</type>
+ <object-name>rightgear.hyd1</object-name>
+ <property>gear/gear[2]/position-norm</property>
+ <interpolation><entry><ind>0</ind><dep>130</dep></entry><entry><ind>0.2</ind><dep>130</dep></entry><entry><ind>0.8</ind><dep>0</dep></entry><entry><ind>1</ind><dep>0</dep></entry></interpolation>
+ <center><x-m>0.0000</x-m><y-m>5.4400</y-m><z-m>1.7760</z-m></center><axis><x>1</x><y>0</y><z>0</z></axis>
+</animation>
+<animation>
+ <type>translate</type>
+ <object-name>RightGearBaseRod</object-name><object-name>RightGearCompressor</object-name><object-name>RightWheelBack</object-name><object-name>RightWheelFront</object-name><object-name>RightGearCompressor1</object-name>
+ <property>gear/gear[2]/position-norm</property>
+ <interpolation><entry><ind>0</ind><dep>0</dep></entry><entry><ind>0.93</ind><dep>0</dep></entry><entry><ind>1</ind><dep>0.61</dep></entry></interpolation>
+ <axis><x>0</x><y>0</y><z>1</z></axis>
+</animation>
+<animation>
+ <type>rotate</type>
+ <object-name>RightGearCompressor2</object-name>
+ <property>gear/gear[2]/position-norm</property>
+ <interpolation><entry><ind>0</ind><dep>0</dep></entry><entry><ind>0.93</ind><dep>0</dep></entry><entry><ind>1</ind><dep>32.7495</dep></entry></interpolation>
+ <center><x-m>40.0894</x-m><y-m>0.0000</y-m><z-m>1.3524</z-m></center><axis><x>0</x><y>1</y><z>0</z></axis>
+</animation>
+<animation>
+ <type>rotate</type>
+ <object-name>RightGearCompressor1</object-name>
+ <property>gear/gear[2]/position-norm</property>
+ <interpolation><entry><ind>0</ind><dep>0</dep></entry><entry><ind>0.93</ind><dep>0</dep></entry><entry><ind>1</ind><dep>-22.5729</dep></entry></interpolation>
+ <center><x-m>40.3400</x-m><y-m>0.0000</y-m><z-m>0.0000</z-m></center><axis><x>0</x><y>1</y><z>0</z></axis>
+</animation>
+<animation>
+ <type>rotate</type>
+ <object-name>RightGearBaseRod</object-name><object-name>RightWheelBack</object-name><object-name>RightWheelFront</object-name>
+ <property>gear/gear[2]/position-norm</property>
+ <interpolation><entry><ind>0</ind><dep>0</dep></entry><entry><ind>0.4</ind><dep>0</dep></entry><entry><ind>0.7</ind><dep>-20</dep></entry><entry><ind>0.9</ind><dep>-20</dep></entry><entry><ind>0.97</ind><dep>0</dep></entry></interpolation>
+ <center><x-m>40.3448</x-m><y-m>0.0000</y-m><z-m>-0.0855</z-m></center><axis><x>0</x><y>1</y><z>0</z></axis>
+</animation>
+<animation>
+ <type>rotate</type>
+ <object-name>gear_cover_m_r</object-name>
+ <property>gear/gear[2]/position-norm</property>
+ <interpolation><entry><ind>0</ind><dep>0</dep></entry><entry><ind>0.14</ind><dep>-100</dep></entry><entry><ind>0.84</ind><dep>-100</dep></entry><entry><ind>1</ind><dep>0</dep></entry></interpolation>
+ <axis><x1-m>30.56118</x1-m><y1-m>1.353</y1-m><z1-m>1.70332</z1-m><x2-m>34.0454</x2-m><y2-m>1.59935</y2-m><z2-m>1.71084</z2-m></axis>
+</animation>
+<animation>
+ <type>rotate</type>
+ <object-name>door4B</object-name>
+ <property>gear/gear[2]/position-norm</property>
+ <interpolation><entry><ind>0</ind><dep>0</dep></entry><entry><ind>0.15</ind><dep>5</dep></entry><entry><ind>0.75</ind><dep>65</dep></entry><entry><ind>1</ind><dep>65</dep></entry></interpolation>
+ <axis><x1-m>39.7995</x1-m><y1-m>6.903</y1-m><z1-m>3.3725</z1-m><x2-m>41.135</x2-m><y2-m>6.903</y2-m><z2-m>3.4849</z2-m></axis>
+</animation>
+<animation>
+ <type>translate</type>
+ <object-name>door3B</object-name>
+ <property>gear/gear[2]/position-norm</property>
+ <interpolation><entry><ind>0</ind><dep>0</dep></entry><entry><ind>0.15</ind><dep>0</dep></entry><entry><ind>0.55</ind><dep>1.2</dep></entry><entry><ind>1</ind><dep>1.2</dep></entry></interpolation>
+ <axis><x>0.6</x><y>1</y><z>0.6</z></axis>
+</animation>
+<animation>
+ <type>rotate</type>
+ <object-name>door3B</object-name>
+ <property>gear/gear[2]/position-norm</property>
+ <interpolation><entry><ind>0</ind><dep>0</dep></entry><entry><ind>0.15</ind><dep>0</dep></entry><entry><ind>0.75</ind><dep>75</dep></entry><entry><ind>1</ind><dep>75</dep></entry></interpolation>
+ <axis><x1-m>39.2204</x1-m><y1-m>5.7926</y1-m><z1-m>3.0484</z1-m><x2-m>40.8589</x2-m><y2-m>5.7926</y2-m><z2-m>3.1768</z2-m></axis>
+</animation>
+<animation>
+ <type>translate</type>
+ <object-name>L2Gear</object-name><object-name>L2GearBaseRod</object-name><object-name>LeftWheel2Front</object-name><object-name>LeftWheel2Mid</object-name><object-name>LeftWheel2Back</object-name><object-name>L2GearCompressor</object-name><object-name>L2GearCompressor1</object-name><object-name>L2GearCompressor2</object-name>
+ <property>gear/gear[3]/position-norm</property>
+ <interpolation><entry><ind>0</ind><dep>1.85</dep></entry><entry><ind>0.2</ind><dep>1.85</dep></entry><entry><ind>0.8</ind><dep>0</dep></entry><entry><ind>1</ind><dep>0</dep></entry></interpolation>
+ <axis><x>0</x><y>0</y><z>1</z></axis>
+</animation>
+<animation>
+ <type>rotate</type>
+ <object-name>L2Gear</object-name><object-name>L2GearBaseRod</object-name><object-name>LeftWheel2Front</object-name><object-name>LeftWheel2Mid</object-name><object-name>LeftWheel2Back</object-name><object-name>L2GearCompressor</object-name><object-name>L2GearCompressor1</object-name><object-name>L2GearCompressor2</object-name>
+ <property>gear/gear[3]/position-norm</property>
+ <interpolation><entry><ind>0</ind><dep>-30</dep></entry><entry><ind>0.2</ind><dep>-30</dep></entry><entry><ind>0.8</ind><dep>0</dep></entry><entry><ind>1</ind><dep>0</dep></entry></interpolation>
+ <center><x-m>43.4500</x-m><y-m>0.0000</y-m><z-m>2.6000</z-m></center><axis><x>0</x><y>1</y><z>0</z></axis>
+</animation>
+<animation>
+ <type>translate</type>
+ <object-name>L2GearBaseRod</object-name><object-name>LeftWheel2Front</object-name><object-name>LeftWheel2Mid</object-name><object-name>LeftWheel2Back</object-name><object-name>L2GearCompressor</object-name><object-name>L2GearCompressor1</object-name>
+ <property>gear/gear[3]/position-norm</property>
+ <interpolation><entry><ind>0</ind><dep>0</dep></entry><entry><ind>0.93</ind><dep>0</dep></entry><entry><ind>1</ind><dep>0.11</dep></entry></interpolation>
+ <axis><x>0</x><y>0</y><z>1</z></axis>
+</animation>
+<animation>
+ <type>rotate</type>
+ <object-name>L2GearCompressor2</object-name>
+ <property>gear/gear[3]/position-norm</property>
+ <interpolation><entry><ind>0</ind><dep>0</dep></entry><entry><ind>0.93</ind><dep>0</dep></entry><entry><ind>1</ind><dep>7.353</dep></entry></interpolation>
+ <center><x-m>43.2000</x-m><y-m>0.0000</y-m><z-m>1.4700</z-m></center><axis><x>0</x><y>1</y><z>0</z></axis>
+</animation>
+<animation>
+ <type>rotate</type>
+ <object-name>L2GearCompressor1</object-name>
+ <property>gear/gear[3]/position-norm</property>
+ <interpolation><entry><ind>0</ind><dep>0</dep></entry><entry><ind>0.93</ind><dep>0</dep></entry><entry><ind>1</ind><dep>-3.11523</dep></entry></interpolation>
+ <center><x-m>43.4500</x-m><y-m>0.0000</y-m><z-m>0.5200</z-m></center><axis><x>0</x><y>1</y><z>0</z></axis>
+</animation>
+<animation>
+ <type>rotate</type>
+ <object-name>L2GearBaseRod</object-name><object-name>LeftWheel2Front</object-name><object-name>LeftWheel2Mid</object-name><object-name>LeftWheel2Back</object-name>
+ <property>gear/gear[3]/position-norm</property>
+ <interpolation><entry><ind>0</ind><dep>30</dep></entry><entry><ind>0.2</ind><dep>30</dep></entry><entry><ind>0.8</ind><dep>12</dep></entry><entry><ind>0.9</ind><dep>12</dep></entry><entry><ind>0.97</ind><dep>0</dep></entry></interpolation>
+ <center><x-m>43.4995</x-m><y-m>0.0000</y-m><z-m>0.4713</z-m></center><axis><x>0</x><y>1</y><z>0</z></axis>
+</animation>
+<animation>
+ <type>rotate</type>
+ <object-name>gear_cover_r_l1</object-name><object-name>gear_cover_r_l2</object-name>
+ <property>gear/gear[3]/position-norm</property>
+ <interpolation><entry><ind>0</ind><dep>0</dep></entry><entry><ind>0.14</ind><dep>-135</dep></entry><entry><ind>0.86</ind><dep>-135</dep></entry><entry><ind>1</ind><dep>0</dep></entry></interpolation>
+ <axis><x1-m>43.77821</x1-m><y1-m>-3.7539</y1-m><z1-m>1.75529</z1-m><x2-m>46.62151</x2-m><y2-m>-3.7539</y2-m><z2-m>1.94238</z2-m></axis>
+</animation>
+<animation>
+ <type>rotate</type>
+ <object-name>gear_cover_r_l2</object-name>
+ <property>gear/gear[3]/position-norm</property>
+ <interpolation><entry><ind>0</ind><dep>0</dep></entry><entry><ind>0.14</ind><dep>135</dep></entry><entry><ind>1</ind><dep>135</dep></entry></interpolation>
+ <axis><x1-m>41.92514</x1-m><y1-m>-3.1</y1-m><z1-m>1.67006</z1-m><x2-m>44.64007</x2-m><y2-m>-3.1</y2-m><z2-m>1.74802</z2-m></axis>
+</animation>
+<animation>
+ <type>rotate</type>
+ <object-name>gear_cover_r_l3</object-name>
+ <property>gear/gear[3]/position-norm</property>
+ <interpolation><entry><ind>0</ind><dep>0</dep></entry><entry><ind>0.14</ind><dep>100</dep></entry><entry><ind>0.86</ind><dep>100</dep></entry><entry><ind>1</ind><dep>0</dep></entry></interpolation>
+ <axis><x1-m>41.78315</x1-m><y1-m>-1.48795</y1-m><z1-m>1.57698</z1-m><x2-m>46.62645</x2-m><y2-m>-1.48795</y2-m><z2-m>1.73737</z2-m></axis>
+</animation>
+<animation>
+ <type>translate</type>
+ <object-name>R2Gear</object-name><object-name>R2GearBaseRod</object-name><object-name>RightWheel2Front</object-name><object-name>RightWheel2Mid</object-name><object-name>RightWheel2Back</object-name><object-name>R2GearCompressor</object-name><object-name>R2GearCompressor1</object-name><object-name>R2Compressor2</object-name>
+ <property>gear/gear[4]/position-norm</property>
+ <interpolation><entry><ind>0</ind><dep>1.85</dep></entry><entry><ind>0.2</ind><dep>1.85</dep></entry><entry><ind>0.8</ind><dep>0</dep></entry><entry><ind>1</ind><dep>0</dep></entry></interpolation>
+ <axis><x>0</x><y>0</y><z>1</z></axis>
+</animation>
+<animation>
+ <type>rotate</type>
+ <object-name>R2Gear</object-name><object-name>R2GearBaseRod</object-name><object-name>RightWheel2Front</object-name><object-name>RightWheel2Mid</object-name><object-name>RightWheel2Back</object-name><object-name>R2GearCompressor</object-name><object-name>R2GearCompressor1</object-name><object-name>R2Compressor2</object-name>
+ <property>gear/gear[4]/position-norm</property>
+ <interpolation><entry><ind>0</ind><dep>-30</dep></entry><entry><ind>0.2</ind><dep>-30</dep></entry><entry><ind>0.8</ind><dep>0</dep></entry><entry><ind>1</ind><dep>0</dep></entry></interpolation>
+ <center><x-m>43.4500</x-m><y-m>0.0000</y-m><z-m>2.6000</z-m></center><axis><x>0</x><y>1</y><z>0</z></axis>
+</animation>
+<animation>
+ <type>translate</type>
+ <object-name>R2GearBaseRod</object-name><object-name>RightWheel2Front</object-name><object-name>RightWheel2Mid</object-name><object-name>RightWheel2Back</object-name><object-name>R2GearCompressor</object-name><object-name>R2GearCompressor1</object-name>
+ <property>gear/gear[4]/position-norm</property>
+ <interpolation><entry><ind>0</ind><dep>0</dep></entry><entry><ind>0.93</ind><dep>0</dep></entry><entry><ind>1</ind><dep>0.11</dep></entry></interpolation>
+ <axis><x>0</x><y>0</y><z>1</z></axis>
+</animation>
+<animation>
+ <type>rotate</type>
+ <object-name>R2Compressor2</object-name>
+ <property>gear/gear[4]/position-norm</property>
+ <interpolation><entry><ind>0</ind><dep>0</dep></entry><entry><ind>0.93</ind><dep>0</dep></entry><entry><ind>1</ind><dep>7.353</dep></entry></interpolation>
+ <center><x-m>43.2000</x-m><y-m>0.0000</y-m><z-m>1.4700</z-m></center><axis><x>0</x><y>1</y><z>0</z></axis>
+</animation>
+<animation>
+ <type>rotate</type>
+ <object-name>R2GearCompressor1</object-name>
+ <property>gear/gear[4]/position-norm</property>
+ <interpolation><entry><ind>0</ind><dep>0</dep></entry><entry><ind>0.93</ind><dep>0</dep></entry><entry><ind>1</ind><dep>-3.11523</dep></entry></interpolation>
+ <center><x-m>43.4500</x-m><y-m>0.0000</y-m><z-m>0.5200</z-m></center><axis><x>0</x><y>1</y><z>0</z></axis>
+</animation>
+<animation>
+ <type>rotate</type>
+ <object-name>R2GearBaseRod</object-name><object-name>RightWheel2Front</object-name><object-name>RightWheel2Mid</object-name><object-name>RightWheel2Back</object-name>
+ <property>gear/gear[4]/position-norm</property>
+ <interpolation><entry><ind>0</ind><dep>30</dep></entry><entry><ind>0.2</ind><dep>30</dep></entry><entry><ind>0.8</ind><dep>12</dep></entry><entry><ind>0.9</ind><dep>12</dep></entry><entry><ind>0.97</ind><dep>0</dep></entry></interpolation>
+ <center><x-m>43.4995</x-m><y-m>0.0000</y-m><z-m>0.4713</z-m></center><axis><x>0</x><y>1</y><z>0</z></axis>
+</animation>
+<animation>
+ <type>rotate</type>
+ <object-name>gear_cover_r_r1</object-name><object-name>gear_cover_r_r2</object-name>
+ <property>gear/gear[4]/position-norm</property>
+ <interpolation><entry><ind>0</ind><dep>0</dep></entry><entry><ind>0.14</ind><dep>135</dep></entry><entry><ind>0.86</ind><dep>135</dep></entry><entry><ind>1</ind><dep>0</dep></entry></interpolation>
+ <axis><x1-m>43.77821</x1-m><y1-m>3.7539</y1-m><z1-m>1.75529</z1-m><x2-m>46.62151</x2-m><y2-m>3.7539</y2-m><z2-m>1.94238</z2-m></axis>
+</animation>
+<animation>
+ <type>rotate</type>
+ <object-name>gear_cover_r_r2</object-name>
+ <property>gear/gear[4]/position-norm</property>
+ <interpolation><entry><ind>0</ind><dep>0</dep></entry><entry><ind>0.14</ind><dep>-135</dep></entry><entry><ind>1</ind><dep>-135</dep></entry></interpolation>
+ <axis><x1-m>41.92514</x1-m><y1-m>3.1</y1-m><z1-m>1.67006</z1-m><x2-m>44.64007</x2-m><y2-m>3.1</y2-m><z2-m>1.74802</z2-m></axis>
+</animation>
+<animation>
+ <type>rotate</type>
+ <object-name>gear_cover_r_r3</object-name>
+ <property>gear/gear[4]/position-norm</property>
+ <interpolation><entry><ind>0</ind><dep>0</dep></entry><entry><ind>0.14</ind><dep>-100</dep></entry><entry><ind>0.86</ind><dep>-100</dep></entry><entry><ind>1</ind><dep>0</dep></entry></interpolation>
+ <axis><x1-m>41.78315</x1-m><y1-m>1.48795</y1-m><z1-m>1.57698</z1-m><x2-m>46.62645</x2-m><y2-m>1.48795</y2-m><z2-m>1.73737</z2-m></axis>
+</animation>
+</PropertyList>

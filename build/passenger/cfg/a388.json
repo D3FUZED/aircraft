@@ -1,0 +1,367 @@
+{
+ "need": 1,
+ "showUp": "(?i)door|cover",
+ "rows": 0.42,
+ "halfwidth": 3.9,
+ "bodies": [
+  {
+   "file": "/work/w4/xml/a388.ac",
+   "xml": [
+    "xml/a388.xml"
+   ]
+  }
+ ],
+ "main": [
+  "F-WWDD.png",
+  "livery_fin.png"
+ ],
+ "drop": "^(static_disc|shadow)",
+ "textures": {
+  "F-WWDD.png": null,
+  "livery_fin.png": null,
+  "wing_a.png": "/work/w4/dev/own/a380/wing.png",
+  "wing_b.png": "/work/w4/dev/own/a380/wing.png",
+  "wing_c.png": "/work/w4/dev/own/a380/wing.png",
+  "wing_d.png": "/work/w4/dev/own/a380/wing.png",
+  "wing_e.png": "/work/w4/dev/own/a380/wing.png",
+  "wing_f.png": "/work/w4/dev/own/a380/wing.png",
+  "wing_g.png": "/work/w4/dev/own/a380/wing.png",
+  "tail.png": "/work/w4/dev/own/a380/tail.png",
+  "landing-gears.png": "/work/w4/dev/own/a380/landing-gears.png",
+  "extra.png": "/work/w4/dev/own/a380/extra.png",
+  "rr_fan.png": "/work/w4/dev/own/a380/rr_fan.png"
+ },
+ "low": {
+  "landing-gears.png": 34,
+  "livery_fin.png": 20,
+  "extra.png": 26,
+  "tail.png": 14,
+  "wing_a.png": 14,
+  "wing_b.png": 14,
+  "wing_c.png": 14,
+  "wing_d.png": 14,
+  "wing_e.png": 14,
+  "wing_f.png": 14,
+  "wing_g.png": 14
+ },
+ "asglass": "^windscreen$",
+ "cuts": {
+  "L1": {
+   "side": -1,
+   "z": [
+    5.86,
+    7.04
+   ],
+   "y": [
+    5.19,
+    7.4
+   ],
+   "kind": "slide",
+   "r": 0.2,
+   "line": 0,
+   "move": {
+    "out": 0.42,
+    "fwd": 1.42
+   },
+   "ch": "L"
+  },
+  "L2": {
+   "side": -1,
+   "z": [
+    15.91,
+    17.09
+   ],
+   "y": [
+    5.19,
+    7.42
+   ],
+   "kind": "slide",
+   "r": 0.2,
+   "line": 0,
+   "move": {
+    "out": 0.42,
+    "fwd": 1.42
+   },
+   "ch": "L"
+  },
+  "L4": {
+   "side": -1,
+   "z": [
+    44.32,
+    45.49
+   ],
+   "y": [
+    5.19,
+    7.42
+   ],
+   "kind": "slide",
+   "r": 0.2,
+   "line": 0,
+   "move": {
+    "out": 0.42,
+    "fwd": 1.42
+   },
+   "ch": "L"
+  },
+  "L5": {
+   "side": -1,
+   "z": [
+    53.18,
+    54.36
+   ],
+   "y": [
+    5.19,
+    7.42
+   ],
+   "kind": "slide",
+   "r": 0.2,
+   "line": 0,
+   "move": {
+    "out": 0.42,
+    "fwd": 1.42
+   },
+   "ch": "L"
+  },
+  "U1": {
+   "side": -1,
+   "z": [
+    20.45,
+    21.65
+   ],
+   "y": [
+    8.25,
+    10.32
+   ],
+   "kind": "slide",
+   "r": 0.2,
+   "line": 0,
+   "move": {
+    "out": 0.42,
+    "fwd": 1.42
+   },
+   "ch": "L"
+  },
+  "U3": {
+   "side": -1,
+   "z": [
+    48.78,
+    49.97
+   ],
+   "y": [
+    8.25,
+    10.32
+   ],
+   "kind": "slide",
+   "r": 0.2,
+   "line": 0,
+   "move": {
+    "out": 0.42,
+    "fwd": 1.42
+   },
+   "ch": "L"
+  },
+  "R1": {
+   "side": 1,
+   "z": [
+    5.73,
+    6.9
+   ],
+   "y": [
+    5.07,
+    7.22
+   ],
+   "kind": "slide",
+   "r": 0.2,
+   "line": 0,
+   "move": {
+    "out": 0.42,
+    "fwd": 1.42
+   },
+   "ch": "R"
+  },
+  "R2": {
+   "side": 1,
+   "z": [
+    15.78,
+    16.96
+   ],
+   "y": [
+    5.07,
+    7.27
+   ],
+   "kind": "slide",
+   "r": 0.2,
+   "line": 0,
+   "move": {
+    "out": 0.42,
+    "fwd": 1.42
+   },
+   "ch": "R"
+  },
+  "R4": {
+   "side": 1,
+   "z": [
+    44.16,
+    45.36
+   ],
+   "y": [
+    5.07,
+    7.27
+   ],
+   "kind": "slide",
+   "r": 0.2,
+   "line": 0,
+   "move": {
+    "out": 0.42,
+    "fwd": 1.42
+   },
+   "ch": "R"
+  },
+  "R5": {
+   "side": 1,
+   "z": [
+    53.03,
+    54.24
+   ],
+   "y": [
+    5.07,
+    7.27
+   ],
+   "kind": "slide",
+   "r": 0.2,
+   "line": 0,
+   "move": {
+    "out": 0.42,
+    "fwd": 1.42
+   },
+   "ch": "R"
+  },
+  "U1R": {
+   "side": 1,
+   "z": [
+    20.32,
+    21.53
+   ],
+   "y": [
+    8.09,
+    10.14
+   ],
+   "kind": "slide",
+   "r": 0.2,
+   "line": 0,
+   "move": {
+    "out": 0.42,
+    "fwd": 1.42
+   },
+   "ch": "R"
+  },
+  "U3R": {
+   "side": 1,
+   "z": [
+    48.64,
+    49.84
+   ],
+   "y": [
+    8.09,
+    10.14
+   ],
+   "kind": "slide",
+   "r": 0.2,
+   "line": 0,
+   "move": {
+    "out": 0.42,
+    "fwd": 1.42
+   },
+   "ch": "R"
+  },
+  "C1": {
+   "side": 1,
+   "z": [
+    10.17,
+    13.25
+   ],
+   "y": [
+    2.72,
+    4.92
+   ],
+   "kind": "cargo",
+   "r": 0.12,
+   "line": 0,
+   "move": {
+    "axis": "z",
+    "angle": 118,
+    "pivot": "top"
+   }
+  },
+  "C2": {
+   "side": 1,
+   "z": [
+    46.87,
+    49.65
+   ],
+   "y": [
+    2.75,
+    4.92
+   ],
+   "kind": "cargo",
+   "r": 0.12,
+   "line": 0,
+   "move": {
+    "axis": "z",
+    "angle": 118,
+    "pivot": "top"
+   }
+  },
+  "C3": {
+   "side": 1,
+   "z": [
+    50.54,
+    51.64
+   ],
+   "y": [
+    3.14,
+    3.75
+   ],
+   "kind": "cargo",
+   "r": 0.1,
+   "line": 0,
+   "move": {
+    "axis": "z",
+    "angle": -88,
+    "pivot": "top"
+   }
+  }
+ },
+ "cutfrom": "^(fuselage_|bodyfairing)$",
+ "real": [
+  72.72,
+  79.75
+ ],
+ "realHeight": 24.09,
+ "liveries": {
+  "Default": {
+   "paint": "/work/w4/dev/own/a380/livery_Default.png"
+  },
+  "Emirates": {
+   "paint": "/work/w4/dev/own/a380/livery_Emirates.png"
+  },
+  "BritishAirways": {
+   "paint": "/work/w4/dev/own/a380/livery_BritishAirways.png"
+  },
+  "Singapore": {
+   "paint": "/work/w4/dev/own/a380/livery_Singapore.png"
+  },
+  "Lufthansa": {
+   "paint": "/work/w4/dev/own/a380/livery_Lufthansa.png"
+  },
+  "AirFrance": {
+   "paint": "/work/w4/dev/own/a380/livery_AirFrance.png"
+  },
+  "Qantas": {
+   "paint": "/work/w4/dev/own/a380/livery_Qantas.png"
+  },
+  "Etihad": {
+   "paint": "/work/w4/dev/own/a380/livery_Etihad.png"
+  }
+ }
+}

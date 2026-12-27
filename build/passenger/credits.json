@@ -8,6 +8,7 @@
   "a332": "Airbus A330-200",
   "a333": "Airbus A330-300",
   "a359": "Airbus A350-900",
+  "a388": "Airbus A380-800",
   "b737": "Boeing 737-700",
   "b738": "Boeing 737-800",
   "b739": "Boeing 737-900",
@@ -70,6 +71,18 @@
    ],
    "authors": "Josh Looi (im_frustrated45), Asta16, Kweku Adu (Captain Jake), Matthew Maring, Juuso Tapaninen, Brendan O'Gara (Sbyx), Chris Leung (ACJZA), Chris Andrews, Joshua Davidson, Andrea Vezzali (vezza), Marsdolphin, merspieler, IAHM-COL, legoboyvdlp, RenanMsV, godarklight, JWocky, juse1235, Pilot2938 and others. fgdata: Ian (Yves) Tolosa",
    "copyright": "Copyright (c) 2025 Josh Looi (Im_Frustrated45), Matthew Maring (mattmaring), Tapaninen (jormapaappa1235), Brendan O'Gara (Sbyx), Chris Leung (ACJZA), Chris Andrews (DARK-L), Joshua Davidson (it0uchpods/411)"
+  },
+  "a380": {
+   "label": "A380-800",
+   "types": [
+    "a388"
+   ],
+   "from": [
+    "shape from github.com/LincolnWorks-FlightGear/a380-omega `fb38d6792824a604d721fb6beedf9b5c93b54456`, none of its pictures",
+    "airline colours from fgdata AI/Aircraft/A380",
+    "all other pictures drawn by the makers of this game"
+   ],
+   "authors": "Ampere K., Innis Cunningham, Fahim Dalvi, S. Hamilton (shape), with edits by Juuso Tapaninen and Toryx; Narendran Muraleedharan, Marsdolphin. fgdata: Ian (Yves) Tolosa"
   },
   "b738": {
    "label": "737-800",

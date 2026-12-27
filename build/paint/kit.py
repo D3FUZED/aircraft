@@ -120,6 +120,11 @@ def paint(spec,t):
         elif 'before' in e: c=line(e['before']); poly=np.vstack([c,[-far*2,c[-1][1]],[-far*2,c[0][1]]])
         else: poly=None
         p.fill(m,e,z,y,poly)
+    under=body&(a.N[:,1]<-.25) # what one sees from below, with the nose to the left: up is the left wing
+    if t in BELOW: under&=a.ys>=BELOW[t]*SS
+    for e in aslist(spec.get('belly')): # shapes and signs on the underside: along the body as always, and across in metres of an A320, + to the left wing
+        if 'poly' in e: q=np.array([(a.x(c[0]),c[1]*g) for c in e['poly']]); p.lay(under,p.mask(spline(q,True) if e.get('smooth') else q,z[under],-P[under,0])*e.get('alpha',1),rgb(e['color']))
+        else: h=e['h']*g; w=drawing(e); p.image(under,e,a.x(e['x'])+h*w.width/w.height/2,e.get('v',0)*g,h,z,-P[:,0])
     U=np.where(a.side<0,z,-z) # as one reads it: nose left on the left side, nose right on the right side
     for e in aslist(spec.get('titles')):
         for sd in ((-1,1) if e.get('side','both')=='both' else (1,) if e['side']=='right' else (-1,)):
@@ -167,7 +172,7 @@ def paint(spec,t):
 def finish(p,t,spec):
     a=p.a; w,h=W*SS,HT*SS; C=np.zeros((h,w,3),'f4'); K=np.zeros((h,w),'f4'); C[a.ys,a.xs]=p.C; K[a.ys,a.xs]=1; E=np.zeros((h,w),'f4'); e=a.cls==ENG; E[a.ys[e],a.xs[e]]=1
     S=lambda q:q.reshape(HT,SS,W,SS,*q.shape[2:]).mean((1,3)); k=S(K); c=S(C)/np.maximum(k,1e-6)[...,None]; en=S(E)>.5
-    base=np.asarray(Image.open(f'{geom.A}/{t}/Default.webp').convert('RGB')).astype('f4'); sk=k>.5; lum=base.min(2); wh=np.percentile(lum[sk&(lum>200)],70); f=(base/wh).clip(0,1.02)
+    base=np.asarray(Image.open(f'{geom.A}/{t}/Default.webp').convert('RGB')).astype('f4'); base=noplates(a,base) if spec.get('plates') is False else base; sk=k>.5; lum=base.min(2); wh=np.percentile(lum[sk&(lum>200)],70); f=(base/wh).clip(0,1.02)
     if spec.get('panes') is False: f=nopanes(a,f,sk)
     k=k.clip(0,1); ring=np.zeros((HT,W),bool); fr=np.zeros(len(a.xs),bool)
     for n in a.F['eng']: fr|=e&(np.abs(a.P[:,0]-n['x'])<n['r']*1.6)&(a.P[:,2]<n['z0']+.2*(n['z1']-n['z0']))
@@ -175,6 +180,14 @@ def finish(p,t,spec):
     out=c*f*k[...,None]+base*(1-k[...,None]); return Image.fromarray(out.round().clip(0,255).astype('u1'))
 def nopanes(a,f,sk): # a freighter has no windows: the row of windows is painted over
     m=(a.cls==BODY)&(np.abs(a.P[:,1]-a.F['win'])<.42*a.k)&(np.abs(a.N[:,0])>.6)&(a.P[:,2]>a.F['L1']+.25)&(a.P[:,2]<a.F['tail']-.12*a.F['L']); q=np.zeros((HT,W),bool); q[a.ys[m]//SS,a.xs[m]//SS]=True; f=f.copy(); f[q]=np.maximum(f[q],.985); return f
+BELOW={'a388':920} # here the underside has room of its own in the picture, from this line down (belly.mjs). Above it, the walls of the wheel rooms share places with the sides
+PLATES={'a388':(.78,-.17,1.15,.24)} # where our white picture has the sign of the engine's maker: from and to, in radii as for enginesigns
+def noplates(a,base): # many airlines don't have it
+    q=np.zeros((HT,W),bool)
+    for n in a.F['eng']:
+        if n['r']<1 or a.t not in PLATES: continue
+        x0,v0,x1,v1=PLATES[a.t]; x=(a.P[:,2]-n['z0'])/n['r']; v=(a.P[:,1]-n['y'])/n['r']; m=(a.cls==ENG)&(np.abs(a.P[:,0]-n['x'])<n['r']*1.3)&(x>x0)&(x<x1)&(v>v0)&(v<v1); q[a.ys[m]//SS,a.xs[m]//SS]=True
+    base=base.copy(); base[q]=np.median(base[q],0); return base
 GROUPS={'a32x':['a320','a321','a20n','a21n'],'b73x':['b737','b738','b739','b38m','b39m'],'b78':['b788','b789','b78x'],'b77':['b772','b77w'],'ejet':['e175','e190','e295'],'a33x':['a332','a333'],'wide':['a332','a333','a359','a388','b763','b76f','b772','b77w','b788','b789','b78x']}
 def spec_of(n): return json.load(open(f'{H}/{n}.json' if n=='test' else f'{H}/airlines/{n}.json'))
 if __name__=='__main__':

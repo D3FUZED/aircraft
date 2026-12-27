@@ -1,5 +1,6 @@
 # geom.py: where every point of an aircraft's picture lies on the aircraft, and which part it is. Reads only the game's own files (model.json through dump.mjs, meta.json, windows.json, Default.webp).
 import os,json,re,numpy as np
+from PIL import Image,ImageDraw
 from comp import comps
 from PIL import Image,ImageDraw
 H=os.path.dirname(os.path.abspath(__file__)); B=H+'/work'; A=os.path.abspath(H+'/../../assets/aircraft'); W,HT,SS=2048,1024,2
@@ -64,7 +65,7 @@ def build(t,force=False):
         d=np.load(fn,allow_pickle=False); r={k:d[k] for k in d.files if k!='frame'}; r['frame']=json.loads(str(d['frame'])); return r
     F,a,part,c,n,A3=frame(t); P=a[...,:3]; U=a[...,3:]; E=engines(P,part,c,A3,n,F['L']); F['eng']=[{k:v for k,v in e.items() if k!='ids'} for e in E]; cen=P.mean(1); M=META[t]
     cls=np.zeros(len(P),'i1'); half=F['span']/2; crown=F['crown']; yc=(crown+F['belly'])/2
-    G={i+1 for i,m in enumerate(M['moves']) if m['ch']=='G'}; GD=[i for i in G if re.search('door|gd',M['moves'][i-1]['name'],re.I)]; gear=np.isin(part,list(G)); gdoor=np.isin(part,GD)
+    G={i+1 for i,m in enumerate(M['moves']) if m['ch']=='G'}; GD=[i for i in G if re.search('door|gd|gear_cover',M['moves'][i-1]['name'],re.I)]; gear=np.isin(part,list(G)); gdoor=np.isin(part,GD)
     rad=np.c_[cen[:,0],cen[:,1]-yc]; rn=np.linalg.norm(rad,axis=1); out=(n[:,:2]*rad).sum(1)/np.maximum(rn,1e-6)
     one=np.zeros(len(P),bool) # wings, tailplanes and engines: pieces on one side only that reach out
     for i in np.unique(c): q=P[c==i][...,0]; one[c==i]=(q.min()>-.35 or q.max()<.35) and np.abs(q).max()>F['R']*1.35
@@ -74,11 +75,13 @@ def build(t,force=False):
     for k,e in enumerate(E):
         m=np.isin(c,e['ids']); r=np.c_[cen[:,0]-e['x'],cen[:,1]-e['y']]; o=(n[:,:2]*r).sum(1)/np.maximum(np.linalg.norm(r,axis=1),1e-6); nr=np.linalg.norm(n[:,:2],axis=1); cls[m&(o>(.12 if t in('at76','at7f') else .6)*np.maximum(nr,.2))&(cen[:,1]<e['y']+1.08*e['r'])]=ENG
     cls[(np.abs(cen[:,0])>half*.9)&(np.abs(n[:,0])>.45)&(cls==0)&(t in TIPS)]=TIP
+    if t=='a388': r=np.ptp(P,1); cls[(cls==TIP)&(r[:,0]>1.2*r[:,1])]=0 # the front edge of the wing faces outwards too, so far does it sweep back
     cls[gdoor&(np.abs(cen[:,0])<F['R']+1.2)&(cen[:,1]>F['belly']-2.2*F['k'])]=GDOOR
     if t=='c208': # two pieces that the measures above miss: the lower part of the rudder and the lower half of the pod under the belly
         cls[(cls==0)&(part==0)&(np.abs(cen[:,0])<.12)&(np.abs(n[:,0])>.8)&(cen[:,1]>2)&(cen[:,2]>4.6)]=FIN
         side=n[:,0]*np.sign(cen[:,0]); cls[(cls==0)&((part==0)|((part==5)&(side>.9)))&(np.abs(cen[:,0])<.75)&(cen[:,1]>.4)&(cen[:,1]<1.12)&(cen[:,2]>-4.1)&(cen[:,2]<2.6)&(side>-.2)&(n[:,1]<.5)]=BODY
     w,h=W*SS,HT*SS; idx=np.full((h,w),-1,'i4'); Q=np.stack([U[...,0]*w-.5,U[...,1]*h-.5],2).astype('f8'); order=np.nonzero(cls)[0]
+    if t=='a388': o=(cls[order]==TIP)&(n[order,0]*cen[order,0]>0); order=np.r_[order[~o],order[o]] # both sides of the tip share a little of the picture, and more people see the outside
     Aff=np.full((len(P),3,3),np.nan)
     for k in order:
         q=Q[k]; d=(q[1,1]-q[2,1])*(q[0,0]-q[2,0])+(q[2,0]-q[1,0])*(q[0,1]-q[2,1])
@@ -87,12 +90,12 @@ def build(t,force=False):
         u=((q[1,1]-q[2,1])*(X-q[2,0])+(q[2,0]-q[1,0])*(Y-q[2,1]))/d; v=((q[2,1]-q[0,1])*(X-q[2,0])+(q[0,0]-q[2,0])*(Y-q[2,1]))/d; m=(u>=-1e-4)&(v>=-1e-4)&(1-u-v>=-1e-4); idx[Y[m],X[m]]=k
     # The covers under the flaps and the undersides of the wings of some types lie right beside the belly in the picture, or on its edge. They have no paint, so the belly gives way.
     away=Image.new('L',(w,h)); pen=ImageDraw.Draw(away)
-    for k in np.nonzero((cls==0)&(np.abs(cen[:,0])>F['R']*2.4))[0]: pen.polygon([tuple(map(float,q)) for q in Q[k]],fill=255)
-    # Only the belly itself: doors, and the rear of the body on the A321 and the A330, share a place there with something else.
-    belly=(cls==BODY)&(part==0)&(cen[:,2]<M['nose']+M['len']*.75); away=np.asarray(away)>0; idx[away&(idx>=0)&belly[idx]&(n[idx,1]<0)]=-1
-    for i in range(10): # run on a little past the edge of every piece
+    other=Image.new('L',(w,h),0); d=ImageDraw.Draw(other); [d.polygon([tuple(p+.5) for p in Q[k]],fill=1) for k in np.nonzero(cls==0)[0]]; other=np.asarray(other)>0
+    brim=np.zeros((h,w),bool) # one piece touches the edge of the picture and would go on at the other side. It does on the 737s too, but there the signs on wing tips are placed with that in mind
+    if t=='a388': brim[[0,-1]]=brim[:,[0,-1]]=True
+    for i in range(10): # run on a little past the edge of every piece, but not from the tip of a wing onto the wing: a red tip left red marks on it
         for dy,dx in ((0,1),(0,-1),(1,0),(-1,0)):
-            r=np.roll(idx,(dy,dx),(0,1)); m=(idx<0)&(r>=0)&~(away&belly[r]); idx[m]=r[m]
+            r=np.roll(idx,(dy,dx),(0,1)); m=(idx<0)&(r>=0)&~(away&belly[r])&~brim; m[m]=~(other[m]&(cls[r[m]]==TIP)); idx[m]=r[m]
     ys,xs=np.nonzero(idx>=0); k=idx[ys,xs]; pos=np.einsum('nij,nj->ni',Aff[k],np.stack([xs,ys,np.ones(len(xs))],1)).astype('f4')
     top=[]; bz=(cls==BODY)&(np.abs(cen[:,0])>.42*F['k'])&(np.abs(cen[:,0])<.95*F['k'])&(n[:,1]>.3)&(cen[:,1]>yc); zz=np.linspace(0,F['tail'],40)
     for z in zz: m=bz&(P[:,:,2].min(1)<=z)&(P[:,:,2].max(1)>=z); top.append(P[m][:,:,1].max() if m.any() else np.nan)
