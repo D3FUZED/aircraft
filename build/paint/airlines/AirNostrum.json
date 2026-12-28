@@ -1,5 +1,5 @@
 {
-  "on": ["e75s"],
+  "on": ["crjx"],
   "body": "#fdfdfd",
   "fin": "#fdfdfd",
   "engine": "#fdfdfd",
@@ -14,5 +14,8 @@
   ],
   "enginesigns": [
     {"logo": "flyt:iberia-ibe", "x": 1.5, "v": 0.35, "h": 0.28}
-  ]
+  ],
+  "types": {
+    "crjx": {"titles": [{"row": [{"logo": "flyt:iberia-ibe", "part": [0, 0, 0.708, 1], "color": "#da1e32", "h": 0.44, "v": 0.66}, {"logo": "symbol:iberia-ibe", "recolor": {}, "h": 0.54, "v": 0.66}, {"text": "REGIONAL", "font": "encode-sans", "weight": 300, "stretch": 1.12, "color": "#da1e32", "h": 0.42, "v": 0.66}], "gap": 0.25, "x": ["L1", 1.4]}, {"logo": "flyt:air-nostrum-ane", "erase": [[0.3, 0.855, 1, 1]], "x": ["L1", 1.6], "v": -0.95, "h": 0.9}]}
+  }
 }

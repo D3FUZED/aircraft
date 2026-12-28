@@ -13,12 +13,12 @@ SHAPE={'at7f':'at76','b75f':'b752','b76f':'b763'}
 HUMP={'b74f','b48f'} # the upper deck of a 747: its crown is measured behind that hump, where all other types have theirs, and distances along the skin follow the real outline
 BIG=HUMP|{'b77f'} # freighters that never had cabin windows: there is nothing to paint over
 REAR={'b74f':19.13,'b48f':21.93} # their rear door is only painted, so meta.json has none: its front edge
-TIPS={'a320','a321','a20n','a21n','b737','b738','b739','b38m','b39m','b752','a332','a333','a359','a388','e175','e75s','e190','e295','b74f','bcs1','bcs3'}
+TIPS={'a320','a321','a20n','a21n','b737','b738','b739','b38m','b39m','b752','a332','a333','a359','a388','e175','e75s','e190','e295','b74f','bcs1','bcs3','crj9','crjx'}
 APART={'bcs1','bcs3'} # types whose parts were kept as pieces of their own: the fin, the aerials, what holds the engines
 def straight(t,P): # some aircraft stand a little nose down: turned back, so that a row of windows runs level
     w=WIN.get(t) or WIN.get(SHAPE.get(t)) or {}; k=w.get('k',SLOPE.get(t,0)); P=P.copy(); P[...,1]-=k*P[...,2]; return P
-WY={'l410':1.995,'a20n':4.40,'a320':4.38,'a321':4.36,'a332':6.18,'a333':6.22,'a359':5.97,'a388':6.25,'at76':2.32,'at7f':2.32,'b752':4.98,'b75f':4.98,'b763':5.15,'b76f':5.15,'b772':6.28,'b788':5.92,'e175':3.62,'e75s':3.62,'e190':3.56,'e295':3.86,'b77f':6.45,'b74f':6.35,'b48f':6.33} # height of the row of cabin windows, found with winrow.py, where windows.json has none. The big freighters have none: it is where the passenger aircraft has them, 1.2 m above the floor of the main deck
-SLOPE={'a332':0.0255,'a333':0.024,'b772':0.009,'b788':0.0045,'b77f':0.0145,'bcs1':0.0125,'bcs3':0.0125}
+WY={'l410':1.995,'crj9':3.16,'crjx':3.16,'a20n':4.40,'a320':4.38,'a321':4.36,'a332':6.18,'a333':6.22,'a359':5.97,'a388':6.25,'at76':2.32,'at7f':2.32,'b752':4.98,'b75f':4.98,'b763':5.15,'b76f':5.15,'b772':6.28,'b788':5.92,'e175':3.62,'e75s':3.62,'e190':3.56,'e295':3.86,'b77f':6.45,'b74f':6.35,'b48f':6.33} # height of the row of cabin windows, found with winrow.py, where windows.json has none. The big freighters have none: it is where the passenger aircraft has them, 1.2 m above the floor of the main deck
+SLOPE={'crj9':0.0195,'crjx':0.0165,'a332':0.0255,'a333':0.024,'b772':0.009,'b788':0.0045,'b77f':0.0145,'bcs1':0.0125,'bcs3':0.0125}
 def across(B,zz): # where the pieces B cross the plane at zz
     pts=[]
     for i,j in ((0,1),(1,2),(2,0)):

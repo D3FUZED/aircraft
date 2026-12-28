@@ -1076,6 +1076,74 @@
      "way": "keep"
     }
    }
+  },
+  "crj9": {
+   "all": {
+    "stairs": {
+     "way": "keep",
+     "secs": 7
+    },
+    "cargo": {
+     "way": "keep",
+     "secs": 5
+    }
+   },
+   "doors": {
+    "L1": {
+     "secs": 7,
+     "way": "keep"
+    },
+    "R1": {
+     "secs": 5,
+     "pack": 0
+    },
+    "C1": {
+     "secs": 5,
+     "way": "keep"
+    },
+    "C2": {
+     "secs": 5,
+     "way": "keep"
+    },
+    "C3": {
+     "secs": 5,
+     "way": "keep"
+    }
+   }
+  },
+  "crjx": {
+   "all": {
+    "stairs": {
+     "way": "keep",
+     "secs": 7
+    },
+    "cargo": {
+     "way": "keep",
+     "secs": 5
+    }
+   },
+   "doors": {
+    "L1": {
+     "secs": 7,
+     "way": "keep"
+    },
+    "R1": {
+     "secs": 5,
+     "pack": 0
+    },
+    "C1": {
+     "secs": 5,
+     "way": "keep"
+    },
+    "C2": {
+     "secs": 5,
+     "way": "keep"
+    },
+    "C3": {
+     "secs": 5,
+     "way": "keep"
+    }
+   }
   }
  }
 }

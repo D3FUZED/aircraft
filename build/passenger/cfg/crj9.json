@@ -1,0 +1,90 @@
+{
+ "bodies": [
+  {
+   "file": "xml/crj9.ac",
+   "xml": [
+    "xml/crj9.xml"
+   ]
+  }
+ ],
+ "main": [
+  "crj9.png"
+ ],
+ "textures": {
+  "crj9.png": null
+ },
+ "doors": {
+  "L1": {
+   "parts": "^doorL1",
+   "kind": "stairs",
+   "ch": "L",
+   "xml": [
+    "^door/L1$",
+    1
+   ],
+   "deep": 1.2
+  },
+  "R1": {
+   "parts": "^doorR1",
+   "kind": "slide",
+   "ch": "R",
+   "xml": [
+    "^door/R1$",
+    1
+   ],
+   "deep": 0.9
+  },
+  "C1": {
+   "parts": "^doorC1",
+   "kind": "cargo",
+   "ch": "C",
+   "xml": [
+    "^door/C1$",
+    1
+   ],
+   "deep": 0.75
+  },
+  "C2": {
+   "parts": "^doorC2",
+   "kind": "cargo",
+   "ch": "C",
+   "xml": [
+    "^door/C2$",
+    1
+   ],
+   "deep": 1.3
+  },
+  "C3": {
+   "parts": "^doorC3",
+   "kind": "cargo",
+   "ch": "C",
+   "xml": [
+    "^door/C3$",
+    1
+   ],
+   "deep": 0.75
+  }
+ },
+ "real": [
+  36.24,
+  24.85
+ ],
+ "panesFrom": "^CabinPane$",
+ "drop": "^$",
+ "asglass": "^screen$",
+ "keep": "^(screen|screenframe|fuselageskin)$",
+ "gear": "(?i)gear|wheel",
+ "rows": 0.8,
+ "showUp": "(?i)geardoor",
+ "fine": "^(fuselageskin|fairing|mainbay|nosebay|wings)$",
+ "paneSide": [
+  0.95,
+  1.5
+ ],
+ "halfwidth": 1.5,
+ "liveries": {
+  "Default": {
+   "paint": "/work/w4/dev/crj/crj9_Default.png"
+  }
+ }
+}

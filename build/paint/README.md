@@ -134,7 +134,7 @@ On `bcs1` and `bcs3` the inner and the outer side of each engine and of each win
 - The airline's own sign, from a drawing. Never a sign of our own invention. If there is no drawing: draw the sign carefully as an SVG in `signs/<CODE>.svg`, after the photo, as close as you can get.
 - Leave out every file that `THIRD_PARTY_NOTICES.md` of these collections names (`grep <file> work/npm/node_modules/flyt-wingsuit-logo/THIRD_PARTY_NOTICES.md`): those ask for a credit and the same licence.
 - Today's paint, the one most of its aircraft wear, on the type that really flies. No special paints, no old ones, no alliance paints, no stickers, no registration, no names of aircraft. No flags unless they are a large part of the paint.
-- A model that stands in for another type (a CRJ on `e175`) wears what the real type wears, placed where it looks right on the model.
+- A model that stands in for another type (an Avro RJ85 on `e75s`) wears what the real type wears, placed where it looks right on the model.
 
 ## What a good one looks like
 

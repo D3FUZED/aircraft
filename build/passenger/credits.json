@@ -35,7 +35,9 @@
   "b48f": "Boeing 747-8F",
   "bcs1": "Airbus A220-100",
   "bcs3": "Airbus A220-300",
-  "l410": "Let L-410 UVP-E20"
+  "l410": "Let L-410 UVP-E20",
+  "crj9": "Bombardier CRJ900",
+  "crjx": "Bombardier CRJ1000"
  },
  "sources": {
   "a320fam": {
@@ -225,6 +227,18 @@
     "the colours of Uzbekistan Airways drawn by the makers of this game"
    ],
    "authors": "Jiri and Jiri Javurek and Emmanuel Baranger (shape), Skydive (pictures)"
+  },
+  "crj": {
+   "label": "CRJ900, CRJ1000",
+   "types": [
+    "crj9",
+    "crjx"
+   ],
+   "date": "28 December 2026",
+   "from": [
+    "shape, gear and white picture from FlightGear's add-ons, sourceforge.net/p/flightgear/fgaddon, revision 22033, Aircraft/CRJ700-family (`Models/CRJ900.ac`, `CRJ1000.ac`, `CRJ700-engine.ac`, `CRJ700-maingear.ac`, `CRJ700-nosegear.ac`, `CRJ900-Blank.png` and `CRJ1000-Blank.png`), under the Creative Commons Attribution 4.0 licence (https://creativecommons.org/licenses/by/4.0/)"
+   ],
+   "authors": "Ryan Miller (Skyop), Henning S. (D-JSB) and Daniel M., with contributions by Zbyszek, SP-LEC, 07-BUT, Roland Haeder, Robert Maheu and Thomas Ito-Haigh"
   },
   "b75f": {
    "label": "757 freighter",
