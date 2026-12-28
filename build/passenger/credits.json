@@ -1,5 +1,5 @@
 {
- "date": "25 and 26 December 2026",
+ "date": "25, 26 and 28 December 2026",
  "names": {
   "a320": "Airbus A320",
   "a321": "Airbus A321",
@@ -260,7 +260,7 @@
    "types": [
     "b77f"
    ],
-   "date": "27 December 2026",
+   "date": "27 and 28 December 2026",
    "from": [
     "github.com/franck-vmd/Boeing-777-Flightgear `cfa61378d1210a33e0520d4459d0baf1cf1511f5`: shape, gear, and the pictures of the wing, the tailplane and the gear",
     "all other pictures drawn by the makers of this game"
@@ -272,7 +272,7 @@
    "types": [
     "b74f"
    ],
-   "date": "27 December 2026",
+   "date": "27 and 28 December 2026",
    "from": [
     "shape of the body, the fin and the tailplane from fgdata AI/Aircraft/747",
     "landing gear, cockpit windows and the outline of the engines from FlightGear's add-ons, sourceforge.net/p/flightgear/fgaddon, revision 21934, Aircraft/747-400 and Aircraft/747-8i",
@@ -285,7 +285,7 @@
    "types": [
     "b48f"
    ],
-   "date": "27 December 2026",
+   "date": "27 and 28 December 2026",
    "from": [
     "as the 747-400 freighter above, made longer",
     "the wing measured from fgdata AI/Aircraft/747",
