@@ -8,6 +8,7 @@ SPOT={'b738':(473,769,612,892),'b739':(605,638,745,780),'b737':(1884,531,2026,66
 DARK=(38,40,43)
 # Marks of real companies in the sheets that the white pictures were made from, and what is beside them takes their place: the ball of an alliance beside a door of the 767, and the badge of the engine maker on the A350. (x0,y0,x1,y1, 1: from above and below, 0: from the sides)
 MARK={'b763':[(239,306,252,319,1)],'a359':[(180,83,192,118,0),(380,83,392,117,0)]}
+RING={'b737':(2016,705,2026,714)} # the front ring of the engine takes its colour from here, and it was the black of the tyre beside it. It is bare metal
 def cover(im,x0,y0,x1,y1,up):
     a=np.asarray(im).astype('f4').copy(); n=y1-y0 if up else x1-x0; w=((np.arange(n)+1)/(n+1))[:,None]
     if up: a[y0:y1,x0:x1]=a[y0-1,x0:x1][None]*(1-w[:,None])+a[y1,x0:x1][None]*w[:,None]
@@ -24,6 +25,7 @@ def spot(t):
 def mend(im,t):
     for m in MARK.get(t,()): im=cover(im,*m)
     if t in SPOT: im=im.copy(); im.paste(DARK,mask=spot(t))
+    if t in RING: im=im.copy(); im.paste((200,203,208),RING[t])
     if t=='a359': im=im.copy(); im.paste((30,33,38),(971,910,980,918)) # all panes take their colour from this one spot
     return im
 if __name__=='__main__':
