@@ -1,0 +1,79 @@
+{
+ "bodies": [
+  {
+   "file": "xml/l410.ac",
+   "xml": [
+    "xml/l410.xml"
+   ]
+  }
+ ],
+ "main": [
+  "l410.png"
+ ],
+ "textures": {
+  "l410.png": null
+ },
+ "doors": {
+  "L1": {
+   "parts": "^doormain(glass)?$",
+   "kind": "stairs",
+   "ch": "L",
+   "xml": [
+    "^door/L1$",
+    1
+   ],
+   "room": 0
+  },
+  "C1": {
+   "parts": "^bagdoor$",
+   "kind": "cargo",
+   "ch": "C",
+   "xml": [
+    "^door/C1$",
+    1
+   ],
+   "deep": 0.72
+  },
+  "L1leaf": {
+   "parts": "^doorfront$",
+   "kind": "stairs",
+   "ch": "L",
+   "xml": [
+    "^door/leaf$",
+    1
+   ],
+   "room": 0
+  },
+  "L1ladder": {
+   "parts": "^ladder$",
+   "kind": "stairs",
+   "ch": "L",
+   "xml": [
+    "^door/ladder$",
+    1
+   ],
+   "room": 0
+  }
+ },
+ "real": [
+  14.42,
+  19.98
+ ],
+ "panesFrom": "^CabinPane$",
+ "drop": "^$",
+ "asglass": "^screen$",
+ "keep": "^(screen|doorfront)$",
+ "gear": "(?i)gear|wheel",
+ "rows": 0.62,
+ "showUp": "(?i)door",
+ "liveries": {
+  "Default": {
+   "paint": "/work/w4/dev/l410/Default.png"
+  }
+ },
+ "paneSide": [
+  0.55,
+  1.25
+ ],
+ "room": "^cabinroom$"
+}

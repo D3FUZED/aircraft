@@ -5,7 +5,9 @@ import {NodeIO} from '@gltf-transform/core'; import {ALL_EXTENSIONS} from '@gltf
 await MeshoptEncoder.ready; await MeshoptSimplifier.ready; await MeshoptDecoder.ready; MeshoptSimplifier.useExperimentalFeatures=true;
 const io=new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({'meshopt.encoder':MeshoptEncoder,'meshopt.decoder':MeshoptDecoder});
 // Types whose hold came through the lighter skin while a door was open. Only there: it moves the frames of doors a little too.
-const SHOWS=new Set(['b77f']);
+const SHOWS=new Set(['b77f','l410']);
+// How many triangles the outer sheet of a door may keep in the middle level, where a window in it is a piece of glass and not only paint: with 12 its paint ran over the door.
+const MORE={l410:60};
 const BEHIND=.03, ERR=[0,.015,.05], INNER=.02, UVW=1.5, R=5; const [root,...ids]=process.argv.slice(2), META=JSON.parse(fs.readFileSync(root+'/meta.json','utf8'));
 const mul=(m,p)=>[0,1,2].map(j=>m[j]*p[0]+m[4+j]*p[1]+m[8+j]*p[2]+m[12+j]), sub=(a,b)=>a.map((x,i)=>x-b[i]), dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2], cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]], unit=a=>{const l=Math.hypot(...a)||1; return a.map(x=>x/l);};
 const back=(m,p)=>{ const q=sub(p,[m[12],m[13],m[14]]), a=[[m[0],m[1],m[2]],[m[4],m[5],m[6]],[m[8],m[9],m[10]]]; return a.map(c=>dot(c,q)/dot(c,c)); }; // the grids are only moved and scaled
@@ -22,7 +24,7 @@ for(const id of ids.length?ids:Object.keys(META)){ const file=`${root}/${id}/mod
     const z=(d.lo[2]+d.hi[2])/2; let a=1e9,b=-1e9; for(let i=0;i<body.P.length;i+=3) if(Math.abs(body.P[i])<.4&&Math.abs(body.P[i+2]-z)<1.5){ a=Math.min(a,body.P[i+1]); b=Math.max(b,body.P[i+1]); } if(b-a<1){ a=0; b=M.crown*1.3; }
     const yc=(a+b)/2, away=p=>unit([p[0],p[1]-yc,p[2]-Math.min(Math.max(p[2],nose+R),tail-R)]), S=solid(full.P,new Uint32Array(I)), O=[], IN=[];
     for(let i=0;i<I.length;i+=3){ const p=[0,1,2].map(j=>[...full.P.subarray(I[i+j]*3,I[i+j]*3+3)]); let seen=0; for(const w of [[1/3,1/3,1/3],[.6,.2,.2],[.2,.6,.2],[.2,.2,.6]]){ const o=[0,1,2].map(j=>w[0]*p[0][j]+w[1]*p[1][j]+w[2]*p[2][j]); if(ray(S,o,away(o),.004)===Infinity) seen++; } const n=unit(cross(sub(p[1],p[0]),sub(p[2],p[0]))), flat=Math.abs(dot(n,away(p[0]))); (seen>=2&&flat>.25?O:IN).push(I[i],I[i+1],I[i+2]); }
-    if(!O.length){ console.log(id,d.name,'has no outer sheet'); continue; } const o1=simp(full,new Uint32Array(O),12,ERR[1]), o2=simp(full,new Uint32Array(O),6,ERR[2]), i1=simp(full,new Uint32Array(IN),Math.max(10,Math.round(IN.length/3*.25)),INNER);
+    if(!O.length){ console.log(id,d.name,'has no outer sheet'); continue; } const o1=simp(full,new Uint32Array(O),MORE[id]||12,ERR[1]), o2=simp(full,new Uint32Array(O),6,ERR[2]), i1=simp(full,new Uint32Array(IN),Math.max(10,Math.round(IN.length/3*.25)),INNER);
     for(const v of o1) out[1].push([v,null]); for(const v of o2) out[2].push([v,null]);
     const S1=solid(full.P,o1), shift=new Map(); for(const v of i1){ if(!shift.has(v)){ const p=[...full.P.subarray(v*3,v*3+3)], q=away(p), far=ray(S1,sub(p,q.map(x=>x*.3)),q,0); let k=far===Infinity?0:Math.max(0,.3+BEHIND-far); shift.set(v,k>0&&k<.3?q.map(x=>-x*k):null); } out[1].push([v,shift.get(v)]); }
   }

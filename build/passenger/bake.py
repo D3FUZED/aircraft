@@ -38,12 +38,13 @@ def paintof(liv): # one airline's picture, with a part taken from a second pictu
     im=load(liv['paint'],True)
     if 'patch' in liv: p,a,b,c,d=liv['patch']; im=im.copy(); w,h=im.size; q=tuple(int(v) for v in (a*w,b*h,c*w,d*h)); im.paste(load(p,True).resize(im.size).crop(q),q[:2])
     return im
+SIDE=C.get('paneSide',[1.2,2.3]) # how far from the middle the skin with the cabin windows lies: a small body needs its own, or the windows land on the engines
 def bypane(D): # skin faces at a window that lie in the picture's mixed corner (the exits over the wing), so that no window is left out
     P=D['P']; c=P.mean(1); m=np.zeros(len(P),bool); tex=np.array([s['tex'] in C['main'] for s in L['isl']])[D['I']]
-    for x0,y0,z0,h,l in L.get('panes') or []: m|=tex&(np.abs(P[:,:,0]).min(1)>1.2)&(np.abs(P[:,:,0]).max(1)<2.3)&(c[:,0]*x0>0)&(P[:,:,1].min(1)<y0+h)&(P[:,:,1].max(1)>y0-h)&(P[:,:,2].min(1)<z0+l)&(P[:,:,2].max(1)>z0-l)
+    for x0,y0,z0,h,l in L.get('panes') or []: m|=tex&(np.abs(P[:,:,0]).min(1)>SIDE[0])&(np.abs(P[:,:,0]).max(1)<SIDE[1])&(c[:,0]*x0>0)&(P[:,:,1].min(1)<y0+h)&(P[:,:,1].max(1)>y0-h)&(P[:,:,2].min(1)<z0+l)&(P[:,:,2].max(1)>z0-l)
     return m
 def panes(a,P,N,ok): # cabin windows for bodies whose windows are not in the paint
-    side=(np.abs(P[...,0])>1.2)&(np.abs(P[...,0])<4); m=ok&(np.abs(N[...,0])>.6)&side; z,y=P[...,2],P[...,1]; D=np.full(ok.shape,9.,'f4')
+    side=(np.abs(P[...,0])>SIDE[0])&(np.abs(P[...,0])<(SIDE[1] if 'paneSide' in C else 4)); m=ok&(np.abs(N[...,0])>.6)&side; z,y=P[...,2],P[...,1]; D=np.full(ok.shape,9.,'f4')
     if L.get('panes'):
         for x0,y0,z0,h,l in L['panes']:
             q=m&(np.abs(z-z0)<.3)&(np.abs(y-y0)<.35)&(P[...,0]*x0>0); r=.075; d=np.hypot(np.maximum(np.abs(z[q]-z0)-(l/2-r-.012),0),np.maximum(np.abs(y[q]-y0)-(h/2-r-.012),0))-r; D[q]=np.minimum(D[q],d)

@@ -1054,6 +1054,28 @@
      }
     ]
    }
+  },
+  "l410": {
+   "all": {
+    "stairs": {
+     "way": "keep",
+     "secs": 6
+    },
+    "cargo": {
+     "way": "keep",
+     "secs": 4
+    }
+   },
+   "doors": {
+    "L1": {
+     "secs": 6,
+     "way": "keep"
+    },
+    "C1": {
+     "secs": 4,
+     "way": "keep"
+    }
+   }
   }
  }
 }

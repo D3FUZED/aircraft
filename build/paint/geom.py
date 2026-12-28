@@ -16,7 +16,7 @@ TIPS={'a320','a321','a20n','a21n','b737','b738','b739','b38m','b39m','b752','a33
 APART={'bcs1','bcs3'} # types whose parts were kept as pieces of their own: the fin, the aerials, what holds the engines
 def straight(t,P): # some aircraft stand a little nose down: turned back, so that a row of windows runs level
     w=WIN.get(t) or WIN.get(SHAPE.get(t)) or {}; k=w.get('k',SLOPE.get(t,0)); P=P.copy(); P[...,1]-=k*P[...,2]; return P
-WY={'a20n':4.40,'a320':4.38,'a321':4.36,'a332':6.18,'a333':6.22,'a359':5.97,'a388':6.25,'at76':2.32,'at7f':2.32,'b752':4.98,'b75f':4.98,'b763':5.15,'b76f':5.15,'b772':6.28,'b788':5.92,'e175':3.62,'e190':3.56,'e295':3.86,'b77f':6.45,'b74f':6.35,'b48f':6.33} # height of the row of cabin windows, found with winrow.py, where windows.json has none. The big freighters have none: it is where the passenger aircraft has them, 1.2 m above the floor of the main deck
+WY={'l410':1.995,'a20n':4.40,'a320':4.38,'a321':4.36,'a332':6.18,'a333':6.22,'a359':5.97,'a388':6.25,'at76':2.32,'at7f':2.32,'b752':4.98,'b75f':4.98,'b763':5.15,'b76f':5.15,'b772':6.28,'b788':5.92,'e175':3.62,'e190':3.56,'e295':3.86,'b77f':6.45,'b74f':6.35,'b48f':6.33} # height of the row of cabin windows, found with winrow.py, where windows.json has none. The big freighters have none: it is where the passenger aircraft has them, 1.2 m above the floor of the main deck
 SLOPE={'a332':0.0255,'a333':0.024,'b772':0.009,'b788':0.0045,'b77f':0.0145,'bcs1':0.0125,'bcs3':0.0125}
 def across(B,zz): # where the pieces B cross the plane at zz
     pts=[]
@@ -112,8 +112,14 @@ def build(t,force=False):
     if t=='c208': # two pieces that the measures above miss: the lower part of the rudder and the lower half of the pod under the belly
         cls[(cls==0)&(part==0)&(np.abs(cen[:,0])<.12)&(np.abs(n[:,0])>.8)&(cen[:,1]>2)&(cen[:,2]>4.6)]=FIN
         side=n[:,0]*np.sign(cen[:,0]); cls[(cls==0)&((part==0)|((part==5)&(side>.9)))&(np.abs(cen[:,0])<.75)&(cen[:,1]>.4)&(cen[:,1]<1.12)&(cen[:,2]>-4.1)&(cen[:,2]<2.6)&(side>-.2)&(n[:,1]<.5)]=BODY
+    if t=='l410': # small and with everything at another place: the engines sit close to the body, the pods for the wheels belong to the belly, and tanks are its wing tips
+        on=(cls==0)&(part==0)&(U[...,1].max(1)<1-20/HT); q=np.abs(cen[:,0]); near,wide=(np.array([f(np.abs(P[c==i][...,0])) if (c==i).any() else 0 for i in range(c.max()+1)])[c] for f in(np.min,np.max)) # not the plain colours at the foot of the picture
+        cls[on&(q>9.4)]=TIP; cls[on&(near>1.75)&(wide<2.9)&(cen[:,1]>1.9)&(cen[:,1]<3.1)]=ENG; cls[on&(q<1.85)&(cen[:,1]<1.2)&(cen[:,2]<1.2)&(cen[:,2]>-2.6)]=BODY
+        cls[on&(q<.17)&(cen[:,1]>2.95)&(cen[:,2]>4.2)]=FIN # also the narrow gap in front of the rudder
+        small=np.array([(c==i).any() and np.ptp(P[c==i][...,2])<.5 and np.ptp(P[c==i][...,0])<.12 for i in range(c.max()+1)])[c]; cls[small&(part==0)&((cen[:,1]>2.78)|(cen[:,1]<.86))&(cen[:,2]<3.3)]=0 # aerials keep their white
+        F['eng']=[{'x':x,'y':2.54,'r':.5,'z0':-3.45,'z1':-.87} for x in(-2.33,2.33)]
     w,h=W*SS,HT*SS; idx=np.full((h,w),-1,'i4'); Q=np.stack([U[...,0]*w-.5,U[...,1]*h-.5],2).astype('f8'); order=np.nonzero(cls)[0]
-    if t=='a388': o=(cls[order]==TIP)&(n[order,0]*cen[order,0]>0); order=np.r_[order[~o],order[o]] # both sides of the tip share a little of the picture, and more people see the outside
+    if t in('a388','l410'): o=(cls[order]==TIP)&(n[order,0]*cen[order,0]>0)&((t=='a388')|(cen[order,0]<0)); order=np.r_[order[~o],order[o]] # both sides of the tip share a little of the picture, and more people see the outside
     Aff=np.full((len(P),3,3),np.nan)
     for k in order:
         q=Q[k]; d=(q[1,1]-q[2,1])*(q[0,0]-q[2,0])+(q[2,0]-q[1,0])*(q[0,1]-q[2,1])

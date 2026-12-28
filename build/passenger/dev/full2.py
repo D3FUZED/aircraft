@@ -60,6 +60,7 @@ for b in C['bodies']:
         tx=o['tex'].split('/')[-1]; grp='gear' if GEAR.search(n) else 'body'
         for d,v in DOORS.items():
             if re.search(v['parts'],n): grp='door:'+d
+        if re.search(C.get('room','$^'),n): grp='box' # a cabin of its own, which is only drawn while a door is open
         sw=None
         for x_,y_ in C.get('alias',{}).items():
             if re.search(x_,n): o['path']=[y_]+o['path']
@@ -302,7 +303,7 @@ for i,f in enumerate(faces):
     n=N[i]; pts=[(A[i]+B[i]+Cc[i])/3]
     if ar[i]>.02: pts+=[(A[i]*.8+B[i]*.1+Cc[i]*.1),(A[i]*.1+B[i]*.8+Cc[i]*.1),(A[i]*.1+B[i]*.1+Cc[i]*.8)]
     if C.get('fine') and re.search(C['fine'],f[7]): pts=[(A[i]*(6-p-q)+B[i]*p+Cc[i]*q)/6*.98+pts[0]*.02 for p in range(7) for q in range(7-p)] # a large triangle of the skin that only shows in a corner stays: `fine` in the cfg
-    own=OWN.get(f[4],bvh); front=f[4].startswith('door') or f[4]=='well' or any(seen(tuple(p+n*.004),n,need,own) for p in pts)
+    own=OWN.get(f[4],bvh); front=f[4].startswith('door') or f[4] in('well','box') or any(seen(tuple(p+n*.004),n,need,own) for p in pts)
     if front: keepf.append((i,0))
     if f[5] and not front and any(seen(tuple(p-n*.004),-n,need+2,own) for p in pts): keepf.append((i,1))
 print('kept',len(keepf),'of',len(faces))
@@ -404,11 +405,12 @@ for d,v in DOORS.items():
             if r in cnt: cnt[r]=None
             elif e not in cnt: cnt[e]=e
     E=[e for e in cnt.values() if e and all((np.array(p)>lo-.09).all() and (np.array(p)<hi_+.09).all() for p in e)]
-    depth=1.35 if v['kind']!='cargo' else 1.5; xb=side*min(max(abs(lo[0]),abs(hi_[0]))-depth,max(.04,min(abs(lo[0]),abs(hi_[0]))-.55)); 
+    depth=v.get('deep',1.35 if v['kind']!='cargo' else 1.5); xb=side*min(max(abs(lo[0]),abs(hi_[0]))-depth,max(.04,min(abs(lo[0]),abs(hi_[0]))-.55)); 
     cols=dict(cabin=[196,190,180],cargo=[112,116,112]); wall=swatch(cols['cargo' if v['kind']=='cargo' else 'cabin']); back=swatch([92,92,94] if v['kind']=='cargo' else [150,146,140]); floor=swatch([70,72,76])
     if not E: print('no hole found for',d); 
     if d in CUT:
         for e in E: LOCK|={tuple(np.round(p,2)) for p in e}
+    if v.get('room')==0: continue # it opens into the cabin that came with the model
     c=(lo+hi_)/2
     pts=[]
     for a,b in E:
@@ -418,7 +420,10 @@ for d,v in DOORS.items():
     if pts: 
         y0b,y1b=min(p[1] for p in pts),max(p[1] for p in pts); z0,z1=min(p[2] for p in pts),max(p[2] for p in pts)
         r=[np.array([xb,y0b,z0]),np.array([xb,y1b,z0]),np.array([xb,y1b,z1]),np.array([xb,y0b,z1])]
-        for t in ((r[0],r[1],r[2]),(r[0],r[2],r[3])): extra.append((t,back,np.array([xb+side,c[1],c[2]])))
+        if 'deep' in v: # a slanting door: the back of the room has the outline of the hole, or its corner sticks out of a narrow nose
+            q=sorted({(round(float(p[2]),4),round(float(p[1]),4)) for p in pts}); half=lambda q:[h for h in __import__('functools').reduce(lambda h,p:(lambda h:h+[p])(next(h[:k] for k in range(len(h),-1,-1) if k<2 or (h[k-1][0]-h[k-2][0])*(p[1]-h[k-2][1])-(h[k-1][1]-h[k-2][1])*(p[0]-h[k-2][0])>0)),q,[])]
+            u=half(q)[:-1]+half(q[::-1])[:-1]; r=[np.array([xb,y,z]) for z,y in u]
+        for t in ((r[0],r[k],r[k+1]) for k in range(1,len(r)-1)): extra.append((t,back,np.array([xb+side,c[1],c[2]])))
 Vl=[tuple(v) for v in V]
 for t,s,c in extra:
     n=np.cross(t[1]-t[0],t[2]-t[0]); m=sum(t)/3

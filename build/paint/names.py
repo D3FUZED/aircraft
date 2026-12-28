@@ -6,7 +6,7 @@ FILE=geom.A+'/names.json'; OWN=json.load(open(geom.H+'/airlines/Own.json')); PLA
 def place(t):
     p={**PLACE,**PLACE.get('types',{}).get(t,{})}; a=kit.Aircraft(t); F=a.F; k=a.k; slope=(geom.WIN.get(t) or {}).get('k',geom.SLOPE.get(t,0)); r=lambda v:round(float(v),4)
     at={'z':r(a.x(p['x'])),'y':r(F['win']),'k':r(slope),'mid':r(a.yc),'r':r(F['R']),'v':r(p['v']*k),'h':r(p['h']*k),'w':r(p['w']*k)}
-    d=a.P[:,2]-at['z']; up=a.arc-at['v']; hi=at['h']; room=(a.cls==geom.BODY)&(d>0)&(d<at['w'])&(up>-hi*.78)&(up<hi*.8); bad=[]
+    d=a.P[:,2]-at['z']; up=a.arc-at['v']; hi=at['h']; round_=abs(np.hypot(a.P[:,0],a.P[:,1]-slope*a.P[:,2]-a.yc)/F['R']-1)<.2; room=(a.cls==geom.BODY)&round_&(d>0)&(d<at['w'])&(up>-hi*.78)&(up<hi*.8); bad=[]
     for side,n in ((-1,'left'),(1,'right')):
         m=room&(a.side==side); g=np.zeros((int(at['w']/.1),int(hi*1.58/.1)),bool); i=(d[m]/.1).astype(int).clip(0,g.shape[0]-1); j=((up[m]+hi*.78)/.1).astype(int).clip(0,g.shape[1]-1); g[i,j]=True; bad+=[f'{n} {round(100*(1-g.mean()))}% without skin'] if g.mean()<.995 else []
     return at,bad

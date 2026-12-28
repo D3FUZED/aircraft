@@ -1,0 +1,91 @@
+English/Français
+
+[English]
+----------
+
+A little history
+================
+
+In 2007 Jiri Javurek created this wonderful model.
+But after the abandonment he disappeared from the FG.
+I took over the project at the request of many people.
+Today I am giving you a first version which I hope you
+will like.
+
+Let L410
+========
+
+Manufacturer                  :
+Type                          :
+Year                          :
+Powerplant                    :
+Wingspan                      :
+Length                        :
+Height                        :
+weight                        :
+Cruise speed                  :
+Crew                          :
+
+Some useful keys:
+=================
+
+Thanks
+======
+
+===============
+BARANGER Emmanuel
+September, 25, 2021
+June,      27, 2024
+February,  09, 2025
+July,      12, 2025
+December,  14, 2025
+
+http://helijah.free.fr/flightgear/hangar.htm
+http://embaranger.free.fr
+embaranger@gmail.com
+
+
+[Français]
+----------
+
+Un peu d'histoire
+=================
+
+En 2007 Jiri Javurek créa ce merveilleux modèle.
+Mais après l'abandon il disparu de FG. J'ai repris
+le projet à la demande de nombreuses personnes.
+Aujourd'hui je vous livre une première version
+qui je l'espère vous plaira.
+
+Let L410
+========
+
+Constructeur                  :
+Type                          :
+Année                         :
+Moteur                        :
+Envergure                     :
+Longueur                      :
+Hauteur                       :
+Poids à vide                  :
+Vitesse de croisière          :
+Equipage                      :
+
+
+Quelques touches utiles :
+=========================
+
+Remerciements
+=============
+
+===============
+BARANGER Emmanuel
+25 Septembre 2021
+27 Juin      2024
+09 Février   2025
+12 Juillet   2025
+14 Décembre  2025
+
+http://helijah.free.fr/flightgear/hangar.htm
+http://embaranger.free.fr
+embaranger@gmail.com

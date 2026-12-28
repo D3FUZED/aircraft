@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+
+<PropertyList     include="Systems/l410-base.xml">
+
+  <sim>
+
+    <description>Let L410 (YASim)</description>
+    <authors>
+      <author     n="0">
+        <name     type="string">Jiri and Jiri Javurek (3D)</name>
+      </author>
+      <author     n="1">
+        <name     type="string">Emmanuel BARANGER (3D/FDM)</name>
+      </author>
+      <author     n="2">
+        <name     type="string">Skydive (textures)</name>
+      </author>
+    </authors>
+
+    <aircraft-version>0.6</aircraft-version>
+    <status>in progress</status>
+
+    <flight-model archive="y">yasim</flight-model>
+    <aero         archive="y">Systems/l410-yasim</aero>
+
+    <rating>
+      <FDM        type="int"> 3 </FDM>
+      <systems    type="int"> 2 </systems>
+      <cockpit    type="int"> 3 </cockpit>
+      <model      type="int"> 4 </model>
+    </rating>
+
+    <previews>
+      <preview>
+        <type>interior</type>
+        <splash   type="bool">true</splash>
+        <path>Previews/l410-0.png</path>
+      </preview>
+      <preview>
+        <type>exterior</type>
+        <splash   type="bool">true</splash>
+        <path>Previews/l410-1.png</path>
+      </preview>
+      <preview>
+        <type>exterior</type>
+        <splash   type="bool">true</splash>
+        <path>Previews/l410-2.png</path>
+      </preview>
+      <preview>
+        <type>exterior</type>
+        <splash   type="bool">true</splash>
+        <path>Previews/l410-3.png</path>
+      </preview>
+      <preview>
+        <type>exterior</type>
+        <splash   type="bool">true</splash>
+        <path>Previews/l410-4.png</path>
+      </preview>
+      <preview>
+        <type>exterior</type>
+        <splash   type="bool">true</splash>
+        <path>Previews/l410-5.png</path>
+      </preview>
+      <preview>
+        <type>exterior</type>
+        <splash   type="bool">true</splash>
+        <path>Previews/l410-6.png</path>
+      </preview>
+      <preview>
+        <type>exterior</type>
+        <splash   type="bool">true</splash>
+        <path>Previews/l410-7.png</path>
+      </preview>
+    </previews>
+
+    <tags>
+      <tag>let-kunovice</tag>
+      <tag>transport</tag>
+      <tag>cargo</tag>
+      <tag>high-wing</tag>
+      <tag>retractable-gear</tag>
+      <tag>twin-engine</tag>
+      <tag>turboprop</tag>
+      <tag>variable-pitch</tag>
+      <tag>1970s</tag>
+      <tag>1980s</tag>
+      <tag>1990s</tag>
+      <tag>2000s</tag>
+      <tag>2010s</tag>
+      <tag>2020s</tag>
+      <tag>compositor</tag>
+      <tag>HDR</tag>
+    </tags>
+
+  </sim>
+
+</PropertyList>

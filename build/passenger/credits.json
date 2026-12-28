@@ -33,7 +33,8 @@
   "b74f": "Boeing 747-400F",
   "b48f": "Boeing 747-8F",
   "bcs1": "Airbus A220-100",
-  "bcs3": "Airbus A220-300"
+  "bcs3": "Airbus A220-300",
+  "l410": "Let L-410 UVP-E20"
  },
  "sources": {
   "a320fam": {
@@ -210,6 +211,18 @@
     "github.com/dogsaysmoo/ATR-72-500 `b764a36f091d7be2b1b8f6e3dd69a91b78b8411b`"
    ],
    "authors": "Ryan Miller, dogsaysmoo, Keiran Smith"
+  },
+  "l410": {
+   "label": "L-410",
+   "types": [
+    "l410"
+   ],
+   "date": "28 December 2026",
+   "from": [
+    "shape and gear from FlightGear's add-ons, sourceforge.net/p/flightgear/fgaddon, revision 22033, Aircraft/Let-L410 (`Models/l410.ac`, `l410.xml` and `Propeller/propeller.ac`), and the lines and shading of its picture `texture.png`",
+    "the colours of Uzbekistan Airways drawn by the makers of this game"
+   ],
+   "authors": "Jiri and Jiri Javurek and Emmanuel Baranger (shape), Skydive (pictures)"
   },
   "b75f": {
    "label": "757 freighter",
