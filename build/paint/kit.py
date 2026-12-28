@@ -195,5 +195,6 @@ if __name__=='__main__':
     n=sys.argv[1]
     for n in ([f[:-5] for f in sorted(os.listdir(H+'/airlines')) if f.endswith('.json')] if n=='all' else n.split(',')):
         sp=spec_of(n)
+        if n=='Own': import own; own.make(sys.argv[2:] or sp['on']); continue # it has no colours of its own
         if not sys.argv[2:] and sp.get('given'): print(n,'came with',*sp['given'],'and is not painted there. Name the type to paint it anyway, into work/ only')
         for t in sys.argv[2:] or [t for t in sp['on'] if t not in sp.get('given',[])]: os.makedirs(f'{B}/out/{t}',exist_ok=True); im=paint(sp,t); im.save(f'{B}/out/{t}/{n}.webp',quality=86,method=5); print(t,n,os.path.getsize(f'{B}/out/{t}/{n}.webp')//1024,'KB',flush=True)
