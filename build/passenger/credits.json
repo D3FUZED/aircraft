@@ -22,6 +22,7 @@
   "b789": "Boeing 787-9",
   "b78x": "Boeing 787-10",
   "e175": "Embraer 175",
+  "e75s": "Embraer 170 and 175 with the short wing tips",
   "e190": "Embraer 190",
   "e295": "Embraer 195-E2",
   "at76": "ATR 72",
@@ -192,6 +193,7 @@
    "label": "Embraer 175, 190, 195-E2",
    "types": [
     "e175",
+    "e75s",
     "e190",
     "e295"
    ],
