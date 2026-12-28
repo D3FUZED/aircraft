@@ -159,9 +159,11 @@ From 300 metres you would name the airline, and next to the photo nothing is wro
 1. A tail in `tails.js`, a paint in `PAINTS` of `own.js`, colours in `SETS` of `src/online/look.ts`, letters with `tools/nicks/letters.py` and their measures in `HANDS` of `names.js`.
 2. Its name in the lists of `src/online/look.ts`, a word for it in `src/client/texts.json` under `nick.look`, and which names lead to it in `src/client/nick/words.ts`. Never take one away or give it another name: somebody may have it.
 3. `npx vitest run src/online/look src/client/nick`. It says when two colours together are those of a real airline, when a name can't be read, or when a list has no word for it.
-4. `node tools/nicks/looks.ts <folder>` draws every tail with paints, letters and colours in turn on every type. Look at all of them, also with `--right`, and at `--sets` for one type. What is fine on a 737 can be wrong elsewhere: on the ATR the name stands so far back that two paints ran through it (`tight` in `names.json`).
+4. `node tools/nicks/looks.ts <folder>` draws every tail with paints, letters and colours in turn on every type. Look at all of them, also with `--right`, and at `--sets` for one type. Letters that are all capitals need more: `readable` in `src/online/bad-words.ts`. What is fine on a 737 can be wrong elsewhere: on the ATR the name stands so far back that two paints ran through it (`tight` in `names.json`).
 
-**A new model of a passenger aircraft** needs both, or `src/client/nick/nick.test.ts` fails: add it to `on` in `airlines/Own.json`, then `$PY kit.py Own <type>`, `node put.ts Own` and `$PY names.py <type>`. A freighter carries no name.
+**A new model of a passenger aircraft** needs both, or `src/client/nick/nick.test.ts` fails: add it to `on` in `airlines/Own.json`, then `$PY kit.py Own <type>`, `node put.ts Own` and `$PY names.py <type>`. A freighter carries no name. **A model that gets another shape** needs `kit.py Own`, `put.ts` and `names.py` again, and no test says so: the Embraer 175 got long wing tips, and its old picture no longer knew where they were.
+
+**Whoever plays keeps their old page after an update,** and it asks for `Own.webp` and `names.json` again. So a picture or a list that means something else from now on needs a new name, and the old one stays online for one more version. On 28 December 2026 the picture lost its colours under the same name. That was only all right because no nickname flew for other players yet.
 
 *Look at it in the game,* on both sides. This went wrong before:
 

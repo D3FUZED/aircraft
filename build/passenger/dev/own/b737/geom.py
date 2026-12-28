@@ -1,7 +1,7 @@
 # Where every point of the 737-800 / 737-900 paint sheet lies on the aircraft. Source: the finished shapes full/b738 and full/b739 (tri.npz, layout.json, body.*); no picture is read.
-import os,json,math,numpy as np
+import os,sys,json,math,numpy as np
 H=os.path.dirname(os.path.abspath(__file__)); W=os.path.dirname(os.path.dirname(os.path.dirname(H))); N=4096
-NOSE={'b738':19.71035,'b739':20.9925}
+NOSE={'b737':16.79598,'b738':19.71035,'b739':20.9925}
 def tris(t):
     D=dict(np.load(f'{W}/full/{t}/tri.npz')); L=json.load(open(f'{W}/full/{t}/layout.json')); tex=np.array([str(s['tex']) for s in L['isl']])[D['I']]; m=np.char.startswith(tex,'737-')
     P=D['P'][m].astype('f8').copy(); P[...,2]+=NOSE[t]; return D['O'][m].astype(str),P,taken(D['S'][m].astype('f8'),D['I'][m],L),D['K'][m],tex[m],L
@@ -50,7 +50,8 @@ def hull(p): # outline of a door in (z,y)
     return np.array(out)
 def outlines(t): # the cut doors: outline polygons in (z from the nose, y), and side
     O,P,S,K,tex,L=tris(t); R={}
-    for o in ('doorLF','doorLR','doorRF','doorRR','cargodoorF','cargodoorR','EexitLF','EexitLR','EexitRF','EexitRR'):
+    for o in ('doorLF','doorLR','doorRF','doorRR','cargodoorF','cargodoorR','EexitLF','EexitLR','EexitRF','EexitRR','EexitLH','EexitRH'):
+        if not (O==o).any(): continue
         m=(O==o)&~((S[...,1].max(1)<.42)&(S[...,0].min(1)>.11)); p=P[m].reshape(-1,3); R[o]=(hull(p[:,[2,1]]),1 if p[:,0].mean()>0 else -1)
     return R
 def rimlines(t): # the outline of the cockpit glass: straight pieces in space (n,2,3)
@@ -76,12 +77,13 @@ def dark(t): # window glass that is part of the shape: list of (side, z0,z1,y0,y
     return out
 def unlit(t): # cabin windows that bake.py paints on, but not on parts it packs together with the engines (there the sheet has to show them): part name -> (x, y, z from the nose, height, length)
     L=json.load(open(f'{W}/full/{t}/layout.json')); D=np.load(f'{W}/full/{t}/tri.npz'); O=D['O'].astype(str); R={}
-    for o in ('EexitLF','EexitLR','EexitRF','EexitRR'):
+    for o in ('EexitLF','EexitLR','EexitRF','EexitRR','EexitLH','EexitRH'):
+        if not (O==o).any(): continue
         m=O==o; c=D['P'][m].reshape(-1,3); i=np.bincount(D['I'][m]).argmax()
         if L['isl'][i]['cen']<=.8 and L.get('panes'): R[o]=[(x,y,z+NOSE[t],h,l) for x,y,z,h,l in L['panes'] if x*c[:,0].mean()>0 and c[:,2].min()<z<c[:,2].max()]
     return R
 if __name__=='__main__':
-    for t in('b738','b739'):
+    for t in sys.argv[1:] or ('b737','b738','b739'):
         g=build(t); print(t,len(g['ys']),{str(n):int((g['o']==i).sum()) for i,n in enumerate(g['names'])})
         for k,(h,s) in outlines(t).items(): print('  ',k,s,'z %.3f..%.3f y %.3f..%.3f'%(h[:,0].min(),h[:,0].max(),h[:,1].min(),h[:,1].max()),len(h))
         for p in dark(t): print('   glass x %.2f..%.2f z %.3f..%.3f y %.3f..%.3f'%(p[:,0].min(),p[:,0].max(),p[:,2].min(),p[:,2].max(),p[:,1].min(),p[:,1].max()),len(p)//3)

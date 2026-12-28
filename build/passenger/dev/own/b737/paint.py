@@ -1,17 +1,17 @@
-# Paint sheets (4096) for the 737-800 and 737-900 shapes, drawn from the position of every sheet point on the aircraft (geom.py). White aircraft, joints, doors, windows, marks: own drawing. Colours of Alaska, United and KLM: carried over from FlightGear's background aircraft (fgdata AI/Aircraft/738 and 739, GPL v2; KLM by Gooneybird) by art_*.py, waves.py, curves.py, signs.py.
+# Paint sheets (4096) for the 737-700, 737-800 and 737-900 shapes, drawn from the position of every sheet point on the aircraft (geom.py). White aircraft, joints, doors, windows, marks: own drawing. Colours of Alaska, United and KLM: carried over from FlightGear's background aircraft (fgdata AI/Aircraft/738 and 739, GPL v2; KLM by Gooneybird) by art_*.py, waves.py, curves.py, signs.py.
 # usage: paint.py [name ...]   names: see JOBS below -> <this folder>/<name>.png
 import sys,os,math; H=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,H)
 import numpy as np
 from PIL import Image,ImageFilter
 import geom,signs,curves,waves,art_small,art_alaska,art_united,art_globe
-N=4096; MAXENG=('b738_Default','b738_Tuifly','b738_AlaskaAirlines','b738_UnitedAirlines'); WHITE=(230,230,230); DOORS=('doorLF','doorLR','doorRF','doorRR'); CARGO=('cargodoorF','cargodoorR'); EXITS=('EexitLF','EexitLR','EexitRF','EexitRR')
+N=4096; MAXENG=('b738_Default','b738_Tuifly','b738_AlaskaAirlines','b738_UnitedAirlines'); WHITE=(230,230,230); DOORS=('doorLF','doorLR','doorRF','doorRR'); CARGO=('cargodoorF','cargodoorR'); EXITS=('EexitLF','EexitLR','EexitRF','EexitRR','EexitLH','EexitRH')
 NAVY=art_alaska.PAL[1]; AGREY=art_alaska.PAL[5]; UBLUE=art_united.BLUE; UGREY=(200,200,200); KBLUE=(0,164,226); KDARK=(0,65,130)
 FGY=lambda y:np.interp(y,[0,1.2,3.65,5.15,12.5],[.05,1.32,3.83,5.35,12.33]) # height on our aircraft -> height on the background 737-900
 Y8=lambda y:np.interp(y,[0,1.2,3.65,5.15,12.5],[.05,1.33,3.844,5.37,12.38]) # the same for the 737-800
 class Sheet:
     def __init__(s,t):
         g=geom.build(t); s.t=t; s.ys,s.xs=g['ys'].astype(int),g['xs'].astype(int); s.P=g['P']; s.N=g['N']; s.o=g['o']; s.names=list(g['names']); s.x,s.y,s.z=s.P.T; s.sd=np.where(s.x<0,-1,1); fin=s.part('vstab','rudder'); s.sd[fin]=np.where(s.N[fin,0]<0,-1,1); s.c=np.full((len(s.ys),3),230.,'f4')
-        s.back=0. if t=='b738' else 2.543; s.mid=0. if t=='b738' else 1.52 # how much further back the tail and the wing sit
+        s.back,s.mid={'b737':(-5.829,-3.021),'b738':(0.,0.),'b739':(2.543,1.52)}[t] # how much further back the tail and the wing sit than on the 737-800
         M=np.zeros((N,N),bool); M[g['ys'][g['inside']],g['xs'][g['inside']]]=True; d=np.zeros((N,N),'u1'); e=~M
         for i in range(1,9): # distance from the edge of the piece, in sheet points
             e=e|np.roll(e,1,0)|np.roll(e,-1,0) if i%2 else e|np.roll(e,1,1)|np.roll(e,-1,1); e=e|(np.roll(e,1,1)|np.roll(e,-1,1) if i%2 else np.roll(e,1,0)|np.roll(e,-1,0)); d+=~e
@@ -73,14 +73,14 @@ def united(s,num=None,reg=None):
     if reg: g=signs.text(reg,.25,'inters',space=.12); write(s,k,g,27.55+s.back,4.12,(62,64,70)); flag(s,k,signs.usflag,27.55+g.w+.28+s.back,4.11,.5,.27)
     if num: number(s,num,.29,(45,47,52),'interb')
 def klm(s,num=None,reg=None):
-    A=curves.klm(); k=s.body; z=s.z[k].clip(A['lo'],A['hi']); y=Y8(s.y[k]); top=lambda z:A['top'](z)-.115*np.exp(-((z-17.2)/6)**2); t=top(z); d=(top(z+.05)-top(z-.05))/.1; n=np.sqrt(1+d*d); b=A['band'](z); s.on(k,((y-t+b)/n/.012+.5).clip(0,1),KDARK); s.on(k,((y-t)/n/.012+.5).clip(0,1),KBLUE)
+    A=curves.klm(); k=s.body; z=(s.z[k]-s.back*np.interp(s.z[k],[6,26],[0,1])).clip(A['lo'],A['hi']); y=Y8(s.y[k]); top=lambda z:A['top'](z)-.115*np.exp(-((z-17.2)/6)**2); t=top(z); d=(top(z+.05)-top(z-.05))/.1; n=np.sqrt(1+d*d); b=A['band'](z); s.on(k,((y-t+b)/n/.012+.5).clip(0,1),KDARK); s.on(k,((y-t)/n/.012+.5).clip(0,1),KBLUE)
     i=s.fin; s.c[i]=WHITE; write(s,i,signs.klm(.83),34.1+s.back,7.05,KBLUE)
     i=s.eng; g=signs.klm(.30)
     for vw in(-1,1): m=i[np.sign(s.N[i,0])==vw]; u=s.z[m]-15.13-s.mid; u=u if vw<0 else g.w-u; s.on(m,g.at(u,s.y[m]-1.43),KBLUE)
     k=s.wup; g=signs.klm(.142); m=(np.abs(s.h[k]-.36)<.02)&(np.abs(s.ch[k]-.455)<.02); zc=np.median(s.z[k][m]); u=s.z[k]-zc+g.w/2
     lf=s.N[k,0]<0; u=np.where(lf,u,g.w-u); s.on(k,((.1-s.h[k])*2.26/.01+.5).clip(0,1),(203,203,203)); s.on(k,g.at(u,s.y[k]-3.58-.27*2.26),KBLUE); s.c[s.wdn]=(203,203,203)
-    k=s.body; g=signs.klm(.43); write(s,k,g,6.2,3.92,WHITE); write(s,k,signs.text('Royal Dutch Airlines',.28,'inters',4.1),8.25,3.93,WHITE); write(s,k,signs.text('The Flying Dutchman',.17,'inters'),27.1,2.52,KDARK); write(s,k,signs.text('AIRFRANCE KLM',.075,'inters',space=.15),3.0,2.93,WHITE)
-    if reg: g=signs.text(reg,.29,'inters',space=.05); write(s,k,g,27.2,4.03,WHITE); flag(s,k,signs.nlflag,27.2+g.w+.2,4.02,.5,.31); flag(s,k,signs.euflag,27.2+g.w+.88,4.02,.47,.31)
+    k=s.body; g=signs.klm(.43); write(s,k,g,6.2,3.92,WHITE); write(s,k,signs.text('Royal Dutch Airlines',.28,'inters',4.1),8.25,3.93,WHITE); write(s,k,signs.text('The Flying Dutchman',.17,'inters'),27.1+s.back,2.52,KDARK); write(s,k,signs.text('AIRFRANCE KLM',.075,'inters',space=.15),3.0,2.93,WHITE)
+    if reg: g=signs.text(reg,.29,'inters',space=.05); write(s,k,g,27.2+s.back,4.03,WHITE); flag(s,k,signs.nlflag,27.2+s.back+g.w+.2,4.02,.5,.31); flag(s,k,signs.euflag,27.2+s.back+g.w+.88,4.02,.47,.31)
     if num: number(s,num,.28,KDARK,'interb')
 TBLUE=(38,160,218); TPALE=(128,203,238); TNAVY=(12,40,82); TRED=(214,12,28)
 def tui(s,num=None,reg=None): # both edges read off photos of PH-TFN (737 MAX 8) and D-ATYL (737-800), as places on the aircraft
@@ -134,12 +134,12 @@ def details(s):
             o=q[own]; s.on(o,(.5-rrect(s.z[o]-(z0+z1)/2,s.y[o]-y1+.055,.16,.035,.012)/.006).clip(0,1)*.8,(176,52,50))
     for k,v in geom.unlit(s.t).items():
         for x0,y0,z0,h,l in v: q=np.nonzero(s.part(k,'fuselage')&(np.sign(s.x)==np.sign(x0))&(np.abs(s.z-z0)<.3)&(np.abs(s.y-y0)<.35))[0]; d=rrect(s.z[q]-z0,s.y[q]-y0,l-.024,h-.024,.075); s.on(q,(.5-(d-.03)/.025).clip(0,1)*.55,(150,154,160)); s.on(q,(.5-d/.025).clip(0,1),(36,42,50)) # the same window as panes() in bake.py draws
-    if s.t=='b739': # cabin windows are part of the shape here, their corners are cut straight: rounded with paint
+    if s.t!='b738': # cabin windows are part of the shape here, their corners are cut straight: rounded with paint
         for p in geom.dark(s.t):
             x0,x1=p[:,0].min(),p[:,0].max(); z0,z1,y0,y1=p[:,2].min(),p[:,2].max(),p[:,1].min(),p[:,1].max()
             if not(abs((y0+y1)/2-3.65)<.05 and .2<z1-z0<.45 and y1-y0<.5 and z0>5.9): continue
             q=s.near(s.body,z0-.15,z1+.15,y0-.15,y1+.15,-1 if x0<0 else 1); d=rrect(s.z[q]-(z0+z1)/2,s.y[q]-3.65,.262,.352,.10); lum=s.c[q]@np.array([.3,.59,.11],'f4'); s.on(q,(.5-(d-.024)/.012).clip(0,1)*.45*((lum-90)/90).clip(0,1),(150,154,160));  s.on(q,(.5-d/.012).clip(0,1),(34,42,50))
-        for sd in(-1,1): q=s.near(F,27.0,28.4,2.7,4.4,sd); d=rrect(s.z[q]-27.61,s.y[q]-3.46,.56,1.24,.09); s.ink(q,band(d,.006,.01),.42)
+        for sd in(-1,1)if s.t=='b739'else(): q=s.near(F,27.0,28.4,2.7,4.4,sd); d=rrect(s.z[q]-27.61,s.y[q]-3.46,.56,1.24,.09); s.ink(q,band(d,.006,.01),.42)
     marks(s,F,plug)
     # fin
     i=s.fin; yb=np.linspace(5.4,11.7,64)
@@ -188,7 +188,7 @@ def marks(s,F,plug):
     q=box(-1,28.05+b,2.02,.42,.21,.09,.7,(96,99,104)); s.on(q,(.5-rrect(s.z[q]-28.05-b,s.y[q]-2.03,.34,.085,.04)/.01).clip(0,1),(168,171,176))
     q=F[(s.N[F,1]<-.6)&(np.abs(s.x[F])<.5)&(s.z[F]>6)&(s.z[F]<14)]
     for z0,w,h in((7.4,.55,.55),(12.9,.5,.36)): s.ink(q,band(rrect(s.z[q]-z0,s.x[q],w,h,.05),.004,.01),.4)
-JOBS=dict(b738_Tuifly=('b738',tui,'FF','PH-TFF'),b38m_Tuifly=('b738',tui,'FN','PH-TFN'),b738_Default=('b738',None,None,None),b738_AlaskaAirlines=('b738',alaska,'556','N556AS'),b738_UnitedAirlines=('b738',united,'0267','N37267'),b738_KLM=('b738',klm,'XZ','PH-BXZ'),b739_Default=('b739',None,None,None),b739_AlaskaAirlines=('b739',alaska,'268','N268AK'),b739_UnitedAirlines=('b739',united,'0848','N66848'),b38m_AlaskaAirlines=('b738',alaska,'801','N801AK'),b38m_UnitedAirlines=('b738',united,'7251','N27251'),b39m_AlaskaAirlines=('b739',alaska,'913','N913AK'),b39m_UnitedAirlines=('b739',united,'7519','N27519'))
+JOBS=dict(b737_Default=('b737',None,None,None),b737_KLM=('b737',klm,'GK','PH-BGK'),b737_UnitedAirlines=('b737',united,'0719','N13720'),b738_Tuifly=('b738',tui,'FF','PH-TFF'),b38m_Tuifly=('b738',tui,'FN','PH-TFN'),b738_Default=('b738',None,None,None),b738_AlaskaAirlines=('b738',alaska,'556','N556AS'),b738_UnitedAirlines=('b738',united,'0267','N37267'),b738_KLM=('b738',klm,'XZ','PH-BXZ'),b739_Default=('b739',None,None,None),b739_AlaskaAirlines=('b739',alaska,'268','N268AK'),b739_UnitedAirlines=('b739',united,'0848','N66848'),b38m_AlaskaAirlines=('b738',alaska,'801','N801AK'),b38m_UnitedAirlines=('b738',united,'7251','N27251'),b39m_AlaskaAirlines=('b739',alaska,'913','N913AK'),b39m_UnitedAirlines=('b739',united,'7519','N27519'))
 if __name__=='__main__':
     S={}
     for n in (sys.argv[1:] or JOBS):

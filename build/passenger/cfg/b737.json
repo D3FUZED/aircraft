@@ -85,6 +85,15 @@
   "Southwest": {
    "paint": "omega13a/737-next-generation/Models/Liveries-700/SWA-new.png",
    "tone": "southwest"
+  },
+  "Default": {
+   "paint": "/work/w4/dev/own/b737/b737_Default.png"
+  },
+  "KLM": {
+   "paint": "/work/w4/dev/own/b737/b737_KLM.png"
+  },
+  "UnitedAirlines": {
+   "paint": "/work/w4/dev/own/b737/b737_UnitedAirlines.png"
   }
  },
  "doors": {
