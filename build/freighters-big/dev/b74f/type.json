@@ -1,0 +1,117 @@
+{
+ "name": "Boeing 747-400F",
+ "wide": 1,
+ "lampsLike": "b77w",
+ "doors": {
+  "all": {
+   "slide": {
+    "way": "cock",
+    "secs": 7,
+    "has_pack": 1,
+    "pivot": [
+     -0.09,
+     0.58
+    ],
+    "fix": [
+     -0.09,
+     0.2
+    ],
+    "panel": 0.92,
+    "table": [
+     [
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0.1,
+      -0.02,
+      0,
+      0
+     ],
+     [
+      0.22,
+      -0.03,
+      0,
+      4
+     ],
+     [
+      0.38,
+      0.07,
+      0.04,
+      26
+     ],
+     [
+      0.58,
+      0.33,
+      0.25,
+      75
+     ],
+     [
+      0.75,
+      0.46,
+      0.63,
+      121
+     ],
+     [
+      0.9,
+      0.4,
+      0.78,
+      152
+     ],
+     [
+      1,
+      0.27,
+      0.87,
+      180
+     ]
+    ]
+   },
+   "cargo": {
+    "angle": 125,
+    "secs": 35
+   }
+  },
+  "doors": {
+   "N1": {
+    "way": "keep",
+    "secs": 70,
+    "has_pack": 1
+   },
+   "M1": {
+    "way": "keep",
+    "secs": 60,
+    "has_pack": 1
+   },
+   "C3": {
+    "way": "hinge",
+    "angle": -42,
+    "secs": 5,
+    "struts": 0,
+    "unlatch": 0.12
+   }
+  }
+ },
+ "credits": {
+  "label": "747 freighters",
+  "date": "27 December 2026",
+  "from": [
+   "gitlab.com/flightgear/fgdata `ce3e2488fc2bbf32314c49a7f763f2543cd1f35c`, GPL-2.0: the shape of body, belly, fin and tailplane from AI/Aircraft/747/Models/74Y.ac",
+   "sourceforge.net/p/flightgear/fgaddon revision 21934, GPL-2.0: places and parts of the landing gear from Aircraft/747-400/Models/747-400_gear.ac; places of the cockpit windows from Aircraft/747-8i/Models/747-8F.ac; outline of the CF6 engine from Aircraft/747-400/Models/GE_CF6-80C2B1F.ac"
+  ],
+  "authors": "Yves Tolosa-Joas (747 in fgdata); Gijs de Rooy, Jonathan Redpath, Ivan Ngeow, Markus Bulik, Alexander Barrett, Ron Jensen (747-400); John Williams, Grupo FGBr (Aurino das Neves, Isaias Prestes, Rick Britto, Wagner Silva), Syd Adams, Torsten Dreyer (747-8)",
+  "files": [
+   "fgdata AI/Aircraft/747/Models/74Y.ac",
+   "fgaddon Aircraft/747-400/Models/747-400_gear.ac",
+   "fgaddon Aircraft/747-400/Models/GE_CF6-80C2B1F.ac",
+   "fgaddon Aircraft/747-8i/Models/747-8F.ac"
+  ],
+  "changed": [
+   "Shape: the source's outlines are drawn again rounder and finer by our own script (gen.py), moved and stretched to the maker's length, span, height and ground clearances; wing tips with winglets; engines turned new with a real inlet, fan, core and cone; wing, fairing, flap arm covers, lamps and aerials new",
+   "Made new: the nose as a door on a hinge below the cockpit, the side door, the crew door, three lower doors, the main deck hold from nose to tail, two lower holds, wheel bays with doors, legs, wheels and their movements",
+   "Pictures: none of the source's. Everything is painted by our own script (bake.py), the airline by paint.py with the free font Liberation Sans Bold and shapes drawn by eye",
+   "The name and the three cubes of Cargolux are the airline's trademarks and only say whose aircraft it is"
+  ]
+ }
+}

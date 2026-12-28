@@ -1,5 +1,5 @@
 {
-  "on": ["b77w"],
+  "on": ["b77w", "b74f"],
   "body": "#fdfdfd",
   "fin": "#c91a27",
   "engine": "#eceded",
@@ -10,5 +10,18 @@
   ],
   "titles": [
     {"text": "cargo", "font": "montserrat", "weight": 900, "spacing": -0.045, "stretch": 1.32, "color": "#c91a27", "x": ["L1", 0.3], "v": 0.86, "h": 1.1}
-  ]
+  ],
+  "types": {
+    "b74f": {
+      "fin": "#98132d",
+      "engine": "#fdfdfd",
+      "tip": "#fdfdfd",
+      "emblems": [
+        {"logo": "file:PVV-cargo.svg", "color": "#fdfdfd", "at": [0.312, 0.497], "h": 0.3, "rot": 40.8, "right": {"rot": -40.8}}
+      ],
+      "titles": [
+        {"logo": "file:PVV-cargo.svg", "stretch": 1.12, "x": ["L1", -0.1], "v": 0.69, "h": 0.93}
+      ]
+    }
+  }
 }

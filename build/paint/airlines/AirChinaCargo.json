@@ -1,5 +1,5 @@
 {
-  "on": ["b772", "a332"],
+  "on": ["b772", "a332", "b77f"],
   "body": "#fdfdfd",
   "fin": "#fdfdfd",
   "panes": false,
@@ -21,6 +21,12 @@
     {"logo": "game:CCA", "at": 0.55, "h": 0.25, "flip": true}
   ],
   "types": {
+    "b77f": {
+      "titles": [
+        {"logo": "flyt:air-china-cargo-cao", "part": [0.26, 0.59, 1, 0.9], "x": ["L1", 1.6], "v": 0.2, "h": 0.55},
+        {"logo": "flyt:air-china-cargo-cao", "part": [0.26, 0.12, 1, 0.55], "x": ["L1", 9.3], "v": 0.28, "h": 0.64}
+      ]
+    },
     "a332": {"shapes": [{"below": [[0, -0.25], [1, -0.25]], "color": "#dfe2e5"}, {"between": [[[0, -0.2], [1, -0.2]], [[0, -0.36], [1, -0.36]]], "color": "#1b4b9a"}, {"between": [[[0, -0.115], [1, -0.115]], [[0, -0.145], [1, -0.145]]], "color": "#1b4b9a"}], "titles": [{"logo": "flyt:air-china-cargo-cao", "part": [0.26, 0.59, 1, 0.9], "x": ["L1", 1.7], "v": 0.4, "h": 0.54}, {"logo": "flyt:air-china-cargo-cao", "part": [0.26, 0.12, 1, 0.55], "x": ["L1", 9.5], "v": 0.4, "h": 0.66}], "emblems": [{"logo": "game:CCA", "at": [0.63, 0.4], "h": 0.52, "flip": true}]}
   }
 }

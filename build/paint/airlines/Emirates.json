@@ -1,5 +1,5 @@
 {
-  "on": ["a388", "b77w", "b772"],
+  "on": ["a388", "b77w", "b772", "b77f"],
   "body": "#fdfdfd",
   "fin": "#fdfdfd",
   "engine": "#fdfdfd",
@@ -39,16 +39,30 @@
       ],
       "enginesigns": [{"logo": "game:UAE", "color": "#a9782f", "x": 1.13, "v": 0, "h": 0.83}]
     },
-    "b772": {
-      "panes": false,
-      "emblems": [{"logo": "file:UAE-tail-b77.svg", "on": "tail", "flip": true, "at": [0.1518, 0.2171], "h": 1.5746}],
-      "shapes": [{"poly": [[["L1", 0.4], -0.6], [["L1", 12.6], -0.6], [["L1", 12.6], -0.617], [["L1", 0.4], -0.617]], "smooth": false, "color": "#a98f5a"}],
-      "titles": [
-        {"logo": "file:UAE-gold.svg", "erase": [[0.48, 0, 0.64, 0.722]], "part": [0, 0.7, 1, 1], "x": ["L1", 0.38], "v": 0.15, "h": 1.74, "color": "#a9782f"},
-        {"color": "#a9782f", "x": ["L1", 9.3], "v": -0.38, "h": 0.62, "logo": "file:UAE-ar.svg"},
-        {"logo": "flyt:emirates-skycargo-uae", "part": [0, 0.77, 1, 1], "color": "#a3131f", "x": ["L1", 0.38], "v": -1.32, "h": 0.7}
+    "b77f": {
+      "shapes": [
+        {"poly": [[["L1", 0.45], -0.385], [["L1", 12.6], -0.385], [["L1", 12.6], -0.4], [["L1", 0.45], -0.4]], "smooth": false, "color": "#80828f"}
       ],
-      "enginesigns": [{"logo": "game:UAE", "color": "#a9782f", "x": 1.2, "v": 0, "h": 0.84}]
+      "titles": [
+        {"logo": "file:UAE-gold.svg", "erase": [[0.48, 0, 0.64, 0.722]], "part": [0, 0.7, 1, 1], "x": ["L1", 0.38], "v": 0.24, "h": 1.7},
+        {"text": "الإمـــارات", "font": "cairo", "weight": 700, "color": "#b8862f", "x": ["L1", 9.6], "v": -0.25, "h": 0.64},
+        {"logo": "flyt:emirates-skycargo-uae", "part": [0, 0.77, 1, 1], "color": "#a3131f", "x": ["L1", 0.42], "v": -1.38, "h": 0.67}
+      ],
+      "emblems": [
+        {"logo": "file:UAE-tail.svg", "on": "tail", "at": [0.11, 0.2069], "h": 1.5816, "flip": true}
+      ],
+      "enginesigns": [{"logo": "game:UAE", "color": "#b8862f", "x": 1.2, "v": 0, "h": 0.84}]
+    },
+    "b772": {
+      "titles": [
+        {"logo": "file:UAE-gold.svg", "erase": [[0.48, 0, 0.64, 0.722]], "part": [0, 0.7, 1, 1], "x": ["L1", 0.42], "v": 0.2, "h": 1.79},
+        {"text": "الإمـــارات", "font": "cairo", "weight": 700, "color": "#b8862f", "x": ["L1", 10.1], "v": 0.7, "h": 0.8, "stretch": 1.1},
+        {"text": "www.emirates.com", "font": "philosopher", "weight": 400, "color": "#3a3835", "x": ["L1", 2.9], "v": -1.27, "h": 0.38, "stretch": 1.05}
+      ],
+      "emblems": [
+        {"logo": "file:UAE-flag.svg", "on": "tail", "at": [0.0547, 0.2092], "h": 1.5732, "flip": true}
+      ],
+      "enginesigns": [{"logo": "game:UAE", "color": "#b8862f", "x": 1.2, "v": 0, "h": 0.84}]
     }
   }
 }

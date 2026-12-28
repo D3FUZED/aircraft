@@ -1,5 +1,5 @@
 {
-  "on": ["b77w"],
+  "on": ["b74f", "b77w"],
   "body": "#00a4e4",
   "fin": "#fdfdfd",
   "engine": "#fdfdfd",
@@ -23,5 +23,28 @@
   ],
   "tipsigns": [
     {"logo": "game:KLM", "at": 0.4, "h": 0.3}
-  ]
+  ],
+  "types": {
+    "b74f": {
+      "shapes": [
+        {"below": [[0, -0.403], [0.0495, -0.403], [0.108, -0.392], [0.142, -0.329], [0.183, -0.231], [0.234, -0.162], [0.283, -0.127], [0.358, -0.103], [0.495, -0.0895], [0.778, -0.0733], [0.877, -0.0477], [0.962, 0.00349], [1, 0.0616]], "color": "#00387b"},
+        {"below": [[0, -0.457], [0.0495, -0.457], [0.108, -0.445], [0.142, -0.383], [0.183, -0.285], [0.234, -0.215], [0.283, -0.18], [0.358, -0.157], [0.495, -0.143], [0.778, -0.127], [0.877, -0.101], [0.962, -0.05], [1, 0.00814]], "color": "#fdfdfd"}
+      ],
+      "titles": [
+        {"row": [{"logo": "game:KLM", "color": "#fdfdfd", "h": 0.92, "v": 0.54}, {"text": "Royal Dutch Airlines", "font": "source-sans-3", "weight": 600, "stretch": 0.9, "h": 0.32, "v": 0.2, "color": "#fdfdfd"}], "gap": 0.12, "x": ["L1", 0.25]},
+        {"logo": "file:MPH-cargo.svg", "x": ["L1", 5.3], "v": 0.5, "h": 1.3},
+        {"row": [{"text": "Operated by", "font": "source-sans-3", "weight": 600, "color": "#5a5a5a", "h": 0.16, "v": -1.35}, {"logo": "symbol:martinair-mph", "h": 0.4, "v": -1.34}, {"logo": "flyt:martinair-mph", "part": [0.29, 0, 1, 1], "h": 0.25, "v": -1.32}], "gap": 0.12, "x": ["L1", 0.3], "right": {"row": [{"text": "Operated by", "font": "source-sans-3", "weight": 600, "color": "#5a5a5a", "h": 0.16, "v": -1.35}, {"logo": "flyt:martinair-mph", "part": [0.29, 0, 1, 1], "h": 0.25, "v": -1.32}, {"logo": "file:MPH-right.svg", "h": 0.4, "v": -1.34}]}}
+      ],
+      "emblems": [
+        {"logo": "game:KLM", "at": [0.415, 0.442], "h": 0.37},
+        {"logo": "file:MPH-cargo-grey.svg", "at": [0.65, 0.17], "h": 0.103}
+      ],
+      "enginesigns": [
+        {"logo": "game:KLM", "x": 1.4, "v": 0.1, "h": 0.48}
+      ],
+      "tipsigns": [
+        {"logo": "game:KLM", "part": [0.2, 0, 0.8, 0.49], "at": 0.6, "dx": 0.4, "h": 0.34}
+      ]
+    }
+  }
 }

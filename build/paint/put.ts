@@ -5,7 +5,11 @@ import { copyFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
 
 const at = (f: string): URL => new URL(f, import.meta.url), json = <T>(f: string): T => JSON.parse(readFileSync(at(f), 'utf8')) as T, [name, ...types] = process.argv.slice(2);
 if (!name || !existsSync(at(`airlines/${name}.json`))) throw new Error(`There is no airlines/${name}.json`);
-const list = '../../assets/aircraft/meta.json', meta = json<Record<string, { paint: string[] }>>(list), on = types.length ? types : json<{ on: string[] }>(`airlines/${name}.json`).on;
+const list = '../../assets/aircraft/meta.json', meta = json<Record<string, { paint: string[] }>>(list), { on: all, given = [] } = json<{ on: string[]; given?: string[] }>(`airlines/${name}.json`);
+// Some pictures came with their model and are finer than what the kit paints. They stay.
+const on = types.length ? types : all.filter((t) => !given.includes(t)), kept = types.filter((t) => given.includes(t));
+if (kept.length) throw new Error(`The picture of ${name} on ${kept.join(', ')} came with the model. To replace it, take that type out of "given" in airlines/${name}.json first`);
+if (!on.length) throw new Error(`Every picture of ${name} came with its model`);
 for (const t of on) {
   const model = meta[t], picture = `work/out/${t}/${name}.webp`;
   if (!model) throw new Error(`The game has no model ${t}`);

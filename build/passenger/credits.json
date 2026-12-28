@@ -28,7 +28,10 @@
   "b75f": "Boeing 757-200 freighter",
   "b76f": "Boeing 767-300 freighter",
   "at7f": "ATR 72-600 freighter",
-  "c208": "Cessna 208B Super Cargomaster"
+  "c208": "Cessna 208B Super Cargomaster",
+  "b77f": "Boeing 777F",
+  "b74f": "Boeing 747-400F",
+  "b48f": "Boeing 747-8F"
  },
  "sources": {
   "a320fam": {
@@ -236,6 +239,44 @@
     "letters of FedEx traced from the ATR 72 above"
    ],
    "authors": "Emmanuel Baranger; letters: Ryan Miller"
+  },
+  "b77f": {
+   "label": "777 freighter",
+   "types": [
+    "b77f"
+   ],
+   "date": "27 December 2026",
+   "from": [
+    "github.com/franck-vmd/Boeing-777-Flightgear `cfa61378d1210a33e0520d4459d0baf1cf1511f5`: shape, gear, and the pictures of the wing, the tailplane and the gear",
+    "all other pictures drawn by the makers of this game"
+   ],
+   "authors": "Franck VMD, Syd Adams, Justin Smithies, Karla, Wojciech Kaczmarski, Leszek Tejwan, Joshua Davidson, Jonathan Redpath, Thorsten Brehm, Anders Gidenstam"
+  },
+  "b74f": {
+   "label": "747-400 freighter",
+   "types": [
+    "b74f"
+   ],
+   "date": "27 December 2026",
+   "from": [
+    "shape of the body, the fin and the tailplane from fgdata AI/Aircraft/747",
+    "landing gear, cockpit windows and the outline of the engines from FlightGear's add-ons, sourceforge.net/p/flightgear/fgaddon, revision 21934, Aircraft/747-400 and Aircraft/747-8i",
+    "the wing and all pictures drawn by the makers of this game"
+   ],
+   "authors": "Yves Tolosa-Joas (the 747 in fgdata); Gijs de Rooy, Jonathan Redpath, Ivan Ngeow, Markus Bulik, Alexander Barrett, Ron Jensen (747-400); John Williams, Grupo FGBr (Aurino das Neves, Isaias Prestes, Rick Britto, Wagner Silva), Syd Adams, Torsten Dreyer (747-8)"
+  },
+  "b48f": {
+   "label": "747-8 freighter",
+   "types": [
+    "b48f"
+   ],
+   "date": "27 December 2026",
+   "from": [
+    "as the 747-400 freighter above, made longer",
+    "the wing measured from fgdata AI/Aircraft/747",
+    "all pictures drawn by the makers of this game"
+   ],
+   "authors": "The authors of the 747-400 freighter"
   }
  }
 }

@@ -1,0 +1,19 @@
+777F (b77f): how to build it again, in the workshop /work
+
+Source: github.com/franck-vmd/Boeing-777-Flightgear at cfa61378d1210a33e0520d4459d0baf1cf1511f5, into src/franck-vmd/boeing-777-flightgear/
+  777-VMD/Models/Liveries-F/777-200F.ac, 777-VMD/Models/777-200F-v2.xml, 777-VMD/Models/Liveries-300ER/AFR9.png
+  AFR2.png and AFR6.png in dev/b77w/tex/ are the same source's, cleaned for our 777-300ER
+1. venv/bin/python -I dev/b77f/parts.py     the small pictures: hold, fan, landing light, wing without the walkway
+2. venv/bin/python -I dev/b77f/prep.py      light shape F.ac, sheet layout F.json, movements xml/b77f.xml
+3. venv/bin/python -I dev/b77f/paint.py     Default.png and Qatar.png (after every prep.py, never at the same time)
+4. dev/big/make.sh b77f Default Qatar       cuts, holds, atlas, doors, three levels of detail, onto the page
+5. venv/bin/python -I dev/b77f/lamps.py, then node dev/big/reg.mjs b77f     the lamps, after every change of the shape
+Own copies of shared scripts: frt.py (marks HOLD and MORE POINTS; "keep" and "whole" in cfg are never dropped), build6.mjs ("keep" is not simplified close up; fewer triangles)
+After the review, all in prep.py, paint.py and cfg/b77f.json:
+  plain_side  the torn skin under the main deck door (left, 37.8 to 45.6 m) and the bay of the small turbine (right, 34.2 to 38.2 m) are replaced by the plain other side, mirrored
+  recess      the square recesses at 7.4 m (belly) and 50.7 m (sides) are closed; the dark patch over the front one is out of paint.py
+  WIDE        half width of the body from 45.5 to 58.5 m, with rings between those of the source; cfg "narrow" of the main deck follows it. The curve is a guess that fits a photo from below and lets pair 13 stand inside
+  skin_root, skin_front  the skin round the tailplane (cfg "whole") and behind the front edge of the wing's fairing (cfg "keep"): the pipeline dropped slivers there that are in sight
+  INLET       walls inside the two air inlets of the belly; the inlet of the auxiliary engine (59.5 m, right) has a back wall
+  the flag on the right side has its white part in front
+Check after every change of the body or the hold: all 13 pairs and the single one at the back in the hold, seen from outside

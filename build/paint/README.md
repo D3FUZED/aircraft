@@ -14,7 +14,7 @@ Once: `bash setup.sh` (it needs Python, Node and Playwright with its browser). R
 | A new model | `$PY kit.py test <type>`, then `$PY check.py work/test.jpg test --types <type>`: every part has a colour of its own, so a part that was measured wrongly shows at once |
 | Cabin windows that glow at night | `$PY winrow.py <type>` finds the height of the row, then `$PY windows.py <type> <height> [height of the upper deck] put` measures every window and writes them to `windows.json`. On `b77w`, `b789` and `b738` it finds what was measured before within 6 cm, all but two windows of the 777, and one to four dark spots more on each side: compare both sides |
 | Put into the game | `node put.ts <Name>`, then the line in `PAINT` that it asks for |
-| Judge | `$PY check.py work/photos/<Name>/check.jpg <Name> work/photos/<Name>/2.jpg work/photos/<Name>/5.jpg`: photos on top, both sides of every type under them. `$PY side.py work/<out.png> <type>/<Name>` is larger, with nose and tail close up |
+| Judge | `$PY check.py work/photos/<Name>/check.jpg <Name> work/photos/<Name>/2.jpg work/photos/<Name>/5.jpg`: photos on top, both sides of every type under them. `$PY side.py work/<out.png> <type>/<Name>` is larger, with nose and tail close up. `$PY side.py --grid work/<out.png> <type>/Default` puts the numbers of the descriptions over it: behind `L1`, up the body, and `s` and `t` on the fin. Read a place off there instead of guessing it. `$PY side.py --roof work/<out.png> <type>/<Name>` shows it from above and from below |
 
 ## The file
 
@@ -38,8 +38,9 @@ Once: `bash setup.sh` (it needs Python, Node and Playwright with its browser). R
 - **`emblems`** on the fin: `at` `[s,t]`, `h` its height as a share of the fin's height, `rot`, `"flip":true` when the bird flies forward on both sides, `"on":"tail"` when it runs down over the body.
 - **`enginesigns`**: `x` from the front of the cover, `v` above its middle, `h`, all in radii of the engine; `face` `out`, `in` or `both`; `flip`. **`engineshapes`**: `behind`, `before`, `below`, `poly`, same measure. **`tipsigns`**: `side`, `face`, `at` (0 bottom to 1 top), `h` as a share.
 - **`belly`**: what one sees from below, as Emirates has it. `poly` with `[place along the body, metres to the left wing]`, or a sign with `x` its front end, `v` metres to the left wing, `h`. The picture of a model may have only a line for the underside, because it was laid out from the side: then the letters become stripes. `node belly.mjs <type>` gives it room of its own where the picture is empty (say where in `ROOM`, and in `BELOW` of `kit.py`), and `$PY belly.py <type>` copies what every airline has there, so that none looks different. Both once for each model, then `bash setup.sh`. The `a388` has it.
-- **`panes`**: `false` paints the cabin windows over, for a freighter on a passenger model. **`plates`**: `false` paints over the sign of the engine's maker, for an airline with its own sign there. Only the white `a388` has one (`PLATES` in `kit.py`).
-- **`types`**: what is different on one type or group: `a32x` (a320, a321, a20n, a21n), `b73x`, `b78`, `b77`, `ejet`, `a33x`, `wide`. A list there replaces the whole list.
+- **`panes`**: `false` paints the cabin windows over, for a freighter on a passenger model. `b77f`, `b74f` and `b48f` have none, so it does nothing there. **`plates`**: `false` paints over the sign of the engine's maker, for an airline with its own sign there. Only the white `a388` has one (`PLATES` in `kit.py`).
+- **`types`**: what is different on one type or group: `a32x` (a320, a321, a20n, a21n), `b73x`, `b78`, `b77` (b772, b77w, b77f), `b747` (b74f, b48f), `ejet`, `a33x`, `wide` (the 747s and `b77f` too), `cargo` (every freighter: at7f, b75f, b76f, b77f, b74f, b48f). First the groups in this order, then the type itself, which has the last word. A list there replaces the whole list: repeat every other title or sign in it.
+- **`given`**: types whose picture came with the model and is better than ours, such as `["b48f"]` for Cargolux. They stay in `on`. `kit.py <Name>` and `kit.py all` leave them out and say so, and `put.ts` refuses to put ours over them. `kit.py <Name> <type>` still paints one into `work/`, to compare. To replace such a picture, take the type out of `given` first.
 - **Drawings**: `game:<CODE>` (the logos of the flight list), `flyt:<file>` (whole logos with the name), `symbol:<file>` (signs only), `file:<file>` in `signs/`. `color` paints all of it in one colour, `recolor` `{"#old":"#new"}` changes one, `part` `[x0,y0,x1,y1]` takes a piece, `erase` `[[x0,y0,x1,y1]]` clears one, `stretch` 1.1 makes it wider.
 - **Fonts**: free ones only, `ls work/fonts`, `amiri` and `cairo` for Arabic. For words that no drawing has, such as "Cargo". Never a font of your own computer, and no `<text>` in an SVG: on the next computer it looks different.
 
@@ -52,8 +53,8 @@ The first 130 airlines ran into these:
 - **A white strip between fin and body, or a front edge that bends.** Below `t` 0 a point goes straight down. A shape that crosses that line needs a point of its own at `t` 0, and one that ends there should go on to -0.1.
 - **Round corners that should be sharp:** `"smooth":false`, with many points where it is a curve.
 - **A tail with a pattern** (stripes, a bird, facets) is easiest as one SVG in `signs/`, laid on as an emblem with `"on":"tail"` and `flip`. Gradients work in it.
-- **The fin of the model is not as wide as the real one,** most of all on `b77w` that stands in for a 747. Read `s` between the front and rear edge of the fin in the photo, and make the sign smaller until nothing is cut off.
-- **Measure from door to door,** not from nose to tail: in a photo the ends are out of proportion.
+- **The fin of the model is not as wide as the real one,** most of all on `b77w` where it stands in for a 747 of passengers. Read `s` between the front and rear edge of the fin in the photo, and make the sign smaller until nothing is cut off.
+- **Measure from door to door,** not from nose to tail: in a photo the ends are out of proportion. A freighter has no second door in front of the wing. Take the front door and its height there: from sill to top it is 1.2 of our metres on a 777 and 747, and the row of windows is six tenths up from the sill.
 - **Signs on engines** fall off the back of the cover on `b38m` and `b788` when `x` is above 2.5, fourteen letters just fit at `h` 0.24, and on `a359` they are cut in half. Both engines of the `b738` share one place in the picture.
 - **Signs on wing tips** land beside their middle on some types, and differently on each side, because a few stray points count as tip. Look close up, and use one entry for each side and face, with `dx` in metres: `-0.9` on the outside of `a21n`, `9.9` on the outside right of `b738` and `b739`. A pattern that covers the whole tip is easiest as one very wide drawing. Words along a tip don't work.
 - **No name fits on `b739` and `b39m`** 10.5 to 11.1 metres behind the front door, and on `b788` it gets blurry above `v` 0.8.
@@ -64,11 +65,14 @@ The first 130 airlines ran into these:
 - **A flag or cloth in folds** looks flat in plain colours. `signs/UAE-tail-a388.svg` has every ribbon as its own piece with thin bright and dark lines that follow its curve, and gradients where one goes under the next. The same flag needed a second drawing for the 777, because its fin is steeper.
 - **An airline whose old and new paint both still fly.** Photos of this year show both. Look at the newest registrations, and at the ones that came out of the paint shop last.
 - **An SVG that is cut off or moves.** The kit cuts a drawing to its edges. Two tiny marks in opposite corners, or a rectangle in the colour of the body behind it, keep its size. Flags in arcs have to be `0` or `1`, not `1.00`.
+- **A sign that is cut off by its own file.** What lies outside the `viewBox` of an SVG is gone, without a word: China Southern's flower flew without its outer petals on five types. Look at the drawing alone once.
+- **A font that is too thin** and has no heavier weight: the same title twice, 0.03 apart.
 - **The wrong aircraft in the photos.** A registration is the best tag, but older photos show its former owner. The highest photo number is the newest. Run `photos.py` once at a time for each airline, or its pictures overwrite each other.
 - **The picture is older than its description.** After the last change, paint every type again. `check.py` shows an old picture without a word, also when `kit.py` stopped halfway: compare the times of the files.
 - **Two at once.** Two runs of `kit.py` for the same airline just after its SVG changed leave a broken `work/cache/img_*.png`, and every later run stops on it. Delete that file, paint one type first and split up the rest.
-- **A group in `types` wins over a single type.** With a list for `b77` and one for `b772`, the one for `b772` is never used. And a list replaces the whole list: repeat every other title or sign in it.
 - **An emblem is painted after every shape.** On `a21n` a drawing that covers the tail therefore covers the grey shape for the wheels too: add a small grey drawing as the last emblem, `"on":"tail"` at `[1.5,-0.15]`, `h` 0.5.
+- **A sign or a flag that ends just before the rear edge of the fin** leaves a white hair there. Let the drawing go on past the edge, by a tenth of the fin's width, and move `at` along.
+- **Arabic in the wrong hand.** `amiri` is written, `cairo` is drawn with straight lines, as on most aircraft. A long line between two letters is a sign of its own, `ـ`, typed as often as needed: `الإمـــارات`.
 - **What the wing shows underneath.** On `a21n` and `a321` a flap under the left wing takes its colour from the lower rear of the body, and on `b772` and `b77w` the wing root takes it from the lower right side behind the wing. Keep those places light, or a patch shows.
 - **Letters over a door or an exit.** `check.py` is too small to see it. Look at the front third with `side.py`, on both sides. The room is in the table below.
 - **`v` is the middle of a title,** and `h` counts its tails (p, g, y) too. Letters in the roof's curve look flat: `v` plus half of `h` stays below 1.35, on `e175` and `e190` too, where there is the least room.
@@ -83,8 +87,36 @@ Room for a name, in metres of the A320 behind the front door:
 | `a321` | 7.7 to 8.8 | `a359` | 6.9 to 7.8 |
 | `b752` | about 9 | `b772`, `b77w` | 5.9 to 6.6 |
 | `a332`, `b788` | 5.1 to 5.9 | `b789`, `b78x` | 7.4 and 9.5 |
+| `b77f` | none until the large door, 20.4 | `b74f`, `b48f` | none until the large door, 20.1 and 22.2 |
 
 A longer name goes behind that door, or gets smaller. On `at76` it stands behind the wing, at `["L1",14.6]`: propeller and engine hide the front.
+
+## The freighters 777F, 747-400F and 747-8F
+
+`b77f`, `b74f` and `b48f` have no cabin windows and only the front door, so a name can be as large as on the real aircraft. Martinair on `b74f` and Emirates on `b77f` are good examples to start from.
+
+- **What flies them:** every cargo flight of a B77L is a `b77f`, of a B742 or B744 a `b74f`, of a B748 a `b48f`. Passengers still see `b772` and `b77w`. An airline that has both needs both: the `b772` with its windows and without the word "Cargo", what belongs to the freighter under `types`. Many older descriptions have `panes: false` and "Cargo" for the whole airline, from when `b772` and `b77w` stood in.
+- **The invented airlines too.** Everybody whose real airline flies one of these needs a paint on it, or the test in `src/client/airlines/` names it.
+- **`0` up the body** is where the windows would be, 1.2 metres above the floor. **`1`** is the top of the body behind the upper deck of a 747. The upper deck goes on to 1.27.
+- **The windows of the upper deck** are 0.9 to 1.7 behind `L1`, at `v` 1.4 in a title. A name that starts in front of 1.9 has to end at 1.2 (`v` plus half of `h`).
+- **`L2` of a 747** is a door that is only painted, near the tail.
+- **The bulge in front of the wing** of a 747 starts about 5 behind `L1`. Letters lower than `v` -1.6 bend there.
+- **All four engines of a 747 share one place in the picture.** A sign is on every one of them, on both sides. The pylons stay white.
+- **The two upright wing tips of `b74f` share one place, mirrored.** A sign that is the same from both sides looks right, a word is mirrored on one wing. `b77f` and `b48f` have no upright tips: `tip` and `tipsigns` do nothing there.
+- **The rear edge of the fin** of a 747 leans far back: its top is 0.41 of the fin's height behind the foot, against 0.24 on an A320. A pattern over the whole tail that is wide enough elsewhere ends too early and leaves a corner in the colour of the body. Make it larger under `b747`.
+- **A tail drawing made for a 777** fits the fin of a 747 when it is turned back 5 degrees and made an eighth larger, and runs level again where it meets the body (drawings with `-tail-747` in their name). Without that the front edge cuts its top.
+- **The front edge of the fin** of a 747 keeps a hair in the colour of the body at its foot.
+- **Look at several registrations.** Old and new paint fly side by side: Emirates' newest 777 freighters have the new flag, its older ones and its passenger 777-200s the old one. National's 747s are white with blue bands or silver with a blue tail, and some of AeroLogic's 777s wear DHL's yellow. Etihad's facets lie differently on every type: read them off that type.
+- **Places along the body, from a photo.** A metre near the nose is not as long in the picture as one near the tail. Take four places that the model has too (nose, `L1`, front and rear foot of the fin), find `a`, `b` and `c` in `x = (a z + b) / (c z + 1)`, and every other place comes out within 0.3 metres. Measure heights down from the top of the body, not up from the belly.
+- **`v` and `h` of a title go along the skin,** the `v` of a shape goes straight up. A name high on the round of the body needs a larger `h` than the photo seems to show: a fifth more on a 777 just under the roof.
+- **The two sides of a 747 differ.** The front door is only on the left, and stripes and names may start a metre further forward on the right (Singapore). Use `side` on a shape and `right` on a title.
+- **A `below` that rises out of the belly** starts at -1.3 or lower. The belly bends down to -1 and beyond, so a line that starts at -0.999 colours the doors of the nose wheel and everything in front of it. No picture from the side shows that: look with `side.py --roof`.
+- **The doors of the nose wheel take the colour of the belly from top to bottom.** Where a coloured belly ends near them, let the colour of the body go round them, a hand above and a step in front: else a square corner of the door sticks out of the line (Nippon Cargo on `b48f`).
+- **Measure a sign against the word next to it,** not against the body: Silk Way's wave was a third too tall for its name, and that shows only with a photo beside it.
+- **The picture that came with a model can be old.** Cargolux on `b74f` had a white tail, and ten of the thirteen 747-400s on photos wear a red one. Look at photos of those too before a type goes into `given`.
+- **The game looks down on the roof.** A shape that stops at `1` with an upright edge ends there in a straight cut. Let it run into a point at `1`, and beyond that go on to 1.3.
+- **A pattern on an upright wing tip:** the drawing is cut to its edges, and its middle lands on the middle of the tip. Work out `dx`, `at` and `h` from the drawing's own edges, and let it go on past the tip. `signs/NCR-tip.svg` and `signs/SIA-tip.svg` show how.
+- **One type only:** `node put.ts <Name> b74f` leaves the pictures on the other types as they are.
 
 ## Rules
 
@@ -92,7 +124,7 @@ A longer name goes behind that door, or gets smaller. On `at76` it stands behind
 - The airline's own sign, from a drawing. Never a sign of our own invention. If there is no drawing: draw the sign carefully as an SVG in `signs/<CODE>.svg`, after the photo, as close as you can get.
 - Leave out every file that `THIRD_PARTY_NOTICES.md` of these collections names (`grep <file> work/npm/node_modules/flyt-wingsuit-logo/THIRD_PARTY_NOTICES.md`): those ask for a credit and the same licence.
 - Today's paint, the one most of its aircraft wear, on the type that really flies. No special paints, no old ones, no alliance paints, no stickers, no registration, no names of aircraft. No flags unless they are a large part of the paint.
-- A model that stands in for another type (an A220 on `a20n`, a 747 freighter on `b77w`, a CRJ on `e175`) wears what the real type wears, placed where it looks right on the model.
+- A model that stands in for another type (an A220 on `a20n`, a CRJ on `e175`) wears what the real type wears, placed where it looks right on the model.
 
 ## What a good one looks like
 

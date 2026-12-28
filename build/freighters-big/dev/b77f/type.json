@@ -1,0 +1,71 @@
+{
+ "name": "Boeing 777F",
+ "wide": 1,
+ "lampsLike": "b772",
+ "doors": {
+  "like": "b77w",
+  "stance": {
+   "z": 41.2,
+   "pitch": -0.82,
+   "legs": [
+    {
+     "low": [
+      "FrtGear"
+     ],
+     "wheels": [],
+     "squash": [
+      "FrtGear"
+     ],
+     "keep": 1.15
+    },
+    {
+     "wheels": [
+      "Laxle",
+      "Lstrut"
+     ]
+    },
+    {
+     "wheels": [
+      "Raxle",
+      "Rstrut"
+     ]
+    }
+   ],
+   "up": 0.24
+  },
+  "doors": {
+   "C3": {
+    "way": "hinge",
+    "angle": -42,
+    "secs": 5,
+    "struts": 0,
+    "unlatch": 0.12
+   },
+   "M1": {
+    "way": "keep",
+    "secs": 60,
+    "has_pack": 1
+   }
+  }
+ },
+ "credits": {
+  "label": "777 freighter",
+  "date": "27 December 2026",
+  "from": [
+   "github.com/franck-vmd/Boeing-777-Flightgear `cfa61378d1210a33e0520d4459d0baf1cf1511f5`, GPL-2.0: shape, gear and its movements from 777-VMD/Models/Liveries-F/777-200F.ac and 777-200F-v2.xml; pictures AFR2 (tailplane), AFR6 (wing), AFR9 (gear) from Liveries-300ER, cleaned by us"
+  ],
+  "authors": "Franck VMD; the older aircraft it grew from: Syd Adams, Justin Smithies, Karla, Wojciech Kaczmarski, Leszek Tejwan, Joshua Davidson, Jonathan Redpath, Thorsten Brehm, Anders Gidenstam",
+  "files": [
+   "777-VMD/Models/Liveries-F/777-200F.ac",
+   "777-VMD/Models/777-200F-v2.xml",
+   "777-VMD/Models/Liveries-300ER/AFR2.png",
+   "777-VMD/Models/Liveries-300ER/AFR6.png",
+   "777-VMD/Models/Liveries-300ER/AFR9.png"
+  ],
+  "changed": [
+   "Shape: fewer pieces; body and gear moved to the maker's places; main deck door, crew doors, lower doors and bulk door cut new; main deck and both lower holds built; engine covers, inlets, nozzles and cones turned new; the rear of the body made wider along a curve of our own; the pipe of the small turbine in the tail, the bay of the small turbine in the belly, the flat recesses and the holes of the source closed",
+   "Pictures: body, fin, engine covers, holds, fan and landing lights painted by our own scripts (paint.py, signs.py, parts.py). Of the source's pictures only AFR2 and AFR6 (wing and tail surfaces, cleaned, without the walkway) and AFR9 (gear) are left",
+   "The signs of Qatar Airways Cargo are drawn by us by eye, after looking at photos; nothing of a logo file, a font or a photo is in them. They are the airline's trademarks and only say whose aircraft it is"
+  ]
+ }
+}

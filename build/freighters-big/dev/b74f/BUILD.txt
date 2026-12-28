@@ -1,0 +1,44 @@
+747-400F (b74f) and 747-8F (b48f): how to build them again, in the workshop /work
+
+The scripts in dev/b74f and dev/b48f are the same files: each takes the type from the name of its folder. Change them in one, copy them to the other.
+Only type.json (name, movements, credits) differs. shape.json, lamps.json, engines.json and wings.json are made by the scripts.
+
+Sources, addresses and checksums in SOURCES.tsv, saved under /work/src/:
+  fgdata   ce3e2488fc2bbf32314c49a7f763f2543cd1f35c  AI/Aircraft/747/Models/74Y.ac (outlines), 74N.ac (plan of the wing of the -8)
+  fgaddon  revision 21934                            747-400/Models/747-400_gear.ac (gear), GE_CF6-80C2B1F.ac (outline of the engine),
+                                                     747-8i/Models/747-8F.ac (places of the cockpit windows)
+  gen.py reads 74Y.ac, prep.py reads 747-400_gear.ac; what comes from the other three stands as numbers in gen.py.
+  Measures: Boeing's planning documents, as written down in our notes.
+
+T=b74f or b48f, all from /work:
+1. ../venv/bin/python -I dev/$T/prep.py       runs gen.py (shape) and doors.py (doors, movements); writes xml/$T.*, cfg/$T.json, dev/$T/shape.json
+2. ../venv/bin/python -I dev/$T/frt.py $T full/$T        cuts, holds, what is never seen goes, the sheet of 2048 x 1024
+   rm -rf full/$T.raw; cp -r full/$T full/$T.raw         finish.py changes full/$T, so keep the clean one
+3. SS=3 ../venv/bin/python -I dev/$T/bake.py $T full/$T liv/$T Default     the white sheet; again with Cargolux
+   (SS = points drawn per point of the sheet. 1 is enough for a look. About 3 minutes each with 3.)
+4. node dev/big/reg.mjs $T ../p4; ../venv/bin/python -I finish.py $T; node dev/$T/build6.mjs full n $T; ./install.sh ../p4 $T
+   cp liv/$T/*.webp ../p4/$T/
+5. ../venv/bin/python -I dev/$T/lamps.py, then node dev/big/reg.mjs $T ../p4      the lamps, after every change of the shape
+6. ../venv/bin/python -I dev/$T/game.py       engines.json and wings.json for the game
+7. dev/big/out.sh $T                          delivers
+Checks: check.py $T
+  dev/$T/room.py $T      the holds against the body, and against everything that is drawn (fairing, wing root, closed gear doors). Leaves with 1 if something stands in a hold
+  prep.py itself         stops when a piece of a gear door lies more than .3 m from the rest of it (`loose`)
+  node dev/$T/levels.mjs takes model.json apart into its three levels
+
+A new airline: a function in paint.py and its name in LIV there, in "liveries" in doors.py, then steps 1 to 5.
+
+Own copies of shared scripts, because these two are built from drawn shapes and not from a finished model with pictures:
+  frt.py      from dev/big/frt.py: nose door, hold up to the nose, more looks from outside before a piece counts as never seen, sheet by the metre
+  bake.py     instead of the shared one: draws every line, sign and stain itself, no picture goes in
+  build6.mjs  fewer triangles; the inside of the doors only close up; height of the crown without aerials
+
+What is easy to break:
+  Fairing and wing root run on inside the body. prep.py cuts them .09 under the skin in front of the wheel bays and behind them (`shell`), because the lower holds are there. frt.py looks at more places of these two than of other
+  faces, and doors.py has them in `keep`: otherwise the tips of faces along the body go missing and the line frays.
+  Covers of the flap arms (gen.py): the game cuts the flaps out of the wing itself. A piece under the wing that is narrower than .20 m and begins behind the cut goes with the flap, a wider one turns only half as far and comes
+  through it from below. So each cover is a front part that ends .05 behind the cut and stays, and three slats behind it, each under .20 wide. Their corners lie at least .012 apart, or the game takes them as one piece.
+  The cut lines stand in FLAPS there, game.py takes them from shape.json for wings.json: change them in one place only.
+  Levels (build6.mjs): in the middle level every door keeps as many triangles as it needs to stay as large as it is from each side (`faces`), or a corner of it goes missing. The game takes the shadow of the middle level from the
+  coarsest one, so the fin of that one is half as thick: where it stood out of the finer fin there was a dark patch.
+  Red and blue of the 747-8F (paint.py) are curves over the metres behind the nose, for body and fin together: lo, hi, under, line.

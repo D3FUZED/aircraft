@@ -1,5 +1,5 @@
 {
-  "on": ["b772"],
+  "on": ["b772", "b77f"],
   "body": "#fdfdfd",
   "fin": "#fdfdfd",
   "engine": "#c9cdd1",
@@ -10,5 +10,16 @@
   ],
   "emblems": [
     {"logo": "game:BOX", "recolor": {"#5f6a6d": "#44454e", "#fc0": "#fbab18"}, "at": [0.335, 0.5], "h": 0.205, "rot": 44.8, "right": {"rot": -44.8}}
-  ]
+  ],
+  "types": {
+    "b77f": {
+      "engine": "#dcdfe1",
+      "titles": [
+        {"logo": "game:BOX", "recolor": {"#5f6a6d": "#44454e", "#fc0": "#fbab18"}, "x": ["L1", 0.05], "v": 0.52, "h": 2.12}
+      ],
+      "emblems": [
+        {"logo": "game:BOX", "recolor": {"#5f6a6d": "#44454e", "#fc0": "#fbab18"}, "at": [0.372, 0.473], "h": 0.226, "rot": 46, "right": {"rot": -46}}
+      ]
+    }
+  }
 }
