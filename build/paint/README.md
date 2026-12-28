@@ -14,6 +14,7 @@ Once: `bash setup.sh` (it needs Python, Node and Playwright with its browser). R
 | A new model | `$PY kit.py test <type>`, then `$PY check.py work/test.jpg test --types <type>`: every part has a colour of its own, so a part that was measured wrongly shows at once |
 | Cabin windows that glow at night | `$PY winrow.py <type>` finds the height of the row, then `$PY windows.py <type> <height> [height of the upper deck] put` measures every window and writes them to `windows.json`. On `b77w`, `b789` and `b738` it finds what was measured before within 6 cm, all but two windows of the 777, and one to four dark spots more on each side: compare both sides |
 | Put into the game | `node put.ts <Name>`, then the line in `PAINT` that it asks for |
+| Places for nicknames | `$PY names.py [type...]`, see [The paint for nicknames](#the-paint-for-nicknames) |
 | Judge | `$PY check.py work/photos/<Name>/check.jpg <Name> work/photos/<Name>/2.jpg work/photos/<Name>/5.jpg`: photos on top, both sides of every type under them. `$PY side.py work/<out.png> <type>/<Name>` is larger, with nose and tail close up. `$PY side.py --grid work/<out.png> <type>/Default` puts the numbers of the descriptions over it: behind `L1`, up the body, and `s` and `t` on the fin. Read a place off there instead of guessing it. `$PY side.py --roof work/<out.png> <type>/<Name>` shows it from above and from below |
 
 ## The file
@@ -138,3 +139,22 @@ On `bcs1` and `bcs3` the inner and the outer side of each engine and of each win
 ## What a good one looks like
 
 From 300 metres you would name the airline, and next to the photo nothing is wrong: colours, where the colour of the tail ends on the body, the size of the name against the windows, the sign on the fin upright and not cut off, the same on both sides (words readable on both, a bird that flies forward on both), engines, wing tips. Titles don't touch the windows or a door unless they do so on the real aircraft.
+
+## The paint for nicknames
+
+`airlines/Own.json` is nobody's: our own white, navy and gold, for the aircraft that carries the nickname of a player (`src/client/nick`). There is one picture for each type, without a name. The game writes the name on it while it runs (`assets/aircraft/names.js`), because nobody can paint them all beforehand. It goes over the triangles of the skin, so it doesn't matter how the pieces lie in the picture.
+
+**The switch** is `FLIES` in `src/online/nicks.ts`. While it is off, the website has neither these pictures nor the places for the names, and only `npm run dev` shows them. Before it goes on, they have to be in the public source of the aircraft ([docs/new-aircraft.md](../../docs/new-aircraft.md)): `node tools/aircraft-source.ts check` says so.
+
+`"name"` in that file says where the name begins, how high it stands and how long it may be, in metres of an A320, and under `types` what is different on one. `names.py` works that out for every model, writes `assets/aircraft/names.json`, and says where there is no skin below the letters.
+
+**The card on which a buyer chooses** has a picture of each type from the side. When this paint, a place for the name or one of those models changes: `node tools/nicks/sides.ts`.
+
+**A new model of a passenger aircraft** needs both, or `src/client/nick/nick.test.ts` fails: add it to `on` in `airlines/Own.json`, then `$PY kit.py Own <type>`, `node put.ts Own` and `$PY names.py <type>`. A freighter carries no name.
+
+*Look at it in the game,* on both sides. This went wrong before:
+
+- **A door cut the name.** Doors that open are a part of their own (`move0`), so the name is written on those too, and stops being readable while one is open. Better to end it before the door above the wing, with a smaller `w`.
+- **The name was blurry on the 787.** High up on the body its picture has few dots, so the name stands lower there (`v`).
+- **Dots of É and Ő were missing** on the Embraers, because the top of the body is a little higher than round. `plate` in `names.js` allows a fifth of the radius.
+- The name shrinks until it fits, so sixteen wide letters get small, and that is all right. The font only has Latin letters. Others would come from the computer of whoever plays, so the game doesn't take them.
