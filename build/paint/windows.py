@@ -18,7 +18,7 @@ def row(t,y): # [right side, left side], each: height, half the height, half the
     return out
 if __name__=='__main__':
     t=sys.argv[1]; put='put' in sys.argv; r=[row(t,float(y)) for y in sys.argv[2:] if y!='put']; n=lambda v,k=3:round(float(v),k)
-    e={'y':n(r[0][0][0]),'k':0,'h':n(r[0][0][1],2),'w':n(r[0][0][2],2),'z':[s[3] for s in r[0]]}; left=[n(a[1][0]-a[0][0]) for a in r]
+    e={'y':n(r[0][0][0]),'k':(geom.WIN.get(t) or {}).get('k',geom.SLOPE.get(t,0)),'h':n(r[0][0][1],2),'w':n(r[0][0][2],2),'z':[s[3] for s in r[0]]}; left=[n(a[1][0]-a[0][0]) for a in r]
     if len(r)>1: e['up']={'y':n(r[1][0][0]),'z':[s[3] for s in r[1]],'left':n(np.mean(left))}
     else: e['y']=n((r[0][0][0]+r[0][1][0])/2)
     print(t,json.dumps(e)); print([[len(s[3]) for s in a] for a in r],'windows; the left side is higher by',left)

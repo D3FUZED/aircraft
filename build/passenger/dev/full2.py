@@ -301,6 +301,7 @@ for i,f in enumerate(faces):
     if not ok[i]: continue
     n=N[i]; pts=[(A[i]+B[i]+Cc[i])/3]
     if ar[i]>.02: pts+=[(A[i]*.8+B[i]*.1+Cc[i]*.1),(A[i]*.1+B[i]*.8+Cc[i]*.1),(A[i]*.1+B[i]*.1+Cc[i]*.8)]
+    if C.get('fine') and re.search(C['fine'],f[7]): pts=[(A[i]*(6-p-q)+B[i]*p+Cc[i]*q)/6*.98+pts[0]*.02 for p in range(7) for q in range(7-p)] # a large triangle of the skin that only shows in a corner stays: `fine` in the cfg
     own=OWN.get(f[4],bvh); front=f[4].startswith('door') or f[4]=='well' or any(seen(tuple(p+n*.004),n,need,own) for p in pts)
     if front: keepf.append((i,0))
     if f[5] and not front and any(seen(tuple(p-n*.004),-n,need+2,own) for p in pts): keepf.append((i,1))

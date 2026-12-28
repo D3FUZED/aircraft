@@ -975,6 +975,85 @@
      "secs": 6
     }
    }
+  },
+  "bcs1": {
+   "stance": {
+    "z": 16.4,
+    "pitch": -0.63,
+    "up": 0.04,
+    "legs": [
+     {
+      "wheels": [
+       "gearFDdamper"
+      ]
+     },
+     {
+      "wheels": [
+       "gearLD"
+      ],
+      "with": [
+       "gearLdoor2"
+      ]
+     },
+     {
+      "wheels": [
+       "gearRD"
+      ],
+      "with": [
+       "gearRdoor2"
+      ]
+     }
+    ]
+   },
+   "all": {
+    "slide": {
+     "fwd": 1.02,
+     "out": 0.5,
+     "turn": 150,
+     "secs": 5,
+     "armh": 0.22
+    },
+    "cargo": {
+     "angle": 155,
+     "secs": 8,
+     "struts": {
+      "frame": 0.18,
+      "door": 0.74,
+      "deep": 0.16
+     }
+    }
+   }
+  },
+  "bcs3": {
+   "like": "bcs1",
+   "stance": {
+    "z": 18.5,
+    "pitch": -0.477,
+    "up": 0.1,
+    "legs": [
+     {
+      "wheels": [
+       "gearFDdamper"
+      ]
+     },
+     {
+      "wheels": [
+       "gearLD"
+      ],
+      "with": [
+       "gearLdoor2"
+      ]
+     },
+     {
+      "wheels": [
+       "gearRD"
+      ],
+      "with": [
+       "gearRdoor2"
+      ]
+     }
+    ]
+   }
   }
  }
 }

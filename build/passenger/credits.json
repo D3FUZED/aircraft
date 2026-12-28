@@ -31,7 +31,9 @@
   "c208": "Cessna 208B Super Cargomaster",
   "b77f": "Boeing 777F",
   "b74f": "Boeing 747-400F",
-  "b48f": "Boeing 747-8F"
+  "b48f": "Boeing 747-8F",
+  "bcs1": "Airbus A220-100",
+  "bcs3": "Airbus A220-300"
  },
  "sources": {
   "a320fam": {
@@ -86,6 +88,19 @@
     "all other pictures drawn by the makers of this game"
    ],
    "authors": "Ampere K., Innis Cunningham, Fahim Dalvi, S. Hamilton (shape), with edits by Juuso Tapaninen and Toryx; Narendran Muraleedharan, Marsdolphin. fgdata: Ian (Yves) Tolosa"
+  },
+  "bcs": {
+   "label": "A220-100, A220-300",
+   "types": [
+    "bcs1",
+    "bcs3"
+   ],
+   "date": "28 December 2026",
+   "from": [
+    "shape, gear and its movements from github.com/GodBoyBr/CSeries `867b3cc7bb062e1f2634aeb3abb3aea99374f641`, its CS100, with the shading of the landing gear from its picture cs100.png",
+    "all other pictures drawn by the makers of this game"
+   ],
+   "authors": "ACJZA, Joshua Davidson, Jonathan Redpath, D-ECHO, Pakistan-1, Gabriel Hernandez, Wesley Ou"
   },
   "b738": {
    "label": "737-800",

@@ -106,6 +106,7 @@ def paint(spec,t):
         if k in spec.get('types',{}): spec=merge(spec,spec['types'][k])
     a=Aircraft(t); F=a.F; p=Painter(a); P=a.P; body=(a.cls==BODY)|(a.cls==GDOOR); fin=a.cls==FIN; eng=a.cls==ENG; tip=a.cls==TIP; z,y=P[:,2],P[:,1].copy(); y[a.cls==GDOOR]=F['belly']+.02; g=a.k
     p.C[body]=rgb(spec.get('body','#ffffff')); p.C[fin]=rgb(spec.get('fin',spec.get('body','#ffffff'))); p.C[eng]=rgb(spec.get('engine','#ffffff')); p.C[tip]=rgb(spec.get('tip','#ffffff'))
+    if 'nosedoor' in spec: p.C[(a.cls==GDOOR)&(z<F['nose']+.25*F['L'])]=rgb(spec['nosedoor'])
     far=9*max(F['L'],10)
     for e in aslist(spec.get('shapes')): # on the body, the fin or both, one after the other
         on=e.get('on','body'); m={'body':body,'fin':fin,'tail':body|fin,'all':body|fin}[on]; sd=e.get('side'); m=m&(a.side==(1 if sd=='right' else -1)) if sd else m

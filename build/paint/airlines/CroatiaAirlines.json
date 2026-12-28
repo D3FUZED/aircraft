@@ -1,5 +1,5 @@
 {
-  "on": ["a20n"],
+  "on": ["a20n", "bcs3"],
   "body": "#fdfdfd",
   "fin": "#fdfdfd",
   "engine": "#fdfdfd",
@@ -29,5 +29,8 @@
     {"logo": "symbol:croatia-airlines-ctn", "flip": true, "recolor": {"#19386e": "#14266e"}, "face": "out", "at": 0.629, "h": 0.208, "dx": 1.745},
     {"logo": "symbol:croatia-airlines-ctn", "flip": true, "recolor": {"#19386e": "#14266e"}, "face": "in", "at": 0.54, "h": 0.26, "dx": -0.58},
     {"logo": "symbol:croatia-airlines-ctn", "flip": true, "recolor": {"#19386e": "#14266e"}, "face": "in", "at": 0.546, "h": 0.257, "dx": 0.5}
-  ]
+  ],
+  "types": {
+    "bcs": {"titles": [{"logo": "file:CTN-title.svg", "stretch": 1.18, "x": ["L1", 2.17], "v": 0.72, "h": 1.02}, {"logo": "file:CTN-dots.svg", "flip": true, "x": ["L1", -0.72], "v": -0.1, "h": 2.05}], "tipsigns": [{"logo": "symbol:croatia-airlines-ctn", "flip": true, "recolor": {"#19386e": "#14266e"}, "face": "both", "at": 0.6, "h": 0.26, "dx": 0.2}]}
+  }
 }

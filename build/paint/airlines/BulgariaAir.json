@@ -1,5 +1,5 @@
 {
-  "on": ["a20n"],
+  "on": ["a20n", "bcs1", "bcs3"],
   "body": "#fdfdfd",
   "fin": "#fdfdfd",
   "engine": "#fdfdfd",
@@ -18,5 +18,8 @@
   ],
   "tipsigns": [
     {"logo": "file:LZB-tip.svg", "face": "out", "at": 0.5, "h": 1.0, "flip": true}
-  ]
+  ],
+  "types": {
+    "bcs": {"titles": [{"logo": "file:LZB-flag.svg", "x": ["L1", 0.89], "v": 0.63, "h": 0.9, "flip": true}, {"text": "България Еър", "font": "exo-2", "weight": 900, "italic": true, "stretch": 1.14, "color": "#989ca1", "x": ["L1", 2.24], "v": 0.78, "h": 0.94, "side": "left"}, {"logo": "flyt:bulgaria-air-lzb", "part": [0, 0.61, 0.745, 1], "color": "#989ca1", "x": ["L1", 2.24], "v": 0.78, "h": 0.94, "side": "right"}, {"text": "Национален Превозвач", "font": "exo-2", "weight": 600, "italic": true, "color": "#a3a7ab", "x": ["L1", 0.39], "v": -0.52, "h": 0.45, "side": "left"}, {"text": "www.air.bg", "font": "exo-2", "weight": 800, "italic": true, "stretch": 1.1, "color": "#1d1d1f", "x": ["L1", 6.3], "v": -0.54, "h": 0.36, "side": "left"}, {"text": "National Carrier", "font": "exo-2", "weight": 600, "italic": true, "color": "#a3a7ab", "x": ["L1", 3.6], "v": -0.5, "h": 0.45, "side": "right"}, {"text": "www.air.bg", "font": "exo-2", "weight": 800, "italic": true, "stretch": 1.1, "color": "#1d1d1f", "x": ["L1", 0.6], "v": -0.54, "h": 0.36, "side": "right"}]}
+  }
 }

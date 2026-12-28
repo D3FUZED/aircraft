@@ -1,5 +1,5 @@
 {
-  "on": ["a20n", "a21n", "a320"],
+  "on": ["a20n", "a21n", "a320", "bcs1", "bcs3"],
   "body": "#1f6dc7",
   "fin": "#2c7ad3",
   "shapes": [
@@ -18,5 +18,8 @@
   "enginesigns": [
     {"logo": "file:ITY-engine.svg", "x": 1.45, "v": 0.0, "h": 0.95}
   ],
-  "tip": "#fdfdfd"
+  "tip": "#fdfdfd",
+  "types": {
+    "bcs": {"enginesigns": [{"logo": "file:ITY-engine.svg", "x": 1.27, "v": 0, "h": 0.9}]}
+  }
 }

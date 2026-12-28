@@ -1,0 +1,139 @@
+{
+ "bodies": [
+  {
+   "file": "xml/bcs1.ac",
+   "xml": [
+    "xml/bcs1.xml"
+   ]
+  }
+ ],
+ "main": [
+  "a220.png"
+ ],
+ "textures": {
+  "a220.png": null
+ },
+ "cuts": {
+  "L1": {
+   "side": -1,
+   "z": [
+    4.85,
+    5.82
+   ],
+   "y": [
+    3.1,
+    5.05
+   ],
+   "kind": "slide",
+   "r": 0.16,
+   "move": {
+    "out": 0.45,
+    "fwd": 1.05
+   }
+  },
+  "R1": {
+   "side": 1,
+   "z": [
+    4.34,
+    5.32
+   ],
+   "y": [
+    3.1,
+    4.79
+   ],
+   "kind": "slide",
+   "r": 0.16,
+   "move": {
+    "out": 0.45,
+    "fwd": 1.05
+   }
+  },
+  "L2": {
+   "side": -1,
+   "z": [
+    25.73,
+    26.68
+   ],
+   "y": [
+    3.1,
+    4.98
+   ],
+   "kind": "slide",
+   "r": 0.16,
+   "move": {
+    "out": 0.45,
+    "fwd": 1.05
+   }
+  },
+  "R2": {
+   "side": 1,
+   "z": [
+    25.73,
+    26.68
+   ],
+   "y": [
+    3.1,
+    4.8
+   ],
+   "kind": "slide",
+   "r": 0.16,
+   "move": {
+    "out": 0.45,
+    "fwd": 1.05
+   }
+  },
+  "C1": {
+   "side": 1,
+   "z": [
+    6.5,
+    7.78
+   ],
+   "y": [
+    1.81,
+    2.95
+   ],
+   "kind": "cargo",
+   "r": 0.12,
+   "move": {
+    "axis": "z",
+    "angle": 150,
+    "pivot": "top"
+   }
+  },
+  "C2": {
+   "side": 1,
+   "z": [
+    21.13,
+    22.41
+   ],
+   "y": [
+    1.79,
+    2.93
+   ],
+   "kind": "cargo",
+   "r": 0.12,
+   "move": {
+    "axis": "z",
+    "angle": 150,
+    "pivot": "top"
+   }
+  }
+ },
+ "cutfrom": "^fuselageskin$",
+ "real": [
+  34.98,
+  35.08
+ ],
+ "panesFrom": "^CabinPane$",
+ "drop": "^$",
+ "asglass": "^screen$",
+ "keep": "^(screen|screenframe|fuselageskin)$",
+ "rows": 0.6,
+ "showUp": "(?i)door|(wheel|gear)[LR]",
+ "fine": "^(fuselageskin|Circle|mainbay|wings)$",
+ "liveries": {
+  "Default": {
+   "paint": "/work/w4/dev/a220/bcs1_Default.png"
+  }
+ }
+}

@@ -39,7 +39,7 @@ Once: `bash setup.sh` (it needs Python, Node and Playwright with its browser). R
 - **`enginesigns`**: `x` from the front of the cover, `v` above its middle, `h`, all in radii of the engine; `face` `out`, `in` or `both`; `flip`. **`engineshapes`**: `behind`, `before`, `below`, `poly`, same measure. **`tipsigns`**: `side`, `face`, `at` (0 bottom to 1 top), `h` as a share.
 - **`belly`**: what one sees from below, as Emirates has it. `poly` with `[place along the body, metres to the left wing]`, or a sign with `x` its front end, `v` metres to the left wing, `h`. The picture of a model may have only a line for the underside, because it was laid out from the side: then the letters become stripes. `node belly.mjs <type>` gives it room of its own where the picture is empty (say where in `ROOM`, and in `BELOW` of `kit.py`), and `$PY belly.py <type>` copies what every airline has there, so that none looks different. Both once for each model, then `bash setup.sh`. The `a388` has it.
 - **`panes`**: `false` paints the cabin windows over, for a freighter on a passenger model. `b77f`, `b74f` and `b48f` have none, so it does nothing there. **`plates`**: `false` paints over the sign of the engine's maker, for an airline with its own sign there. Only the white `a388` has one (`PLATES` in `kit.py`).
-- **`types`**: what is different on one type or group: `a32x` (a320, a321, a20n, a21n), `b73x`, `b78`, `b77` (b772, b77w, b77f), `b747` (b74f, b48f), `ejet`, `a33x`, `wide` (the 747s and `b77f` too), `cargo` (every freighter: at7f, b75f, b76f, b77f, b74f, b48f). First the groups in this order, then the type itself, which has the last word. A list there replaces the whole list: repeat every other title or sign in it.
+- **`types`**: what is different on one type or group: `a32x` (a320, a321, a20n, a21n), `b73x`, `b78`, `b77` (b772, b77w, b77f), `b747` (b74f, b48f), `ejet`, `a33x`, `wide` (the 747s and `b77f` too), `bcs` (both A220s: bcs1, bcs3), `cargo` (every freighter: at7f, b75f, b76f, b77f, b74f, b48f). First the groups in this order, then the type itself, which has the last word. A list there replaces the whole list: repeat every other title or sign in it.
 - **`given`**: types whose picture came with the model and is better than ours, such as `["b48f"]` for Cargolux. They stay in `on`. `kit.py <Name>` and `kit.py all` leave them out and say so, and `put.ts` refuses to put ours over them. `kit.py <Name> <type>` still paints one into `work/`, to compare. To replace such a picture, take the type out of `given` first.
 - **Drawings**: `game:<CODE>` (the logos of the flight list), `flyt:<file>` (whole logos with the name), `symbol:<file>` (signs only), `file:<file>` in `signs/`. `color` paints all of it in one colour, `recolor` `{"#old":"#new"}` changes one, `part` `[x0,y0,x1,y1]` takes a piece, `erase` `[[x0,y0,x1,y1]]` clears one, `stretch` 1.1 makes it wider.
 - **Fonts**: free ones only, `ls work/fonts`, `amiri` and `cairo` for Arabic. For words that no drawing has, such as "Cargo". Never a font of your own computer, and no `<text>` in an SVG: on the next computer it looks different.
@@ -96,7 +96,6 @@ A longer name goes behind that door, or gets smaller. On `at76` it stands behind
 `b77f`, `b74f` and `b48f` have no cabin windows and only the front door, so a name can be as large as on the real aircraft. Martinair on `b74f` and Emirates on `b77f` are good examples to start from.
 
 - **What flies them:** every cargo flight of a B77L is a `b77f`, of a B742 or B744 a `b74f`, of a B748 a `b48f`. Passengers still see `b772` and `b77w`. An airline that has both needs both: the `b772` with its windows and without the word "Cargo", what belongs to the freighter under `types`. Many older descriptions have `panes: false` and "Cargo" for the whole airline, from when `b772` and `b77w` stood in.
-- **The invented airlines too.** Everybody whose real airline flies one of these needs a paint on it, or the test in `src/client/airlines/` names it.
 - **`0` up the body** is where the windows would be, 1.2 metres above the floor. **`1`** is the top of the body behind the upper deck of a 747. The upper deck goes on to 1.27.
 - **The windows of the upper deck** are 0.9 to 1.7 behind `L1`, at `v` 1.4 in a title. A name that starts in front of 1.9 has to end at 1.2 (`v` plus half of `h`).
 - **`L2` of a 747** is a door that is only painted, near the tail.
@@ -118,13 +117,23 @@ A longer name goes behind that door, or gets smaller. On `at76` it stands behind
 - **A pattern on an upright wing tip:** the drawing is cut to its edges, and its middle lands on the middle of the tip. Work out `dx`, `at` and `h` from the drawing's own edges, and let it go on past the tip. `signs/NCR-tip.svg` and `signs/SIA-tip.svg` show how.
 - **One type only:** `node put.ts <Name> b74f` leaves the pictures on the other types as they are.
 
+## The two A220s
+
+On `bcs1` and `bcs3` the inner and the outer side of each engine and of each wing tip have a place of their own in the picture, so a word there reads right on both sides. The fin, the aerials and what holds the engines are pieces of their own in the model, and `APART` in `geom.py` tells the kit so.
+
+- **One metre in a description is 0.88 m on them,** because their body is narrower than that of an A320. A name that was as wide as four windows in the photo gets the same number as on an `a320`.
+- **Write one `bcs` block for both.** The longer one has more room behind the front door, and nobody of the nine airlines uses it.
+- **`nosedoor`** is the colour of the doors of the nose wheel, for airBaltic's green ones.
+- **Measure the windows first, then paint.** After a new model: `windows.py bcs1 4.28 put`, `windows.py bcs3 4.34 put`, delete `work/cache/bcs*`, paint, and `node put.ts <Name> bcs1 bcs3`. Without the types it wants every type of the airline painted again.
+- **Who flies whose.** Those of Austrian and Air Serbia are airBaltic's own, in airBaltic's paint, so they have no `bcs` in `on`. See `LENT` in `looks.ts`.
+
 ## Rules
 
 - Photos are only for looking at. Nothing of a photo goes into a picture, a file or a drawing, not traced by a program either. Curves are placed by eye, as numbers.
 - The airline's own sign, from a drawing. Never a sign of our own invention. If there is no drawing: draw the sign carefully as an SVG in `signs/<CODE>.svg`, after the photo, as close as you can get.
 - Leave out every file that `THIRD_PARTY_NOTICES.md` of these collections names (`grep <file> work/npm/node_modules/flyt-wingsuit-logo/THIRD_PARTY_NOTICES.md`): those ask for a credit and the same licence.
 - Today's paint, the one most of its aircraft wear, on the type that really flies. No special paints, no old ones, no alliance paints, no stickers, no registration, no names of aircraft. No flags unless they are a large part of the paint.
-- A model that stands in for another type (an A220 on `a20n`, a CRJ on `e175`) wears what the real type wears, placed where it looks right on the model.
+- A model that stands in for another type (a CRJ on `e175`) wears what the real type wears, placed where it looks right on the model.
 
 ## What a good one looks like
 
