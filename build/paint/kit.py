@@ -173,7 +173,7 @@ def paint(spec,t):
 def finish(p,t,spec):
     a=p.a; w,h=W*SS,HT*SS; C=np.zeros((h,w,3),'f4'); K=np.zeros((h,w),'f4'); C[a.ys,a.xs]=p.C; K[a.ys,a.xs]=1; E=np.zeros((h,w),'f4'); e=a.cls==ENG; E[a.ys[e],a.xs[e]]=1
     S=lambda q:q.reshape(HT,SS,W,SS,*q.shape[2:]).mean((1,3)); k=S(K); c=S(C)/np.maximum(k,1e-6)[...,None]; en=S(E)>.5
-    base=np.asarray(Image.open(f'{geom.A}/{geom.WHITE.get(t,t)}/Default.webp').convert('RGB')).astype('f4'); base=noplates(a,base) if spec.get('plates') is False else base; sk=k>.5; lum=base.min(2); wh=np.percentile(lum[sk&(lum>200)],70); f=(base/wh).clip(0,1.02)
+    base=np.asarray(Image.open(f'{geom.A}/{t}/Default.webp').convert('RGB')).astype('f4'); base=noplates(a,base) if spec.get('plates') is False else base; sk=k>.5; lum=base.min(2); wh=np.percentile(lum[sk&(lum>200)],70); f=(base/wh).clip(0,1.02)
     if spec.get('panes') is False and t not in geom.BIG: f=nopanes(a,f,sk)
     k=k.clip(0,1); ring=np.zeros((HT,W),bool); fr=np.zeros(len(a.xs),bool)
     for n in a.F['eng']: fr|=e&(np.abs(a.P[:,0]-n['x'])<n['r']*1.6)&(a.P[:,2]<n['z0']+.2*(n['z1']-n['z0']))
@@ -189,11 +189,12 @@ def noplates(a,base): # many airlines don't have it
         if n['r']<1 or a.t not in PLATES: continue
         x0,v0,x1,v1=PLATES[a.t]; x=(a.P[:,2]-n['z0'])/n['r']; v=(a.P[:,1]-n['y'])/n['r']; m=(a.cls==ENG)&(np.abs(a.P[:,0]-n['x'])<n['r']*1.3)&(x>x0)&(x<x1)&(v>v0)&(v<v1); q[a.ys[m]//SS,a.xs[m]//SS]=True
     base=base.copy(); base[q]=np.median(base[q],0); return base
-GROUPS={'a32x':['a320','a321','a20n','a21n'],'b73x':['b737','b738','b739','b38m','b39m'],'b78':['b788','b789','b78x'],'b77':['b772','b77w','b77f'],'ejet':['e175','e75s','e190','e295'],'a33x':['a332','a333'],'wide':['a332','a333','a359','a388','b763','b76f','b772','b77w','b788','b789','b78x','b77f','b74f','b48f'],'b747':['b74f','b48f'],'cargo':['at7f','b75f','b76f','b77f','b74f','b48f']}
+GROUPS={'a32x':['a320','a321','a20n','a21n'],'b73x':['b737','b738','b739','b38m','b39m'],'b78':['b788','b789','b78x'],'b77':['b772','b77w','b77f'],'ejet':['e175','e190','e295'],'a33x':['a332','a333'],'wide':['a332','a333','a359','a388','b763','b76f','b772','b77w','b788','b789','b78x','b77f','b74f','b48f'],'b747':['b74f','b48f'],'cargo':['at7f','b75f','b76f','b77f','b74f','b48f']}
 def spec_of(n): return json.load(open(f'{H}/{n}.json' if n=='test' else f'{H}/airlines/{n}.json'))
 if __name__=='__main__':
     n=sys.argv[1]
     for n in ([f[:-5] for f in sorted(os.listdir(H+'/airlines')) if f.endswith('.json')] if n=='all' else n.split(',')):
         sp=spec_of(n)
+        if n=='Own': import own; own.make(sys.argv[2:] or sp['on']); continue # it has no colours of its own
         if not sys.argv[2:] and sp.get('given'): print(n,'came with',*sp['given'],'and is not painted there. Name the type to paint it anyway, into work/ only')
         for t in sys.argv[2:] or [t for t in sp['on'] if t not in sp.get('given',[])]: os.makedirs(f'{B}/out/{t}',exist_ok=True); im=paint(sp,t); im.save(f'{B}/out/{t}/{n}.webp',quality=86,method=5); print(t,n,os.path.getsize(f'{B}/out/{t}/{n}.webp')//1024,'KB',flush=True)

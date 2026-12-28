@@ -142,13 +142,24 @@ From 300 metres you would name the airline, and next to the photo nothing is wro
 
 ## The paint for nicknames
 
-`airlines/Own.json` is nobody's: our own white, navy and gold, for the aircraft that carries the nickname of a player (`src/client/nick`). There is one picture for each type, without a name. The game writes the name on it while it runs (`assets/aircraft/names.js`), because nobody can paint them all beforehand. It goes over the triangles of the skin, so it doesn't matter how the pieces lie in the picture.
+`airlines/Own.json` is nobody's: the aircraft that carries the nickname of a player (`src/client/nick`). It is painted while the game runs, because nobody can paint them all beforehand: 26 sets of colours, six paints and 18 tails.
+
+- **`Own.webp` of a type has no colours.** Red is what belongs to the body and the fin, green the engines, blue the tips of the wings. `kit.py Own` makes it (`own.py`), and the metal, the windows and the wings come from `Default.webp`.
+- **The paint** is drawn once as one sees it from the left, in metres (`assets/aircraft/own.js`), and every dot of the skin takes the colour of its place in that drawing. So a new paint works on every type at once, and it doesn't matter how the pieces lie in the picture.
+- **The tails** are shapes in `assets/aircraft/tails.js`, 100 units high, for a fin that leans back like that of a 737. They get the lean and the size of each fin by themselves. They have to fill the fin and run off its edges: small signs in the middle of it looked like icons.
+- **The name** goes on last (`assets/aircraft/names.js`), over the triangles of the skin.
+- **All of it stops every few milliseconds,** so that the game can draw a picture in between. In one go it takes much longer than one picture may take.
 
 **The switch** is `FLIES` in `src/online/nicks.ts`. While it is off, the website has neither these pictures nor the places for the names, and only `npm run dev` shows them. Before it goes on, they have to be in the public source of the aircraft ([docs/new-aircraft.md](../../docs/new-aircraft.md)): `node tools/aircraft-source.ts check` says so.
 
 `"name"` in that file says where the name begins, how high it stands and how long it may be, in metres of an A320, and under `types` what is different on one. `names.py` works that out for every model, writes `assets/aircraft/names.json`, and says where there is no skin below the letters.
 
-**The card on which a buyer chooses** has a picture of each type from the side. When this paint, a place for the name or one of those models changes: `node tools/nicks/sides.ts`.
+**A new tail, paint, set of colours or kind of letters:**
+
+1. A tail in `tails.js`, a paint in `PAINTS` of `own.js`, colours in `SETS` of `src/online/look.ts`, letters with `tools/nicks/letters.py` and their measures in `HANDS` of `names.js`.
+2. Its name in the lists of `src/online/look.ts`, a word for it in `src/client/texts.json` under `nick.look`, and which names lead to it in `src/client/nick/words.ts`. Never take one away or give it another name: somebody may have it.
+3. `npx vitest run src/online/look src/client/nick`. It says when two colours together are those of a real airline, when a name can't be read, or when a list has no word for it.
+4. `node tools/nicks/looks.ts <folder>` draws every tail with paints, letters and colours in turn on every type. Look at all of them, also with `--right`, and at `--sets` for one type. What is fine on a 737 can be wrong elsewhere: on the ATR the name stands so far back that two paints ran through it (`tight` in `names.json`).
 
 **A new model of a passenger aircraft** needs both, or `src/client/nick/nick.test.ts` fails: add it to `on` in `airlines/Own.json`, then `$PY kit.py Own <type>`, `node put.ts Own` and `$PY names.py <type>`. A freighter carries no name.
 
