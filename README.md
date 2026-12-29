@@ -29,6 +29,8 @@ You need Python with numpy and pillow, and Node.js. The settings expect this rep
 
 The same body with other engines or wing tips is made out of a finished aircraft by a script in `build/paint/`: `neo.mjs`, `winglet.mjs` and `a320.mjs`. The engines in its `a320.json` were read out of the free model with `ac.py`, `mk1.py`, `mk3.mjs` and `turn.py` in `build/passenger/dev/a320-engines/`, in this order.
 
+The Il-76 gets the front of its engines, with the vanes that stand still, from `build/paint/intake.mjs`, after the steps above.
+
 The Challenger 650, PC-24, Legacy 600, PC-12, Beech 1900 and Dash 8-100 have a folder each in `build/passenger/dev/`, whose `all.sh` makes everything from the originals to the shape. `build/passenger/dev/small-six/HOW.txt` says what has to be in place before that.
 
 The freighters work the same way with `build/freighters` and need the finished passenger version of their type first.
@@ -120,4 +122,5 @@ All on 25 December 2026, unless a line says otherwise:
 - 28 December 2026, the Challenger 650, PC-24, Legacy 600, PC-12, Beech 1900 and Dash 8-100, each brought to the maker's measures. The skins of the first three are new, laid through the proportions of their sources, and so is the Beech behind its cockpit. Doors, stairs, holds, wheel wells and gear were cut or built new and made to move, engine covers, propellers and windows made after photos that were only looked at, and names and registrations taken off. The Dash 8 got the radars and cameras of the Coast Guard's two. All white pictures are drawn by our scripts, and all have two lighter shapes for further away.
 - 29 December 2026, the Legacy 600, PC-12 and Beech 1900: a few corners show another place of the picture, so that every part can be painted on its own. The shapes are the same.
 - 29 December 2026, the paints of the twelve operators of small aircraft, by `tools/paint` after photos that were only looked at. Three fly one aircraft in its owner's own colours, and Intairline's Beech wears those of Twin Jet, from whom it came. Registrations are left out, and so are flags, stickers and the signs of owners.
+- 29 December 2026, the Il-76: the front of its engines built anew, after the numbers in the engine's handbook: a rounded edge, 26 vanes that stand still, the cone in front of them, and a fan that is 1.455 metres wide. Four grey rooms behind the shells of the reverse thrust, which showed while a door was open, were taken away. The script is `intake.mjs` in `tools/paint`.
 - For this game: only the types and paints above, the list `paint` in `meta.json`, the lamps of the freighters in the same `lights.json`, and in `kit.js` a folder to load from (`setBase`), without the parts for the test page.
