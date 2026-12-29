@@ -1,12 +1,11 @@
 {
-  "on": ["b763"],
+  "on": ["b76f"],
   "body": "#fdfdfd",
   "fin": "#fdfdfd",
   "engine": "#fdfdfd",
   "tip": "#fdfdfd",
-  "panes": false,
   "titles": [
     {"logo": "file:UZU.svg", "x": ["L1", 0.8], "v": 0.12, "h": 2.05, "right": {"x": ["L1", 0.55]}},
-    {"text": "Your cargo space on wings", "font": "quicksand", "weight": 600, "color": "#2f8c94", "x": ["L1", 0.55], "v": -1.36, "h": 0.47, "right": {"x": ["L1", 0.1]}}
+    {"text": "Your cargo space on wings", "font": "quicksand", "weight": 600, "color": "#2f8c94", "x": ["L1", 0.5], "v": -1.36, "h": 0.39, "right": {"x": ["L1", 0.1]}}
   ]
 }

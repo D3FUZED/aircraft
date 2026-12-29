@@ -1,4 +1,4 @@
-// Opens the shape of an aircraft (model.json) so that a tool can move its corners, and packs it again. sister.mjs, neo.mjs and winglet.mjs use it.
+// Opens the shape of an aircraft (model.json) so that a tool can move its corners, and packs it again. sister.mjs, neo.mjs, winglet.mjs and longer.mjs use it.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { MeshoptDecoder as D } from '../../node_modules/meshoptimizer/meshopt_decoder.mjs';
 import { MeshoptEncoder as E } from '../../node_modules/meshoptimizer/meshopt_encoder.js';
@@ -25,8 +25,8 @@ export function packed({ j, views }) {
   const size = Buffer.byteLength(text), head = Buffer.alloc(20), next = Buffer.alloc(8); head.write('glTF'); head.writeUInt32LE(2, 4); head.writeUInt32LE(28 + size + read, 8); head.writeUInt32LE(size, 12); head.write('JSON', 16); next.writeUInt32LE(read); next.write('BIN\0', 4);
   return Buffer.concat([head, Buffer.from(text), next, ...parts]);
 }
-/** The lowest and the highest of a list of corners, as the file wants to know them. */
-export function bounds(a, q) { const every = (c, f, from) => { let m = from; for (let e = c; e < q.length; e += 4) m = f(m, q[e]); return a.normalized ? m / 32767 : m; }; a.min = [0, 1, 2].map((c) => every(c, Math.min, Infinity)); a.max = [0, 1, 2].map((c) => every(c, Math.max, -Infinity)); }
+/** The lowest and the highest of a list of corners, as the file wants to know them: the numbers as they are stored, also where they stand for parts of one. */
+export function bounds(a, q) { const every = (c, f, from) => { let m = from; for (let e = c; e < q.length; e += 4) m = f(m, q[e]); return m; }; a.min = [0, 1, 2].map((c) => every(c, Math.min, Infinity)); a.max = [0, 1, 2].map((c) => every(c, Math.max, -Infinity)); }
 /** Puts a line about this shape into one of the lists that are written by hand, above that of the one it was made of. */
 export function line(text, type, of, own) { const all = text.split('\n').filter((q) => !q.startsWith(`"${type}"`)); all.splice(all.findIndex((q) => q.startsWith(`"${of}"`)), 0, `"${type}": ${JSON.stringify(own)},`); return all.join('\n'); }
 
@@ -82,6 +82,7 @@ export function tips(body, level, all, first, spot, wing = A330) {
   }
 }
 /** Puts everything back into the lists of the file, with only the corners that are still used. `lists` keeps the triangles until `write`. */
+/** Packs a body again. `like` in it says for a corner that is new of which other one it has the rest from, such as the number of its door or leg. */
 export function store({ j, views }, node, body, lists) {
   const { P, N, U, step } = body, p = j.meshes[node.mesh].primitives[0], at = (name) => j.accessors[p.attributes[name]], ix = j.accessors[p.indices], most = body.wide ? 32767 : 127; let { I } = body;
   const number = new Map(), order = []; I = I.map((i) => { if (!number.has(i)) { number.set(i, order.length); order.push(i); } return number.get(i); });
@@ -90,6 +91,7 @@ export function store({ j, views }, node, body, lists) {
   list('POSITION', (l) => { const q = new Int16Array(l * 4); order.forEach((i, e) => { for (let c = 0; c < 3; c++) q[e * 4 + c] = Math.round((P[i][c] - mid[c]) / size * 32767); }); return q; });
   list('NORMAL', (l) => { const q = new (body.wide ? Int16Array : Int8Array)(l * step); order.forEach((i, e) => { for (let c = 0; c < 3; c++) q[e * step + c] = Math.round(N[i][c] * most); }); return q; });
   list('TEXCOORD_0', (l) => { const q = new Uint16Array(l * 2); order.forEach((i, e) => { for (let c = 0; c < 2; c++) q[e * 2 + c] = Math.round(clamp(U[i][c]) * 65535); }); return q; });
+  for (const [name, i] of Object.entries(p.attributes)) if (!['POSITION', 'NORMAL', 'TEXCOORD_0'].includes(name)) { const a = j.accessors[i], bytes = pack(j.bufferViews[a.bufferView]).byteStride, from = views[a.bufferView]; const of = order.map((e) => body.like?.get(e) ?? e); if (of.some((e) => e * bytes >= from.length)) throw new Error(`New corners have no ${name}`); list(name, (l) => { const q = new Uint8Array(l * bytes); of.forEach((e, to) => q.set(from.subarray(e * bytes, (e + 1) * bytes), to * bytes)); return q; }); }
   const wide = lists.get(ix).constructor; if (order.length > 65535 && wide === Uint16Array) throw new Error('Too many corners'); lists.set(ix, wide.from(I));
   return I.length / 3;
 }

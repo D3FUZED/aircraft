@@ -149,7 +149,9 @@ On `bcs1` and `bcs3` the inner and the outer side of each engine and of each win
 
 The A319 wears the pictures of the A320. What is different on its shorter body has a place in a corner that the A320 leaves empty, and `kit.py` paints that corner whenever it paints an `a320`. So there is no `a319` in `on`, and `put.ts` knows only `a320`. Titles, signs and stripes keep their distance to the nose or the tail, as `letters` in `sisters.json` says for the pictures that came with the model.
 
-For another one, such as the 757-300 or the 767-400:
+**A longer or shorter body** is made by `node longer.mjs <type>`, after a block in `longer.json`: where the hull is cut in front of and behind the wing, how many metres go in or come out, and which part of the picture the new piece shows. The 757-300, the 767-400, the A350-1000, the Embraer 195, 190-E2 and 170 and the 767-200 freighter are made like that. After it: `node dump.mjs ../../assets/aircraft work/geo`, delete `work/cache/<type>*`, `$PY names.py <type>` for the nicknames, and look at every airline from both sides. Look at the airlines in `leave` once more when the cuts change: they keep the old shape, because a cut would spoil their paint. After a change of the sister, run it again. Use the way of the A319 above only when the windows of the new one don't fit those of the sister.
+
+For another one like the A319:
 
 1. A block in `sisters.json`: `of`, and `line`, pairs of metres on the longer or shorter one that we have and on the new one. `strips` are the rows of the picture that need a second place, and `down` how many dots further down it lies. Look at the picture first: `$PY side.py --grid` and the white one itself show what is empty.
 2. `node sister.mjs <type>` makes the shape, with its doors, lamps, engines and wings, out of the one in `assets/aircraft/`.

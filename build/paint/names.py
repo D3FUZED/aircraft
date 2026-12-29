@@ -16,5 +16,5 @@ if __name__=='__main__':
     except FileNotFoundError: old={}
     types=sys.argv[1:] or [x for t in OWN['on'] for x in (t,*sister.of(t))]; new={} if not sys.argv[1:] else old
     for t in types: new[t],bad=place(t); print(t,new[t],*bad,flush=True)
-    for t in [*new]: new.update({x:new[t] for x,m in geom.META.items() if m.get('sheet')==t and x not in sister.of(t)}) # an A330neo has its name where the A330 has it
+    for t in [*new]: new.update({x:new[t] for x,m in geom.META.items() if m.get('sheet')==t and x not in sister.of(t) and 'Own' in m['paint']}) # an A330neo has its name where the A330 has it
     open(FILE,'w').write('{ "types": {\n'+',\n'.join(f'{json.dumps(t)}: {json.dumps(new[t])}' for t in sorted(new))+'\n} }\n')

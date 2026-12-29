@@ -21,6 +21,10 @@ def straight(t,P): # some aircraft stand a little nose down: turned back, so tha
     w=WIN.get(t) or WIN.get(SHAPE.get(t)) or {}; k=w.get('k',SLOPE.get(t,0)); P=P.copy(); P[...,1]-=k*P[...,2]; return P
 WY={'il76':4.55,'l410':1.995,'rj85':2.87,'crj9':3.16,'crjx':3.16,'a20n':4.40,'a319':4.38,'a320':4.38,'a321':4.36,'a332':6.18,'a333':6.22,'a359':5.97,'a388':6.25,'at76':2.32,'at7f':2.32,'b752':4.98,'b75f':4.98,'b763':5.15,'b76f':5.15,'b772':6.28,'b788':5.92,'e175':3.62,'e75s':3.62,'e190':3.56,'e295':3.86,'b77f':6.45,'b74f':6.35,'b48f':6.33} # height of the row of cabin windows, found with winrow.py, where windows.json has none. The big freighters have none: it is where the passenger aircraft has them, 1.2 m above the floor of the main deck
 SLOPE={'crj9':0.0195,'crjx':0.0165,'a332':0.0255,'a333':0.024,'b772':0.009,'b788':0.0045,'b77f':0.0145,'bcs1':0.0125,'bcs3':0.0125}
+for t,m in META.items(): # a longer or shorter shape has its windows and its body where the one has whose pictures it wears
+    if 'sheet' in m:
+        for D in (WY,SLOPE,RAD): D.update({t:D[m['sheet']]} if m['sheet'] in D and t not in D else {})
+        if m['sheet'] in TIPS: TIPS.add(t)
 def across(B,zz): # where the pieces B cross the plane at zz
     pts=[]
     for i,j in ((0,1),(1,2),(2,0)):

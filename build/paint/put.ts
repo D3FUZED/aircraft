@@ -5,7 +5,7 @@ import { copyFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
 
 const at = (f: string): URL => new URL(f, import.meta.url), json = <T>(f: string): T => JSON.parse(readFileSync(at(f), 'utf8')) as T, [name, ...types] = process.argv.slice(2);
 if (!name || !existsSync(at(`airlines/${name}.json`))) throw new Error(`There is no airlines/${name}.json`);
-const list = '../../assets/aircraft/meta.json', meta = json<Record<string, { paint: string[]; sheet?: string }>>(list), { on: all, given = [] } = json<{ on: string[]; given?: string[] }>(`airlines/${name}.json`);
+const list = '../../assets/aircraft/meta.json', meta = json<Record<string, { paint: string[]; sheet?: string }>>(list), cuts = json<Record<string, { leave?: string[] }>>('longer.json'), { on: all, given = [] } = json<{ on: string[]; given?: string[] }>(`airlines/${name}.json`);
 // Some pictures came with their model and are finer than what the kit paints. They stay.
 const on = types.length ? types : all.filter((t) => !given.includes(t)), kept = types.filter((t) => given.includes(t));
 if (kept.length) throw new Error(`The picture of ${name} on ${kept.join(', ')} came with the model. To replace it, take that type out of "given" in airlines/${name}.json first`);
@@ -15,8 +15,8 @@ for (const t of on) {
   if (!model) throw new Error(`The game has no model ${t}`);
   if (!existsSync(at(picture))) throw new Error(`${picture} isn't painted yet`);
   copyFileSync(at(picture), at(`../../assets/aircraft/${t}/${name}.webp`)); model.paint = [...new Set([...model.paint, name])].sort();
-  // Whoever wears the pictures of this one has the new one too.
-  for (const m of Object.values(meta)) if (m.sheet === t) m.paint = model.paint;
+  // Whoever wears the pictures of this one has the new one too, unless a cut would spoil it (longer.json). Look at a new one on those as well.
+  for (const [id, m] of Object.entries(meta)) if (m.sheet === t) { m.paint = model.paint.filter((p) => !cuts[id]?.leave?.includes(p)); if (cuts[id]) console.log(`Look at ${name} on ${id} too`); }
 }
 writeFileSync(at(list), JSON.stringify(meta)); console.log(`${name} is on ${on.join(', ')}`);
 // An invented airline is worn by whoever `invented.json` names for it.

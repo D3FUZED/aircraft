@@ -1,0 +1,79 @@
+{
+  "about": "Shapes made out of a longer or shorter one of the same family by longer.mjs. Metres are counted from the middle of the other one towards its tail, dots as in its picture. strips: where the sides of the body lie in the picture (dot = k * metres + u). cuts: the first in front of the wing, the second behind it, long is how much goes in there (less than 0: comes out). bands: rows on a strip (on is its number) that are cut elsewhere, or that show another part of the picture: [how long, from, to]. round: where the body isn't at its full width at one of the cuts, the piece in between takes the form of the body beside it; up to this height the rows stay level, above it they reach to the roof. squeeze: from one place on, what lay at the second comes to the third. leave: paints that a cut would spoil, their aircraft keep the other shape.",
+  "b753": {
+    "of": "b752", "name": "Boeing 757-300",
+    "notice": "Made longer for the game out of our 757-200 on 29 December 2026: 4.06 m more in front of the wing, 3.05 m more behind it, and a small door behind the wing.",
+    "wide": 2.2, "tail": 12,
+    "strips": [{ "k": 43.56, "u": 1035.07, "rows": [0, 372] }, { "k": 43.56, "u": 1035.07, "rows": [355, 745] }],
+    "cuts": [
+      { "at": -8.43, "long": 4.06, "bands": [{ "on": 0, "rows": [128, 174], "show": [[4.06, -0.025, 4.17]] }, { "on": 1, "rows": [496, 544], "show": [[4.06, -0.035, 4.155]] }] },
+      { "at": 6.7, "long": 3.05, "bands": [{ "on": 0, "rows": [70, 188], "show": [[2.1, 5.16, 7.185], [0.95, -3.275, -2.61]] }, { "on": 0, "rows": [188, 244], "show": [[2.1, 5.16, 7.185], [0.95, -10.29, -9.09]] }, { "on": 1, "rows": [440, 556], "show": [[2.1, 5.16, 7.185], [0.95, -3.275, -2.61]] }, { "on": 1, "rows": [556, 616], "show": [[2.1, 5.16, 7.185], [0.95, -10.29, -9.09]] }] }],
+    "leave": ["Own", "Icelandair", "Lingonberry", "UnitedStates"]
+  },
+  "a35k": {
+    "of": "a359", "name": "Airbus A350-1000",
+    "notice": "Made longer for the game out of our A350-900 on 29 December 2026: 4.44 m more between the front hold and the second door, 2.53 m more between the third door and the rear hold, and a third pair of wheels on each main leg.",
+    "wide": 3.2, "tail": 20, "wing": -0.62, "fairing": [4, 8],
+    "bogie": { "legs": ["left.strut.low.001", "right.strut.low.001"], "struts": ["left.strut.low.2", "right.strut.low.2"], "x": 5.3975, "y": -0.365, "axles": [-1.18, 0.89], "apart": 1.4, "wheel": 0.907, "close": 0.852, "down": 0.065 },
+    "strips": [{ "k": 32.155, "u": 1216.28, "rows": [418, 622] }, { "k": -32.156, "u": -0.31, "rows": [622, 824] }, { "k": 32.56, "u": 442.37, "rows": [0, 209] }, { "k": -32.555, "u": 1455.59, "rows": [209, 418] }],
+    "cuts": [
+      { "at": -19.3, "long": 4.44, "round": 6.5, "bands": [{ "on": 0, "rows": [484, 514], "at": -25.07, "show": [[4.44, -10.63, -6.08]] }, { "on": 0, "rows": [400, 557], "at": -25.8 }, { "on": 1, "rows": [688, 717], "at": -25.07, "show": [[4.44, -10.63, -6.08]] }, { "on": 1, "rows": [610, 737], "at": -25.8 }] },
+      { "at": 9.6, "long": 2.53, "bands": [{ "on": 2, "rows": [70, 98], "at": 5.5, "show": [[2.53, 8.35, 11.01]] }, { "on": 2, "rows": [-9, 118], "at": 5.5 }, { "on": 3, "rows": [279, 307], "at": 5.5, "show": [[2.53, 8.35, 11.01]] }, { "on": 3, "rows": [200, 327], "at": 5.5 }] }],
+    "leave": ["Own", "Corendon", "Finnair", "German", "ThaiAirways", "Turkish"]
+  },
+  "b764": {
+    "of": "b763", "name": "Boeing 767-400",
+    "notice": "Made for the game out of our 767-300 on 29 December 2026: 3.36 m longer in front of the wing and 3.07 m behind it, with a door more in front of the wing and a small one behind it, without the exits over the wing, and with its flat, swept back wing tips.",
+    "wide": 2.55, "tail": 14,
+    "strips": [{ "k": 37.172, "u": 1023, "rows": [218, 415] }, { "k": -37.172, "u": 1023, "rows": [632, 828] }],
+    "patches": [{ "on": 0, "rows": [276, 345], "z": [-6.03, -2.27], "show": [0.545, 4.465] }, { "on": 1, "rows": [690, 759], "z": [-6.15, -2.395], "show": [0.415, 4.335] }],
+    "cuts": [
+      { "at": -10.5, "parts": -8.85, "long": 3.36, "bands": [{ "on": 0, "rows": [150, 276], "at": -8.3 }, { "on": 1, "rows": [560, 690], "at": -8.3 }, { "on": 0, "rows": [276, 345], "at": -8.85, "show": [[1.52, -22.47, -20.92], [0.16, -20.95, -20.92], [1.68, 0.545, 2.235]] }, { "on": 1, "rows": [690, 759], "at": -8.85, "show": [[1.52, -22.47, -20.92], [0.16, -20.95, -20.92], [1.68, 0.415, 2.105]] }] },
+      { "at": 5, "parts": 3.915, "long": 3.07, "bands": [{ "on": 0, "rows": [276, 345], "at": 3.915, "show": [[0.3, -20.95, -20.92], [0.95, -22.47, -20.92], [1.82, 7.25, 8.95]] }, { "on": 0, "rows": [150, 276], "at": 3.915 }, { "on": 1, "rows": [690, 759], "at": 3.785, "show": [[0.3, -20.95, -20.92], [0.95, -22.47, -20.92], [1.82, 7.13, 8.825]] }, { "on": 1, "rows": [560, 690], "at": 3.915 }] }],
+    "tip": {
+      "stations": [[23.4, 5.211, 7.618, 5.612], [23.8, 5.5, 7.78, 5.652], [24.2, 5.98, 7.97, 5.692], [24.7, 6.72, 8.25, 5.742], [25.2, 7.5, 8.56, 5.792], [25.6, 8.14, 8.84, 5.832], [25.85, 8.58, 9.03, 5.857], [25.96, 8.86, 9.12, 5.868]],
+      "spot": [249.5, 975], "lamps": { "nav": [24.2, 5.692, 5.96], "strobe": [24.7, 5.742, 6.7] },
+      "wing": { "top": [[0, 0], [0.007, 0.015], [0.028, 0.029], [0.06, 0.041], [0.12, 0.051], [0.2, 0.054], [0.48, 0.047], [0.7, 0.039], [0.87, 0.027], [1, 0]], "under": [[0.006, -0.014], [0.05, -0.037], [0.2, -0.054], [0.48, -0.047], [0.87, -0.026]], "tilt": 0, "lean": 0.1 }
+    },
+    "leave": ["Own", "Brontide", "CentrumAir", "UzbekistanAirways"]
+  },
+  "e195": {
+    "of": "e190", "name": "Embraer 195",
+    "notice": "Made longer for the game out of our Embraer 190 on 29 December 2026: 0.81 m more behind the front door, 1.6 m more behind the wing.",
+    "wide": 1.75, "tail": 10,
+    "strips": [{ "k": 44.568, "u": 800.99, "rows": [284, 488] }, { "k": -44.55, "u": 776.3, "rows": [770, 972] }],
+    "cuts": [
+      { "at": -11.93, "long": 0.81, "bands": [{ "on": 0, "rows": [325, 362], "at": -11.82, "show": [[0.81, 4.575, 5.385]] }, { "on": 1, "rows": [811, 848], "at": -11.87, "show": [[0.81, 4.565, 5.375]] }] },
+      { "at": 4.2, "long": 1.6, "bands": [{ "on": 0, "rows": [325, 362], "at": 3.225, "show": [[0.8, 2.47, 3.27], [0.8, 3.18, 3.98]] }, { "on": 0, "rows": [280, 362], "at": 3.225 }, { "on": 1, "rows": [811, 848], "at": 3.26, "show": [[0.8, 2.51, 3.31], [0.8, 3.21, 4.01]] }, { "on": 1, "rows": [760, 848], "at": 3.26 }] }],
+    "leave": ["Own", "AirFranceHop"]
+  },
+  "e290": {
+    "of": "e295", "name": "Embraer 190-E2",
+    "notice": "Made shorter for the game out of our Embraer 195-E2 on 29 December 2026: 2.93 m less in front of the wing, 2.33 m less behind it, and shorter wings.",
+    "wide": 1.75, "tail": 12, "narrow": { "from": 6.5, "by": 0.9363 },
+    "strips": [{ "k": 34.413, "u": 717.8, "rows": [543, 688] }, { "k": -34.5, "u": 700.1, "rows": [854, 997] }],
+    "cuts": [
+      { "at": -5.53, "parts": -11.9, "long": -2.93 },
+      { "at": 3.885, "long": -2.33, "bands": [{ "on": 1, "rows": [840, 1010], "at": 3.905 }] }],
+    "leave": ["Own", "KLM", "LOT"]
+  },
+  "e170": {
+    "of": "e75s", "name": "Embraer 170",
+    "notice": "Made shorter for the game out of our Embraer 175 with the short wing tips on 29 December 2026: 0.8 m less in front of the wing, 0.98 m less behind it.",
+    "wide": 1.75, "tail": 8, "squeeze": [[-5, -7.25, -6.94], [1, 3.21, 2.91]],
+    "strips": [{ "k": 50.311, "u": 775.81, "rows": [255, 506] }, { "k": -49.487, "u": 746.83, "rows": [755, 990] }],
+    "cuts": [
+      { "at": -3.7, "long": -0.8, "parts": -7.4, "bands": [{ "on": 0, "rows": [200, 384], "at": -8.31, "glow": true }, { "on": 1, "rows": [700, 868], "at": -8.29, "glow": true }] },
+      { "at": 2.9, "long": -0.98, "bands": [{ "on": 0, "rows": [200, 384], "at": 3.05, "glow": true }, { "on": 1, "rows": [700, 868], "at": 3.05, "glow": true }] }]
+  },
+  "b762f": {
+    "of": "b76f", "name": "Boeing 767-200 freighter",
+    "notice": "Made shorter for the game out of our 767-300 freighter on 29 December 2026: 3.1 m less in front of the wing, 3.33 m less behind it.",
+    "wide": 2.55, "tail": 14,
+    "strips": [{ "k": 37.172, "u": 1023, "rows": [200, 415] }, { "k": -37.172, "u": 1023, "rows": [615, 828] }],
+    "cuts": [
+      { "at": -13.4, "long": -3.1, "bands": [{ "on": 0, "rows": [150, 352], "at": -3.2 }, { "on": 1, "rows": [560, 766], "at": -3.2 }] },
+      { "at": 5.1, "long": -3.33 }],
+    "leave": ["Binafsha", "FedEx", "GeoSky", "Hollyhock", "Packhorse", "Stevedore", "UPS", "UzbekistanAirways", "Yulduz"]
+  }
+}
