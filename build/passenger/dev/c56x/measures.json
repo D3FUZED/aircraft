@@ -1,0 +1,768 @@
+{
+  "type": {
+    "icao": "C56X",
+    "name": "Cessna 560XL Citation Excel / XLS / XLS+",
+    "shape_to_build": "the XLS with the short blunt nose. The XLS+ (other operators) has a longer, pointed nose: see xls_plus. Everything behind x 1.0 is the same"
+  },
+  "axes": "x metres behind the nose tip of the XLS, y metres to the left of the middle, z metres above the ground, on its wheels at normal weight. Degrees for angles. All y are for the left side unless said otherwise; the right side is the mirror image. For the XLS+ add 0.20 to every x behind 1.0.",
+  "stance": {
+    "body_nose_down_degrees": {"value": 0.4, "source": "drawing", "note": "the roof rises 0.035 m from x 5 to x 9"}
+  },
+  "overall": {
+    "length": {"value": 15.8, "source": "maker", "note": "XLS and Excel. XLS+ 16.00 in the brochure, 16.07 in the European type certificate. Photos of XLS aircraft put the nose 0.13 to 0.17 behind that of the XLS+; the published 0.20 is used here"},
+    "span": {"value": 17.17, "source": "maker", "note": "over the lamps in the tips; 16.97 without them"},
+    "height": {"value": 5.23, "source": "maker", "note": "top of the red lamp; the fin itself ends at 5.165. Aircraft in photos stand 5 to 7 cm lower on their legs than this picture of the maker"},
+    "tail_span": {"value": 6.55, "source": "maker"},
+    "wheelbase": {"value": 6.68, "source": "maker"},
+    "track": {"value": 4.55, "source": "maker"},
+    "main_wheel": {
+      "diameter": {"value": 0.597, "source": "guess", "note": "tyre 23.5 x 8.0 R12 would be 0.597; no paper of ours names the size (the certificate leaves it out). The maker side view gives 0.583, which fits a tyre under load"},
+      "width": {"value": 0.203, "source": "guess", "note": "from the same tyre size"},
+      "wheels_per_leg": {"value": 1, "source": "maker"},
+      "loaded_centre_height": {"value": 0.268, "source": "drawing"}
+    },
+    "nose_wheel": {
+      "diameter": {"value": 0.457, "source": "guess", "note": "tyre 18 x 4.4 would be 0.457; no paper of ours names the size, the maker only says that it has a ridge on each side against spray. The side view gives 0.451"},
+      "width": {"value": 0.112, "source": "guess", "note": "from the same tyre size"},
+      "wheels_per_leg": {"value": 1, "source": "maker"},
+      "loaded_centre_height": {"value": 0.19, "source": "drawing"}
+    },
+    "body_width": {"value": 1.896, "source": "maker", "note": "from the maker's cross-section, scaled by the 1.73 m of headroom"},
+    "body_height": {"value": 1.9, "source": "drawing", "note": "round; without the belly fairing"},
+    "cabin_inside_width": {"value": 1.68, "source": "maker"},
+    "cabin_inside_height": {"value": 1.73, "source": "maker"},
+    "door_sill": {"value": 1.07, "source": "photo", "note": "step edge of the open door; the outer seal ends at 1.04"},
+    "wing_area": {"value": 34.35, "source": "maker"},
+    "fin_height": {"value": 2.74, "source": "maker"},
+    "highest_take_off_weight_kg": {"value": 9163, "source": "maker"}
+  },
+  "body": {
+    "stations": {"columns": ["x", "z_top", "z_bottom_with_fairing", "z_bottom_body_only", "half_width", "source_top", "source_bottom_with_fairing", "source_bottom_body_only", "source_half_width"], "source": "drawing", "note": "nose of the XLS from photos of CS-DXV and CS-DXD, which agree within 1 cm; the rest from the maker's side view, checked in photos (within 2 cm). Behind x 10 the top is under the dorsal fin: use it only to loft the body. Half width from x 9.3 to 11.8: from the line where the pylon meets the body in the view from above, plus or minus 3 cm", "rows": [
+      [0.0, 1.24, 1.24, 1.24, 0.0, "photo", "photo", "photo", "guess"],
+      [0.016, 1.33, 1.155, 1.155, 0.085, "photo", "photo", "photo", "guess"],
+      [0.046, 1.403, 1.088, 1.088, 0.16, "photo", "photo", "photo", "guess"],
+      [0.117, 1.47, 1.031, 1.031, 0.235, "photo", "photo", "photo", "guess"],
+      [0.214, 1.522, 0.977, 0.977, 0.295, "photo", "photo", "photo", "guess"],
+      [0.32, 1.563, 0.957, 0.957, 0.342, "photo", "photo", "photo", "guess"],
+      [0.417, 1.602, 0.955, 0.955, 0.382, "photo", "photo", "photo", "drawing"],
+      [0.544, 1.655, 0.952, 0.952, 0.429, "photo", "photo", "photo", "drawing"],
+      [0.709, 1.713, 0.945, 0.945, 0.486, "photo", "photo", "photo", "drawing"],
+      [0.854, 1.767, 0.937, 0.937, 0.534, "photo", "photo", "photo", "drawing"],
+      [1.0, 1.833, 0.928, 0.928, 0.577, "drawing", "drawing", "drawing", "drawing"],
+      [1.2, 1.898, 0.915, 0.915, 0.631, "drawing", "drawing", "drawing", "drawing"],
+      [1.4, 1.955, 0.906, 0.906, 0.683, "drawing", "drawing", "drawing", "drawing"],
+      [1.55, 2.01, 0.9, 0.9, 0.722, "drawing", "drawing", "drawing", "drawing"],
+      [1.67, 2.08, 0.896, 0.896, 0.747, "drawing", "drawing", "drawing", "drawing"],
+      [1.8, 2.15, 0.893, 0.893, 0.772, "drawing", "drawing", "drawing", "drawing"],
+      [1.9, 2.205, 0.892, 0.892, 0.788, "drawing", "drawing", "drawing", "drawing"],
+      [2.0, 2.27, 0.891, 0.891, 0.804, "drawing", "drawing", "drawing", "drawing"],
+      [2.1, 2.335, 0.89, 0.89, 0.821, "drawing", "drawing", "drawing", "drawing"],
+      [2.2, 2.4, 0.89, 0.89, 0.837, "drawing", "drawing", "drawing", "drawing"],
+      [2.3, 2.455, 0.89, 0.89, 0.853, "drawing", "drawing", "drawing", "drawing"],
+      [2.4, 2.518, 0.891, 0.891, 0.862, "drawing", "drawing", "drawing", "drawing"],
+      [2.5, 2.565, 0.892, 0.892, 0.872, "drawing", "drawing", "drawing", "drawing"],
+      [2.6, 2.595, 0.893, 0.893, 0.881, "drawing", "drawing", "drawing", "drawing"],
+      [2.7, 2.622, 0.895, 0.895, 0.891, "drawing", "drawing", "drawing", "drawing"],
+      [2.8, 2.648, 0.897, 0.897, 0.9, "drawing", "drawing", "drawing", "drawing"],
+      [3.0, 2.685, 0.887, 0.887, 0.912, "drawing", "drawing", "drawing", "drawing"],
+      [3.2, 2.712, 0.877, 0.877, 0.924, "drawing", "drawing", "drawing", "drawing"],
+      [3.4, 2.738, 0.866, 0.866, 0.936, "drawing", "drawing", "drawing", "drawing"],
+      [3.6, 2.752, 0.855, 0.855, 0.94, "drawing", "drawing", "drawing", "drawing"],
+      [3.8, 2.759, 0.845, 0.859, 0.944, "drawing", "drawing", "guess", "drawing"],
+      [4.3, 2.767, 0.822, 0.867, 0.948, "drawing", "drawing", "guess", "drawing"],
+      [4.8, 2.774, 0.79, 0.874, 0.948, "drawing", "drawing", "guess", "drawing"],
+      [5.3, 2.777, 0.772, 0.877, 0.948, "drawing", "drawing", "guess", "drawing"],
+      [5.8, 2.781, 0.75, 0.881, 0.948, "drawing", "drawing", "guess", "drawing"],
+      [6.3, 2.786, 0.723, 0.886, 0.948, "drawing", "drawing", "guess", "drawing"],
+      [6.8, 2.791, 0.697, 0.891, 0.948, "drawing", "drawing", "guess", "drawing"],
+      [7.3, 2.795, 0.685, 0.895, 0.948, "drawing", "drawing", "guess", "drawing"],
+      [7.8, 2.8, 0.68, 0.9, 0.948, "drawing", "drawing", "guess", "drawing"],
+      [8.3, 2.803, 0.68, 0.903, 0.948, "drawing", "drawing", "guess", "drawing"],
+      [8.8, 2.808, 0.69, 0.908, 0.948, "drawing", "drawing", "guess", "drawing"],
+      [9.3, 2.812, 0.713, 0.935, 0.9, "drawing", "drawing", "guess", "drawing"],
+      [9.8, 2.812, 0.773, 0.963, 0.862, "drawing", "drawing", "guess", "drawing"],
+      [10.3, 2.805, 0.847, 0.99, 0.82, "guess", "drawing", "guess", "drawing"],
+      [10.8, 2.79, 0.927, 1.01, 0.777, "guess", "drawing", "guess", "drawing"],
+      [11.3, 2.77, 1.023, 1.04, 0.705, "guess", "drawing", "guess", "drawing"],
+      [11.8, 2.74, 1.172, 1.172, 0.59, "guess", "drawing", "drawing", "drawing"],
+      [12.3, 2.705, 1.302, 1.302, 0.498, "guess", "drawing", "drawing", "drawing"],
+      [12.8, 2.66, 1.447, 1.447, 0.41, "guess", "drawing", "drawing", "drawing"],
+      [13.3, 2.61, 1.635, 1.635, 0.332, "guess", "drawing", "drawing", "guess"],
+      [13.8, 2.56, 1.815, 1.815, 0.25, "guess", "drawing", "drawing", "guess"],
+      [14.05, 2.525, 1.853, 1.853, 0.215, "guess", "drawing", "drawing", "guess"],
+      [14.3, 2.49, 1.944, 1.944, 0.18, "guess", "drawing", "drawing", "guess"],
+      [14.55, 2.446, 2.06, 2.06, 0.14, "guess", "drawing", "drawing", "guess"],
+      [14.8, 2.408, 2.148, 2.148, 0.1, "guess", "drawing", "drawing", "guess"],
+      [15.0, 2.385, 2.24, 2.24, 0.06, "guess", "drawing", "drawing", "guess"],
+      [15.09, 2.36, 2.3, 2.3, 0.011, "guess", "drawing", "drawing", "guess"],
+      [15.11, 2.34, 2.34, 2.34, 0.0, "guess", "drawing", "drawing", "guess"]
+    ]},
+    "sections": {"columns": ["x", "z_top", "z_bottom_body", "half_width", "z_widest", "power_above_widest", "power_below_widest", "form", "source"], "source": "see last column", "note": "superellipse |y/a|^n + |z/b|^n = 1 above and below the widest height; 2 is a plain circle or oval", "rows": [
+      [0.126, 1.475, 1.025, 0.241, 1.25, 2, 2, "round", "guess"],
+      [0.515, 1.643, 0.953, 0.418, 1.277, 2.05, 2.1, "nearly round", "guess"],
+      [1.0, 1.833, 0.928, 0.577, 1.335, 2.05, 2.2, "round top, a little fuller below", "guess"],
+      [1.8, 2.15, 0.893, 0.772, 1.471, 2.05, 2.3, "round top, a little fuller below", "guess"],
+      [2.4, 2.518, 0.891, 0.862, 1.672, 2.0, 2.2, "glass sits in the upper half; side panes lean in 25 degrees", "drawing"],
+      [3.2, 2.712, 0.877, 0.924, 1.795, 2, 2.05, "round", "drawing"],
+      [4.0, 2.762, 0.862, 0.948, 1.812, 2, 2, "round, radius 0.948", "drawing"],
+      [5.8, 2.781, 0.881, 0.948, 1.831, 2, 2, "round, radius 0.948, plus belly fairing", "drawing"],
+      [8.8, 2.808, 0.908, 0.948, 1.858, 2, 2, "round, radius 0.948, plus belly fairing", "drawing"],
+      [10.3, 2.805, 0.99, 0.82, 1.934, 2, 1.95, "round top, narrower below, plus end of the belly fairing", "guess"],
+      [11.8, 2.74, 1.172, 0.59, 2.034, 2, 1.9, "oval, taller than wide", "guess"],
+      [12.8, 2.66, 1.447, 0.41, 2.151, 2, 1.8, "upright oval", "guess"],
+      [13.8, 2.56, 1.815, 0.25, 2.225, 2, 1.8, "upright oval, flat sides under the fin", "guess"],
+      [14.8, 2.408, 2.148, 0.1, 2.278, 2, 2, "small upright oval", "guess"]
+    ]},
+    "radome_joint": {
+      "value": {
+        "x_top": 0.5,
+        "x_bottom": 0.42
+      },
+      "source": "photo",
+      "note": "a fine ring; the white radome is a slightly different white on many aircraft"
+    },
+    "xls_plus": {
+      "note": {"value": "longer and more pointed; x here is behind the tip of the XLS+ nose. From x 1.2 on it equals the XLS shifted by 0.20", "source": "drawing"},
+      "stations": {"columns": ["x", "z_top", "z_bottom", "half_width"], "source": "drawing", "rows": [
+        [0, 1.216, 1.216, 0.0],
+        [0.03, 1.325, 1.123, 0.086],
+        [0.06, 1.355, 1.1, 0.12],
+        [0.1, 1.385, 1.075, 0.154],
+        [0.15, 1.416, 1.055, 0.187],
+        [0.2, 1.445, 1.04, 0.213],
+        [0.25, 1.465, 1.03, 0.235],
+        [0.3, 1.488, 1.02, 0.258],
+        [0.4, 1.535, 1.005, 0.301],
+        [0.5, 1.577, 0.995, 0.342],
+        [0.6, 1.62, 0.985, 0.382],
+        [0.8, 1.698, 0.963, 0.453],
+        [1.0, 1.769, 0.943, 0.519],
+        [1.2, 1.833, 0.928, 0.577]
+      ]}
+    },
+    "belly_fairing": {
+      "side": {"columns": ["x", "z_bottom", "z_upper_edge", "half_width"], "source": "photo", "note": "bottom from the drawing, upper edge from photos of both sides. half_width is y at the upper edge: there the fairing stands only 2 to 7 cm off the round body, and below that edge it turns inward, it does not bulge. From x 4.4 to 7.2 the outline in the maker front view is the greatest it can be; behind x 9 by eye. It starts as a soft swelling right behind the nose wheel bay, runs under the door and hides the wing box; it ends in a point under the pods", "rows": [
+        [2.9, 0.893, 0.95, 0.35],
+        [3.5, 0.86, 1.1, 0.62],
+        [4.0, 0.835, 1.2, 0.74],
+        [4.45, 0.812, 1.28, 0.8],
+        [5.1, 0.78, 1.39, 0.86],
+        [6.0, 0.74, 1.45, 0.9],
+        [6.9, 0.695, 1.47, 0.94],
+        [7.8, 0.68, 1.47, 0.945],
+        [8.8, 0.69, 1.45, 0.92],
+        [9.4, 0.725, 1.44, 0.86],
+        [10.3, 0.847, 1.44, 0.73],
+        [10.7, 0.91, 1.22, 0.52],
+        [11.2, 1.005, 1.04, 0.3]
+      ]},
+      "landing_lamps": {"value": "two round flat lamps under clear glass in its front underside", "source": "photo"},
+      "section_at_the_wing": {"columns": ["place", "y", "z", "source"], "source": "see last column", "note": "the section at x 7.2 to 7.4, from the outline in the maker front view: a smooth tub whose sides lean inward towards the bottom. The wing comes out of it without a wide fillet", "rows": [
+        ["leaves the round body", 0.94, 1.47, "photo"],
+        ["side", 0.92, 1.36, "drawing"],
+        ["side", 0.87, 1.22, "drawing"],
+        ["meets the upper skin of the wing", 0.845, 1.13, "drawing"],
+        ["meets the underside of the wing", 0.755, 0.85, "drawing"],
+        ["belly", 0.62, 0.784, "drawing"],
+        ["belly", 0.42, 0.703, "drawing"],
+        ["keel", 0, 0.683, "drawing"]
+      ]}
+    },
+    "tail_cone": {
+      "end": {"value": [15.11, 0, 2.34], "source": "drawing"},
+      "stinger": {"value": [15.27, 0, 2.32], "source": "photo", "note": "thin short point with the white tail lamp just under the rudder"},
+      "form": {"value": "body ends as a slim cone right under the rudder; the rudder stands back 0.7 m further at its top", "source": "drawing"}
+    },
+    "auxiliary_power_exhaust": {
+      "side": {"value": "right only", "source": "maker"},
+      "x_front": {"value": 12.62, "source": "drawing"},
+      "x_back": {"value": 13.27, "source": "drawing"},
+      "y": {"value": -0.31, "source": "drawing"},
+      "z": {"value": 2.41, "source": "photo"},
+      "height": {"value": 0.2, "source": "photo"},
+      "form": {"value": "polished long oval plate with two black openings: a round one in front (x 12.81) and a smaller one at the back end", "source": "photo"}
+    },
+    "louvre": {
+      "value": {
+        "side": "right",
+        "x_front": 12.22,
+        "x_back": 12.58,
+        "z": 1.9,
+        "height": 0.085,
+        "slots": 7
+      },
+      "source": "photo",
+      "note": "row of seven black upright slots under the exhaust"
+    }
+  },
+  "wing": {
+    "sweep_leading_edge": {"value": [22.5, 4.7], "source": "drawing", "note": "root to kink: 22.5 inside, then about 4.7"},
+    "dihedral": {"value": 4.0, "source": "maker", "note": "front edge measured 3.3 on the ground"},
+    "bend_in_flight": {"value": "add about 0.12 * ((y-1)/7.5)^2 m to z", "source": "guess"},
+    "points": {"columns": ["place", "y", "x_front", "z_front", "x_back", "z_back", "chord", "thickness_share", "incidence_degrees"], "source": "drawing", "note": "z of both edges plus or minus 3 cm; thickness from the front view (0.30 m at y 2.2, 0.20 m at y 4.8, 0.10 m at the tip)", "rows": [
+      ["body side (hidden, line carried on)", 0.8, 6.16, 0.995, 9.56, 0.785, 3.4, 0.125, 3.534],
+      ["root, at the fairing", 0.92, 6.22, 1.0, 9.51, 0.8, 3.29, 0.125, 3.479],
+      ["middle of the root part", 1.79, 6.585, 1.02, 9.31, 0.89, 2.725, 0.122, 2.731],
+      ["kink of the front edge", 2.6, 6.94, 1.046, 9.19, 0.96, 2.25, 0.12, 2.189],
+      ["gap between the flaps", 3.02, 6.975, 1.065, 9.135, 1.01, 2.16, 0.12, 1.459],
+      ["end of outer flap, start of aileron", 4.72, 7.114, 1.185, 8.89, 1.185, 1.776, 0.112, 0.0],
+      ["fence", 4.79, 7.12, 1.19, 8.88, 1.19, 1.76, 0.112, 0.0],
+      ["mid aileron", 6.0, 7.22, 1.265, 8.676, 1.26, 1.456, 0.112, 0.197],
+      ["end of aileron", 7.33, 7.33, 1.335, 8.448, 1.32, 1.118, 0.112, 0.769],
+      ["small tip fence", 7.82, 7.37, 1.36, 8.364, 1.34, 0.994, 0.11, 1.153],
+      ["tip rib", 8.5, 7.425, 1.385, 8.247, 1.36, 0.822, 0.11, 1.742]
+    ]},
+    "leading_edge_metal": {"value": "polished metal the whole way, 0.09 m deep on the straight part and 0.23 m at the root; warm air keeps it free of ice", "source": "photo"},
+    "tip": {
+      "form": {"value": "square, cut along the flight line, with a thin round lamp bulge", "source": "drawing"},
+      "winglet": {"value": "none", "source": "photo"},
+      "lamp_glass": {"columns": ["x", "z", "note"], "source": "photo", "rows": [
+        [7.4, 1.35, "front of the oval lamp plate in the tip"],
+        [7.68, 1.35, "back of it"],
+        [7.54, 1.355, "red glass left, green right"]
+      ]}
+    },
+    "fence": {
+      "value": {
+        "x_front": 7.03,
+        "x_back": 7.47,
+        "y": 4.78,
+        "height": 0.045
+      },
+      "source": "drawing",
+      "note": "small stall fence wrapped over the front edge, it reaches 0.09 m in front of it on both wings: a spotter looks for it"
+    },
+    "strip": {
+      "value": {
+        "x_front": 7.25,
+        "x_back": 7.5,
+        "y": 7.82,
+        "height": 0.03
+      },
+      "source": "drawing",
+      "note": "second small fence near the tip"
+    },
+    "inner_flap": {"columns": ["corner", "x", "y"], "source": "drawing", "note": "the line on the upper skin, read on both wings in the maker view from above (they agree within 2 cm); front inner is that line carried on under the pod. The flap itself reaches further forward below the skin, by eye about 0.3 m: that part shows only from below and when it slides out", "rows": [
+      ["front inner", 9.19, 0.95],
+      ["front, seen", 9.03, 2.27],
+      ["front, seen", 8.994, 2.66],
+      ["front outer", 8.948, 2.95],
+      ["back outer", 9.135, 2.96],
+      ["back inner", 9.5, 0.95]
+    ]},
+    "outer_flap": {"columns": ["corner", "x", "y"], "source": "drawing", "note": "as above. The gap between the two flaps is 0.11 m wide", "rows": [
+      ["front inner", 8.925, 3.065],
+      ["front, seen", 8.861, 3.67],
+      ["front outer", 8.702, 4.7],
+      ["back outer", 8.895, 4.71],
+      ["back inner", 9.13, 3.08]
+    ]},
+    "aileron": {"columns": ["corner", "x", "y"], "source": "drawing", "note": "the hinge line steps at y 5.26 and 5.9", "rows": [
+      ["front inner", 8.29, 4.74],
+      ["step", 8.24, 5.26],
+      ["front outer", 8.08, 7.33],
+      ["back outer", 8.445, 7.36],
+      ["back inner", 8.885, 4.74]
+    ]},
+    "aileron_tab": {
+      "value": {
+        "side": "left only",
+        "y_from": 4.74,
+        "y_to": 5.15
+      },
+      "source": "maker",
+      "note": "place guessed from the box drawn there"
+    },
+    "spoilers": {"columns": ["corner", "x", "y"], "source": "guess", "note": "one speed brake above and one below on each wing, in front of the flaps, says the maker. No line shows in the picture from above, because the gaps are sealed: the place is a guess", "rows": [
+      ["front inner", 8.35, 2.15],
+      ["front outer", 8.25, 3.3],
+      ["back outer", 8.52, 3.3],
+      ["back inner", 8.68, 2.15]
+    ]},
+    "flap_angles": {"value": [0, 7, 15, 35], "source": "maker", "note": "degrees; two panels a side that slide back and down"},
+    "slats": {"value": "none", "source": "maker"},
+    "flap_fairings": {"value": "none that stand out; two small brackets at y 3.0", "source": "photo"},
+    "fuel_cap": {"value": "none seen on top", "source": "guess", "note": "fills through one point; see panels"},
+    "wheel_bulge": {
+      "value": {
+        "y_from": 1.04,
+        "y_to": 1.67,
+        "depth": 0.05,
+        "x_from": 7.2,
+        "x_to": 8.7
+      },
+      "source": "drawing",
+      "note": "low blister under each wing round the wheel"
+    }
+  },
+  "fin": {
+    "dorsal": {"columns": ["x", "z"], "source": "drawing", "rows": [
+      [10.03, 2.81],
+      [10.31, 2.81],
+      [11.11, 2.888],
+      [11.87, 2.991],
+      [12.59, 3.082],
+      [12.92, 3.148],
+      [13.13, 3.221],
+      [13.28, 3.328]
+    ]},
+    "front_edge": {"columns": ["x", "z"], "source": "drawing", "rows": [
+      [13.43, 3.499],
+      [13.63, 3.767],
+      [14.05, 4.308],
+      [14.34, 4.682],
+      [14.51, 4.903],
+      [14.63, 5.072],
+      [14.71, 5.141],
+      [14.82, 5.158]
+    ]},
+    "top": {"columns": ["x", "z"], "source": "drawing", "rows": [
+      [14.82, 5.158],
+      [15.8, 5.163]
+    ]},
+    "back_edge": {"columns": ["x", "z"], "source": "drawing", "rows": [
+      [15.8, 5.163],
+      [15.47, 3.8],
+      [15.096, 2.381]
+    ]},
+    "rudder_hinge": {"columns": ["x", "z"], "source": "drawing", "rows": [
+      [15.33, 4.94],
+      [15.0, 4.158],
+      [14.73, 3.521],
+      [14.28, 2.5]
+    ]},
+    "rudder_horn": {"columns": ["x", "z"], "source": "drawing", "note": "the rudder reaches forward over the top of the fin; the red lamp stands on this horn", "rows": [
+      [15.05, 5.165],
+      [14.905, 4.96],
+      [15.33, 4.942]
+    ]},
+    "rudder_tab": {"columns": ["x", "z"], "source": "drawing", "rows": [
+      [15.24, 3.69],
+      [14.97, 3.057],
+      [15.24, 3.059],
+      [15.41, 3.69]
+    ]},
+    "rudder_hinge_covers": {"columns": ["x", "z"], "source": "photo", "rows": [
+      [15.35, 4.883],
+      [15.04, 4.133]
+    ]},
+    "thickness": {"columns": ["z", "half_width"], "source": "drawing", "rows": [
+      [2.85, 0.16],
+      [3.25, 0.118],
+      [4.48, 0.065],
+      [5.11, 0.023]
+    ]},
+    "sweep_quarter_chord": {"value": 33, "source": "maker"},
+    "air_duct": {"columns": ["x", "z"], "source": "photo", "note": "flush triangle, both sides of the dorsal fin: sharp end in front, open slot at the back edge", "rows": [
+      [11.65, 2.765],
+      [12.24, 2.665],
+      [12.24, 2.865]
+    ]},
+    "vor_panel": {
+      "value": {
+        "x_front": 14.82,
+        "x_back": 15.11,
+        "y_from": 0.05,
+        "y_tip": 0.22,
+        "z": 4.59,
+        "thickness": 0.01
+      },
+      "source": "photo",
+      "note": "one thin white plate on each side that STANDS OUT level from the fin, held by bolts. It is not a flat panel in the skin: the grey patch below it in photos is its shadow"
+    },
+    "wire": {
+      "value": {
+        "from_point": [9.93, 0, 2.86],
+        "to_point": [14.48, 0, 4.96]
+      },
+      "source": "photo",
+      "note": "thin long wire from the roof to the front edge of the fin, short white insulator at both ends. On all NetJets XLS seen, and on many others. It starts at the top of the small blade or pad on the rear roof"
+    }
+  },
+  "tailplane": {
+    "dihedral": {"value": 9, "source": "maker"},
+    "points": {"columns": ["place", "x", "y", "z"], "source": "drawing", "rows": [
+      ["front root", 13.25, 0.154, 2.895],
+      ["front tip", 13.765, 3.19, 3.385],
+      ["tip, outermost", 14.16, 3.275, 3.395],
+      ["back tip", 14.555, 3.2, 3.41],
+      ["back, bend near the body", 14.797, 0.67, 3.0],
+      ["back root", 14.85, 0.1, 2.92]
+    ]},
+    "front_strip": {"value": "black rubber boot, 0.17 m deep at the root and 0.09 m at the tip", "source": "drawing"},
+    "elevator_hinge": {"columns": ["x", "y"], "source": "drawing", "rows": [
+      [14.235, 3.18],
+      [14.2, 1.18],
+      [14.22, 0.13]
+    ]},
+    "elevator_tab": {"columns": ["x", "y"], "source": "drawing", "note": "both sides", "rows": [
+      [14.5, 1.34],
+      [14.508, 0.08],
+      [14.73, 0.08],
+      [14.658, 1.31]
+    ]},
+    "thickness_share": {"value": 0.1, "source": "guess"},
+    "moves": {"value": "the whole tailplane sits in two places, by flap setting", "source": "maker"}
+  },
+  "ventral_fins": {
+    "count": {"value": 2, "source": "maker", "note": "one each side, low on the tail; from the side they look like one"},
+    "side": {"columns": ["x", "z"], "source": "drawing", "rows": [
+      [12.18, 1.655],
+      [13.2, 1.498],
+      [13.58, 1.48],
+      [14.0, 1.505],
+      [14.095, 1.885],
+      [13.2, 1.88],
+      [12.4, 1.7]
+    ]},
+    "from_above": {"columns": ["x", "y"], "source": "drawing", "note": "they stand out and down, 35 to 40 degrees below level", "rows": [
+      [12.444, 0.475],
+      [13.325, 0.673],
+      [14.0, 0.66]
+    ]},
+    "thickness": {"value": 0.05, "source": "guess"}
+  },
+  "engines": {
+    "maker": {"value": "Pratt & Whitney Canada", "source": "maker"},
+    "type": {"value": "PW545B on the XLS (PW545A Excel, PW545C XLS+)", "source": "maker"},
+    "pod": {"columns": ["x", "half_width", "half_height", "y_middle", "z_middle"], "source": "drawing", "note": "widths from above and from the front (0.90 and 0.95; the middle is used), heights from the side. Taller than wide, the belly sags at x 10", "rows": [
+      [8.785, 0.36, 0.37, 1.64, 2.36],
+      [8.82, 0.395, 0.405, 1.64, 2.375],
+      [8.89, 0.42, 0.44, 1.645, 2.385],
+      [9.1, 0.435, 0.485, 1.645, 2.365],
+      [9.42, 0.447, 0.52, 1.646, 2.352],
+      [9.8, 0.452, 0.535, 1.648, 2.315],
+      [10.0, 0.45, 0.541, 1.648, 2.297],
+      [10.25, 0.443, 0.535, 1.648, 2.283],
+      [10.65, 0.42, 0.49, 1.645, 2.27],
+      [11.04, 0.36, 0.435, 1.61, 2.262],
+      [11.35, 0.31, 0.345, 1.62, 2.275],
+      [11.67, 0.255, 0.245, 1.623, 2.285]
+    ]},
+    "toe_degrees": {"value": 0.6, "source": "drawing"},
+    "tilt_degrees": {"value": -1.5, "source": "drawing", "note": "the middle line drops towards the back"},
+    "intake_ring": {
+      "front_x": {"value": 8.77, "source": "photo"},
+      "back_edge_x": {"value": 8.89, "source": "photo"},
+      "opening_diameter": {"value": 0.69, "source": "drawing"},
+      "lean": {"value": "the upper lip stands 0.08 m further back than the lower one", "source": "photo"},
+      "form": {"value": "polished bare metal, 0.12 m deep", "source": "photo"}
+    },
+    "joints": {"value": [8.89, 9.42, 11.04], "source": "drawing", "note": "rings, the last two with rows of dark fasteners"},
+    "drains": {"columns": ["x_front", "x_back", "z_tip"], "source": "photo", "note": "one short square pipe under each pod", "rows": [
+      [10.03, 10.25, 1.67]
+    ]},
+    "marks": {
+      "value": {
+        "x": 10.1,
+        "z": 2.12,
+        "note": "two small latches side by side on the outer face, and a square hatch line under them"
+      },
+      "source": "photo"
+    },
+    "fan": {
+      "diameter": {"value": 0.69, "source": "photo", "note": "fits the intake, and an encyclopedia gives 27.3 inches (0.69 m) for the PW545"},
+      "blades": {"value": 19, "source": "photo", "note": "counted on the big front photo 3131046577 of a NetJets XLS"},
+      "distance_behind_lip": {"value": 0.72, "source": "photo", "note": "0.68 to 0.80, by perspective in the big front photo. The first guess was 0.42"},
+      "spinner": {"value": "dull grey round dome, 0.21 m across, six small fittings round it, no spiral", "source": "photo"}
+    },
+    "exhaust": {
+      "x": {"value": 11.67, "source": "drawing"},
+      "outer_diameter": {"value": 0.5, "source": "drawing"},
+      "form": {"value": "the nozzle is formed by the two polished reverser doors; inside a dark tube, a mixer with about twelve deep lobes round a pale cone", "source": "photo"}
+    },
+    "thrust_reverser": {
+      "kind": {"value": "two target doors above and below, moved by oil pressure", "source": "maker"},
+      "upper_door_side": {"columns": ["x", "z"], "source": "drawing", "note": "polished like a mirror", "rows": [
+        [11.06, 2.668],
+        [11.689, 2.53],
+        [11.698, 2.44],
+        [11.072, 2.504]
+      ]},
+      "lower_door_side": {"columns": ["x", "z"], "source": "drawing", "note": "polished", "rows": [
+        [11.029, 1.835],
+        [11.68, 2.03],
+        [11.7, 2.153],
+        [11.04, 2.02]
+      ]},
+      "side_fairings": {"columns": ["x", "z_top", "z_bottom", "y_outer", "y_inner"], "source": "drawing", "note": "painted pointed horns left and right of the nozzle that stand out 0.46 m behind it: the shape everybody knows this type by", "rows": [
+        [11.04, 2.504, 2.02, 1.96, 1.26],
+        [11.7, 2.44, 2.153, 1.97, 1.3],
+        [12.13, 2.3, 2.27, 1.966, 1.264]
+      ]}
+    },
+    "pylon": {"columns": ["place", "x", "y", "z"], "source": "drawing", "note": "slopes up to the pod by about 14 to 17 degrees, 0.18 m thick, front edge of polished metal. The points in front are the front edge itself; the back edge is the middle of the thickness", "rows": [
+      ["front outer", 9.17, 1.18, 2.29],
+      ["front inner", 9.13, 0.86, 2.21],
+      ["back outer", 11.73, 1.18, 2.23],
+      ["back inner", 12.11, 0.51, 2.12]
+    ]},
+    "pylon_section": {"columns": ["place", "y", "z_top", "z_bottom"], "source": "drawing", "note": "greatest height of the pylon seen from the front", "rows": [
+      ["at the pod", 1.18, 2.31, 2.125],
+      ["at the body", 0.86, 2.24, 2.07]
+    ]}
+  },
+  "cockpit_windows": {"columns": ["pane", "corner", "x", "y", "z", "source"], "source": "see last column", "note": "six panes. Each corner is where three views meet, within 1 to 2 cm. Side window 1 has a round lower front corner (radius 0.05); side window 2 is almost a triangle with its point up", "rows": [
+    ["windscreen left", "lower inner", 1.725, 0.045, 2.065, "drawing"],
+    ["windscreen left", "lower front", 1.747, 0.29, 2.017, "drawing"],
+    ["windscreen left", "lower outer", 2.17, 0.641, 2.013, "drawing"],
+    ["windscreen left", "upper outer", 2.622, 0.474, 2.435, "drawing"],
+    ["windscreen left", "upper inner", 2.316, 0.035, 2.44, "drawing"],
+    ["side window 1", "lower front", 2.338, 0.689, 2.036, "drawing"],
+    ["side window 1", "lower back", 2.634, 0.776, 2.014, "drawing"],
+    ["side window 1", "upper back", 2.839, 0.608, 2.379, "drawing"],
+    ["side window 1", "upper front", 2.67, 0.531, 2.398, "drawing"],
+    ["side window 2", "lower front", 2.739, 0.806, 2.007, "drawing"],
+    ["side window 2", "lower back", 3.088, 0.859, 2.008, "drawing"],
+    ["side window 2", "upper back", 3.091, 0.674, 2.384, "drawing"],
+    ["side window 2", "upper front", 2.953, 0.628, 2.391, "drawing"]
+  ]},
+  "cockpit_frame": {
+    "windscreen": {"columns": ["x", "y", "z"], "source": "drawing", "note": "bare blue-grey metal frame, 4 to 6 cm wide, with two rows of screws; middle post 0.09 m wide", "rows": [
+      [1.712, 0.35, 2.008],
+      [1.789, 0, 2.116],
+      [2.368, 0, 2.481],
+      [2.646, 0.49, 2.451],
+      [2.135, 0.67, 1.97]
+    ]},
+    "rain_bumps": {
+      "value": {
+        "x_front": 1.47,
+        "x_back": 1.78,
+        "y_from": 0.06,
+        "y_to": 0.31,
+        "z": 2.02
+      },
+      "source": "drawing",
+      "note": "one white blister in front of each windscreen half (warm air outlet). They look like closed eyelids and are on every aircraft"
+    }
+  },
+  "cabin_windows": {
+    "left": {"columns": ["number", "x", "z"], "source": "drawing", "note": "z lowered by 2 cm after four photos; x may lie 1 to 3 cm further forward", "rows": [
+      [1, 5.116, 2.192],
+      [2, 5.876, 2.197],
+      [3, 6.633, 2.203],
+      [4, 7.388, 2.209],
+      [5, 8.317, 2.216]
+    ]},
+    "right": {"columns": ["number", "x", "z", "note"], "source": "drawing", "note": "z lowered by 2 cm after four photos; x may lie 1 to 3 cm further forward", "rows": [
+      [1, 4.359, 2.181, "opposite the door"],
+      [2, 5.116, 2.192, ""],
+      [3, 5.876, 2.197, ""],
+      [4, 6.633, 2.203, ""],
+      [5, 7.388, 2.209, ""],
+      [6, 8.31, 2.22, "in the emergency exit"]
+    ]},
+    "y_of_glass": {"value": 0.865, "source": "drawing", "note": "on the round body"},
+    "glass": {
+      "width": {"value": 0.27, "source": "drawing"},
+      "height": {"value": 0.345, "source": "drawing", "note": "as seen from the side. Along the leaning skin that is 0.36 to 0.375; the maker gives 0.36 x 0.28 for the clear glass"}
+    },
+    "form": {"value": "barrel: straight top and bottom 0.19 m wide, sides bulge out to 0.27 m at half height, corner radius 0.05 m; dark rim 2 cm", "source": "drawing"}
+  },
+  "doors": [
+    {
+      "name": "main door, left front",
+      "x_front": {"value": 4.07, "source": "drawing"},
+      "x_back": {"value": 4.67, "source": "drawing"},
+      "z_top": {"value": 2.55, "source": "drawing"},
+      "z_sill": {"value": 1.07, "source": "photo"},
+      "clear_width": {"value": 0.61, "source": "maker"},
+      "clear_height": {"value": 1.37, "source": "maker"},
+      "opens": {"value": "hinged below, swings down and out and is the stair itself", "source": "photo"},
+      "steps": {"value": 4, "source": "photo", "note": "grey treads in a cream shell; one bright rail on each side, about 0.75 m high"},
+      "lowest_step": {
+        "value": {
+          "z": 0.26,
+          "y": 1.6
+        },
+        "source": "photo",
+        "note": "outer end of the open stair: CS-DXV gives the height, the oblique photo of N61XL gives y 1.5 to 1.75 and treads about 0.18 apart"
+      },
+      "details": {"value": "grey rubber seal line 5 cm wide right round, corner radius 0.12; handle at x 4.32 to 4.64, z 1.76", "source": "photo"}
+    },
+    {
+      "name": "emergency exit, right, last window",
+      "x_front": {"value": 8.05, "source": "photo"},
+      "x_back": {"value": 8.537, "source": "photo"},
+      "z_top": {"value": 2.564, "source": "photo"},
+      "z_sill": {"value": 1.715, "source": "photo"},
+      "clear_width": {"value": 0.51, "source": "maker"},
+      "clear_height": {"value": 0.91, "source": "maker"},
+      "opens": {"value": "plug that comes off inwards", "source": "maker"},
+      "steps": {"value": 0, "source": "photo"},
+      "details": {"value": "same grey seal line as the door; small handle above the window", "source": "photo"}
+    },
+    {
+      "name": "baggage door, left rear, under the pod",
+      "x_front": {"value": 10.07, "source": "photo"},
+      "x_back": {"value": 10.88, "source": "photo"},
+      "z_top": {"value": 1.95, "source": "guess", "note": "hidden by the pod; from the maker's clear height"},
+      "z_sill": {"value": 1.267, "source": "photo"},
+      "clear_width": {"value": 0.64, "source": "maker"},
+      "clear_height": {"value": 0.74, "source": "maker"},
+      "opens": {"value": "hinged below, hangs down on two struts, lowest point at z 0.52", "source": "photo"},
+      "steps": {"value": 2, "source": "photo", "note": "brown treads in a cream shell"},
+      "details": {"value": "0.81 over the outer seam", "source": "photo"}
+    },
+    {
+      "name": "equipment bay door, right rear",
+      "x_front": {"value": 10.2, "source": "guess"},
+      "x_back": {"value": 10.8, "source": "guess"},
+      "z_top": {"value": 1.6, "source": "guess"},
+      "z_sill": {"value": 1.05, "source": "guess"},
+      "opens": {"value": "hinged in front", "source": "guess"},
+      "steps": {"value": 0, "source": "maker"},
+      "details": {"value": "the maker names it; the photos show only a faint line", "source": "maker"}
+    }
+  ],
+  "panels": [
+    {
+      "name": "refuelling, one point",
+      "side": "right",
+      "x": {"value": 9.75, "source": "guess"},
+      "z": {"value": 1.0, "source": "photo"},
+      "source_of_side": "guess",
+      "note": "the maker says: in the wing-to-body fairing. A hatch with six latches is seen at x 9.65 to 10.2 in the photo of CS-DXD"
+    },
+    {
+      "name": "oil pressure service",
+      "side": "left",
+      "x": {"value": 9.72, "source": "photo"},
+      "z": {"value": 1.1, "source": "photo"},
+      "source_of_side": "photo",
+      "note": "hatch x 9.48 to 9.97, z 0.95 to 1.25 with six latches; its use is guessed from the maker's text"
+    },
+    {
+      "name": "ground power",
+      "side": "left",
+      "x": {"value": 11.15, "source": "guess"},
+      "z": {"value": 1.45, "source": "guess"},
+      "source_of_side": "guess",
+      "note": "behind the baggage door, battery in the tail"
+    },
+    {
+      "name": "toilet service",
+      "side": "right",
+      "x": {"value": 8.7, "source": "guess"},
+      "z": {"value": 1.15, "source": "guess"},
+      "source_of_side": "maker",
+      "note": "outside service, right rear"
+    },
+    {
+      "name": "water",
+      "side": "inside",
+      "x": {"value": 8.4, "source": "guess"},
+      "z": {"value": 1.4, "source": "guess"},
+      "source_of_side": "guess",
+      "note": "no outside panel seen"
+    },
+    {
+      "name": "oxygen",
+      "side": "right",
+      "x": {"value": 1.7, "source": "guess"},
+      "z": {"value": 1.3, "source": "guess"},
+      "source_of_side": "guess"
+    },
+    {
+      "name": "round outlets",
+      "side": "both",
+      "x": {"value": 5.78, "source": "photo"},
+      "z": {"value": 1.68, "source": "photo"},
+      "source_of_side": "photo",
+      "note": "left at x 5.78; right at x 5.80 and x 3.42: grey ring with a dark middle, 9 cm"
+    }
+  ],
+  "gear": {
+    "nose": {
+      "x": {"value": 1.415, "source": "drawing"},
+      "wheels": {"value": 1, "source": "maker"},
+      "folds": {"value": "forward", "source": "maker"},
+      "doors": {"value": "three, all stay open: two long ones left and right, x 0.33 to 1.42, z 0.77 to 0.94, y 0.20, hanging straight down, and a small one behind the leg, x 1.65 to 1.85, z 0.55 to 0.91", "source": "drawing"},
+      "leg": {"value": "bright steel, white fork on both sides of the wheel, its lower end painted yellow to orange, folding strut behind", "source": "photo"}
+    },
+    "main": {
+      "x": {"value": 8.1, "source": "drawing"},
+      "y": {"value": 2.275, "source": "maker"},
+      "wheels": {"value": 1, "source": "maker"},
+      "folds": {"value": "inward into the wing; the tyre shows in a round hole under the wing", "source": "photo"},
+      "leg": {"value": "trailing arm: leg at x 7.78 in front of the wheel, wheel behind on the arm, damper on the inner side; brake pipes in front", "source": "photo"},
+      "doors": {"value": "on the outside of the leg, painted, two parts with a joint at z 0.835: x 7.79 to 8.27, z 0.26 to 0.99, the back lower corner cut round to clear the hub. Leans out: its lower end stands 0.5 m further out than the leg", "source": "drawing"},
+      "wheel_face": {"value": "dark hub with light spokes on NetJets aircraft, plain light disc on new ones", "source": "photo"}
+    },
+    "tail_skid": {
+      "value": {
+        "x_front": 9.8,
+        "x_back": 10.15,
+        "z": 0.61
+      },
+      "source": "photo",
+      "note": "bent grey pipe under the belly behind the wing (drain mast)"
+    }
+  },
+  "lamps": {"columns": ["lamp", "colour", "x", "y", "z", "source"], "source": "see last column", "note": "no lamp on the nose gear", "rows": [
+    ["navigation, left tip", "red", 7.54, 8.58, 1.355, "photo"],
+    ["navigation, right tip", "green", 7.54, -8.58, 1.355, "photo"],
+    ["strobe in each tip plate", "white", 7.65, 8.56, 1.355, "photo"],
+    ["recognition lamp in each tip, facing forward", "white", 7.42, 8.5, 1.36, "maker"],
+    ["landing lamps, front underside of the belly fairing, left and right", "white", 5.48, 0.62, 0.835, "photo"],
+    ["beacon on the rudder horn", "red", 15.14, 0, 5.2, "drawing"],
+    ["tail lamp", "white", 15.27, 0, 2.32, "photo"],
+    ["wing inspection, body side, left and right", "white", 5.9, 0.92, 1.55, "guess"],
+    ["tail flood lamps on top of the tailplane", "white", 13.7, 0.6, 3.02, "guess"]
+  ]},
+  "aerials": {"columns": ["thing", "x", "y", "z", "size", "source"], "source": "see last column", "note": "the drawing of the XLS+ shows only one hump at x 6.51 to 6.80 instead of the two pads", "rows": [
+    ["round roof pads", "3.42 and 3.64", 0.08, 2.75, "0.12 across", "drawing"],
+    ["oblong roof pad", "4.32 to 4.57", 0, 2.78, "0.25 x 0.10", "photo"],
+    ["small roof stud", 5.17, 0, 2.79, "0.05", "photo"],
+    ["oblong satellite pad", "5.89 to 6.28", 0, 2.81, "0.39 x 0.20 x 0.03", "photo"],
+    ["oblong satellite pad", "6.44 to 6.83", 0, 2.815, "0.39 x 0.20 x 0.03", "photo"],
+    ["radio blade, roof", "7.26 to 7.62", 0, 3.035, "0.23 high, leans back", "photo"],
+    ["radio blade or pad, rear roof", "9.63 to 9.87", 0, 2.965, "0.12 high", "photo"],
+    ["flat blade below", "4.09 to 4.37", 0, 0.77, "0.05 deep", "photo"],
+    ["air temperature probe, below", "2.37 to 2.64", 0, 0.77, "hook, 0.12 deep", "photo"],
+    ["drain masts below", "3.70 and 4.79", 0, 0.76, "0.04 deep", "photo"]
+  ]},
+  "probes": {"columns": ["thing", "x_root", "x_tip", "y", "z", "source"], "source": "see last column", "note": "z is that of the tip or the middle. On the XLS+ the pitot tubes stand out level at x 0.60 to 0.72, z 1.15 to 1.30, y 0.42, and the strips stand at x 0.95 and 1.46, z 1.21 to 1.31", "rows": [
+    ["pitot mast, one a side, hangs under the nose", 0.513, 0.47, 0.3, 0.85, "photo"],
+    ["smaller vane behind it", 0.67, 0.655, 0.35, 0.885, "photo"],
+    ["dark round spot, left", 0.813, 0.813, 0.44, 1.46, "photo"],
+    ["dark round spot, right", 0.843, 0.843, -0.5, 1.27, "photo"],
+    ["flat dark strips, left, two, 0.09 high", ".87 and 1.31", "", 0.45, 1.235, "photo"],
+    ["flat dark strips, right, two, 0.09 high", ".90 and 1.39", "", -0.42, 1.02, "photo"]
+  ]},
+  "wipers": {"value": "none: warm air blown from the two white blisters", "source": "photo"},
+  "static_wicks": {"columns": ["place", "count_each_side", "length", "source"], "source": "see last column", "rows": [
+    ["back edge of the wing between y 7.1 and 8.45", 4, 0.12, "drawing"],
+    ["elevator", 3, 0.1, "photo"],
+    ["rudder, upper back edge", 3, 0.1, "photo"]
+  ]},
+  "checks": {
+    "cameras": {"value": "seven pictures solved together: five maker pictures and two photos, then a third photo (CS-DXV) placed with the finished points", "source": "drawing"},
+    "middle_error_metres": {"value": 0.012, "source": "drawing"},
+    "independent": {"columns": ["what", "measured", "published"], "source": "drawing", "note": "the first six were used, softly, to hold the scale; the last three were not", "rows": [
+      ["length XLS+", 16.0, 16.0],
+      ["span", 17.16, 17.17],
+      ["height", 5.215, 5.23],
+      ["tail span", 6.558, 6.55],
+      ["wheelbase", 6.695, 6.68],
+      ["track", 4.573, 4.55],
+      ["nose of the XLS behind that of the XLS+", 0.167, 0.2],
+      ["body, from the cabin cross-section", 1.896, null],
+      ["body, from the side view", 1.91, null]
+    ]},
+    "second_check": {"columns": ["what", "first", "second"], "source": "photo", "note": "measured again by a second person with cameras of their own, without looking at the first numbers; the last three were repaired", "rows": [
+      ["nose wheel x", 1.415, 1.398],
+      ["main wheel x", 8.1, 8.086],
+      ["top of the fin z", 5.163, 5.18],
+      ["end of the body x", 15.11, 15.087],
+      ["wing tip front x", 7.425, 7.451],
+      ["wing tip y", 8.5, 8.497],
+      ["fan blades", 19, 19],
+      ["fan diameter", 0.69, 0.69],
+      ["body half width at x 10.3", 0.858, 0.82],
+      ["front line of the inner flap at its outer end x", 8.58, 8.948],
+      ["pylon front edge at the pod z", 2.23, 2.29]
+    ]}
+  }
+}

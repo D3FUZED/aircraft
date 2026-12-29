@@ -1,6 +1,6 @@
 # Aircraft source files
 
-The editable files behind the aircraft in the browser game Mind the Wings. The aircraft are changed versions of free models from the FlightGear community. They stay under the **GNU General Public License, version 2** ([LICENSE](LICENSE)), and so does everything else in this repository. You may use, change and pass on these files under that licence. The originals of the CRJ900 and the CRJ1000, and of the CRJ700 whose nose gave the Challenger 650 its widths, were published under the Creative Commons Attribution 4.0 licence (https://creativecommons.org/licenses/by/4.0/), as the licence file beside them says.
+The editable files behind the aircraft in the browser game Mind the Wings. Most of the aircraft are changed versions of free models from the FlightGear community. The Falcon 2000, Falcon 900, Citation XLS and Phenom 300 are not changed models: the makers of the game drew them new, from makers' papers and from photos that were only looked at. All of them are under the **GNU General Public License, version 2** ([LICENSE](LICENSE)), and so is everything else in this repository. You may use, change and pass on these files under that licence. The originals of the CRJ900 and the CRJ1000, and of the CRJ700 whose nose gave the Challenger 650 its widths, were published under the Creative Commons Attribution 4.0 licence (https://creativecommons.org/licenses/by/4.0/), as the licence file beside them says.
 
 There is no warranty, to the extent the law allows. The names and paints of the airlines and makers belong to them. None of them has anything to do with this game.
 
@@ -32,6 +32,8 @@ The same body with other engines or wing tips is made out of a finished aircraft
 The Il-76 gets the front of its engines, with the vanes that stand still, from `build/paint/intake.mjs`, after the steps above.
 
 The Challenger 650, PC-24, Legacy 600, PC-12, Beech 1900 and Dash 8-100 have a folder each in `build/passenger/dev/`, whose `all.sh` makes everything from the originals to the shape. `build/passenger/dev/small-six/HOW.txt` says what has to be in place before that.
+
+The Falcon 2000, Falcon 900, Citation XLS and Phenom 300 need no originals: their scripts hold all measures. `build/passenger/dev/own-jets/HOW.txt` says how to build them.
 
 The freighters work the same way with `build/freighters` and need the finished passenger version of their type first.
 
@@ -74,10 +76,14 @@ The other models are copyright of the authors named below. Names after "fgdata" 
 | PC-12 | Shape from FlightGear's add-ons, sourceforge.net/p/flightgear/fgaddon, as it was on 28 December 2026, Aircraft/pc-12 (`Models/pc-12.ac`, `pc-12.xml` and `pc-12-lights.xml`); the white picture drawn by the makers of this game | Bea Wolf (D-ECHO) |
 | Beech 1900 | The nose with the cockpit from FlightGear's add-ons, sourceforge.net/p/flightgear/fgaddon, revision 22033, Aircraft/b1900d (`Models/b1900d.ac`); everything behind it built new after the real aircraft, and the white picture drawn by the makers of this game | Syd Adams (shape), with contributions by Jean-Yves Lefort, Jasin Colegrove, Heiko, Thorsten, torstendreyer, jmturner, lbrenta, sammyskycrafts, IAHM-COL, sydadams, ThorstenBr, umm4mm4gumm4, Gijsrooy and t3r |
 | Dash 8 | Shape from FlightGear's add-ons, sourceforge.net/p/flightgear/fgaddon, Aircraft/DHC-8 (`Models/DH8B.ac` and `DH8B.xml`); the white picture drawn by the makers of this game | MaverickAlex, Florian K, Bea Wolf (D-ECHO) and Joshua Davidson (Octal450), with thanks in their own list to Thalass (C-THAL), Sven Seipp (D-SVEN), Jonathan Redpath (legoboyvdlp), rjrm, Andreas Spiekermann, icalder, Syd Adams, Patten and the CitationX team |
+| Falcon 2000LX, 2000LXS | Drawn new by the makers of this game, from no other model: from measures in the maker's own pages and in the European type certificate (EASA.A.008), and from photos that were only looked at and measured. The white picture too | The makers of this game |
+| Falcon 900 | Drawn new in the same way, after the European type certificate (EASA.A.062), the European operational data of the 900EX, the walk-round in a crew manual and photos. The white pictures too | The makers of this game |
+| Citation XLS, XLS+ | Drawn new in the same way, after the maker's product card and its Specification and Description of October 2015, the European type certificate and photos. The white pictures too | The makers of this game |
+| Phenom 300, 300E | Drawn new in the same way, after the maker's brochures, the European type certificate of the EMB-505, the American authority's report on how its crews are trained, and photos. The white picture too | The makers of this game |
 
 The paint `Own` is no airline's: the makers of this game drew it. The game writes names on it while it runs (`names.js`), with Montserrat (SIL Open Font License), which is not in this folder.
 New lettering uses Inter and Liberation Sans (SIL Open Font License), DejaVu Sans (its own free licence) and Aileron (CC0).
-Every `model.json` begins with a `notice` that says the same for its own type. These notices apply to `meta.json`, `lights.json` and `windows.json` as well.
+Every `model.json` begins with a `notice` that says the same for its own type, and whether the shape is free software. These notices apply to `meta.json`, `lights.json` and `windows.json` as well.
 
 ## What was changed
 
@@ -124,4 +130,8 @@ All on 25 December 2026, unless a line says otherwise:
 - 29 December 2026, the paints of the twelve operators of small aircraft, by `tools/paint` after photos that were only looked at. Three fly one aircraft in its owner's own colours, and Intairline's Beech wears those of Twin Jet, from whom it came. Registrations are left out, and so are flags, stickers and the signs of owners.
 - 29 December 2026, the Il-76: the front of its engines built anew, after the numbers in the engine's handbook: a rounded edge, 26 vanes that stand still, the cone in front of them, and a fan that is 1.455 metres wide. Four grey rooms behind the shells of the reverse thrust, which showed while a door was open, were taken away. The script is `intake.mjs` in `tools/paint`.
 - 29 December 2026: four registrations written again by `tools/paint/regs.py`, because their aircraft no longer fly for the airline: KLM's 737-700, A330-200 and Embraer 190 are now PH-BGQ, PH-AOE and PH-EXE, and Transavia's 737-800 is PH-HSA, as the letters on its fin said already.
+- 29 December 2026, the Falcon 2000, the Falcon 900 with two kinds of wing tips, the Citation XLS and the XLS+: new shapes of our own, built by our scripts, with doors, stairs, holds, gear, flaps and reverse thrust that move. Nothing in them comes from another model, a photo or a drawing. The places of a few panels for fuel, water and power are guesses.
+- 29 December 2026, paints for the Falcons and the Citations by `tools/paint`, each after photos of one aircraft of its operator, which were only looked at: where a line runs was read off them by eye. Exxaero, Global Jet Luxembourg, Heron Aviation, Luminair and Prince Aviation are new, and NetJets and VistaJet got their Citation XLS, the XLS+ of VistaJet Germany among them. Of four aircraft only one side was seen, and the other one is its mirror image. Registrations, flags, stickers and the signs of owners are left out, and so are the names of Luminair and Heron Aviation, because nobody could get an official drawing.
+- 29 December 2026, the Phenom 300: a new shape of our own as well, built by our scripts, with a door, stairs, a hold, gear and flaps that move. Nothing in it comes from another model, a photo or a drawing. The places of its panels for fuel, power and the toilet are guesses.
+- 29 December 2026, the paints of six operators of the Phenom 300, by `tools/paint` after photos that were only looked at. Of two (Alpha Aviation, Elio Jet) only the left side was seen, and the right side is taken to be the same. Registrations are left out, and so are flags, the bird of the maker, crests and names of owners. For them a few small pieces of the Phenom show another place of the picture. Its shape is the same.
 - For this game: only the types and paints above, the list `paint` in `meta.json`, the lamps of the freighters in the same `lights.json`, and in `kit.js` a folder to load from (`setBase`), without the parts for the test page.

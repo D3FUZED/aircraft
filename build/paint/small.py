@@ -1,6 +1,6 @@
 # small.py: the private aircraft and the one of the Coast Guard. Their pictures were laid out with a place of its own for every part, so here each of those places (an island) is one part of the aircraft, and paint covers it to its edge.
 # small.py <type> ...: which islands belong to which part, how large they are, and what stays as the model has it.
-import json,numpy as np
+import json,os,numpy as np
 from PIL import Image,ImageDraw
 from scipy.ndimage import binary_opening,binary_closing,binary_propagation,binary_dilation,binary_erosion,binary_fill_holes,distance_transform_edt,gaussian_filter,label,median_filter
 from scipy.sparse import coo_matrix; from scipy.sparse.csgraph import connected_components
@@ -15,16 +15,28 @@ PARTS={
  'pc24':[(AERIAL,.1,.36,3.6,3.95,5.4,5.8),(TIP,8.05,8.6,1.4,1.7,.1,1.4),(ENG,1,1.95,1.85,2.95,2.4,5.25),(PYLON,.35,1.2,2.3,2.65,2.6,5),(PLANE,0,3.45,4.7,4.95,5.9,8.2),(FIN,0,.3,2.45,5.25,2.1,8.4),(STRAKE,0,.1,1.4,2.25,3.9,6.6),(GDOOR,.85,1.65,.65,1,-.3,.5),(BODY,0,1.1,.45,3.05,-8.5,7),(WING,.75,8.15,.7,1.65,-2.1,1.3)],
  'pc12':[(AERIAL,.13,.31,2.9,3.2,5,5.4),(TOP,0,.15,3.85,4.35,4.9,7.3),(PLANE,0,2.65,3.95,4.25,5.3,6.8),(FIN,0,.2,1.6,4.05,1.3,6.9),(STRAKE,.25,.75,1.2,2.1,2,4.7),(SPIN,0,.35,1.3,2,-7.3,-6.4),(WING,.38,1.05,.8,1.1,-.85,-.1),(BODY,0,1.05,.85,4,-6.7,6.2),(WING,.85,8.2,.75,2.15,-2.4,-.1)],
  'b190':[(SPIN,2.3,2.85,1.45,2,-4.7,-3.9),(ENG,2,3.4,.85,2.05,-4.1,-.2),(STRAKE,2.3,2.45,3.9,4.75,7.9,8.5),(PLANE,0,2.85,4.5,4.85,6.9,8.9),(TOP,0,.15,4.45,4.9,6.5,8.8),(STRAKE,.35,1.65,2.1,2.35,5,6.2),(STRAKE,0,.75,1,2.15,4.3,7.2),(FIN,0,.15,2.2,4.65,2.3,8.7),(BODY,0,.75,.8,3.15,-8.9,7.8),(WING,.55,8.9,.85,2.55,-2.8,.3)],
- 'dh8a':[(PLANE,0,4.05,7.15,7.5,8.5,10.75),(FIN,0,.55,2.9,7.65,-.9,11.05),(ENG,3.4,4.5,1.9,3.55,-4.6,1.8),(BODY,0,1.45,.6,3.55,-11.1,9.7),(WING,1.15,13,3,3.65,-2.8,.1)]}
-TIPS={'e35l':9.5,'pc12':7.47,'b190':8.2} # from here on a wing bends up into its winglet, where both are one island
-BARE={'cl60':[(2013,0,2048,110)],'e35l':[(1985,0,2048,165),(1050,827,1124,864)],'pc24':[(440,745,630,830),(1840,905,2048,1005)],'b190':[(199,917,317,965),(458,896,577,944),(1933,786,2023,864)],'dh8a':[(1753,0,1802,108)]} # places in the picture that never take paint: polished edges that several parts share, blinds of windows, lamps
+ 'dh8a':[(PLANE,0,4.05,7.15,7.5,8.5,10.75),(FIN,0,.55,2.9,7.65,-.9,11.05),(ENG,3.4,4.5,1.9,3.55,-4.6,1.8),(BODY,0,1.45,.6,3.55,-11.1,9.7),(WING,1.15,13,3,3.65,-2.8,.1)],
+ 'f2th':[(ENG,1.05,2.4,2.15,3.6,3.1,6.8),(PYLON,.5,1.35,2.55,3,2.75,6.9),(PLANE,.05,3.85,3.85,4.3,6.1,10.15),(FIN,0,.2,3.05,7.15,4.6,9.45),(BODY,0,1.35,.85,3.65,-10.2,9.25),(WING,1.1,10.75,1.05,3,-2.4,4.8)],
+ 'f900':[(ENG,1.15,2.35,2.28,3.5,2.95,6.05),(PYLON,.7,1.45,2.65,3.08,2.8,6.65),(PLANE,.05,3.85,4.3,4.9,6.1,10.1),(BODY,0,.62,3.4,5.05,2.5,8.7),(FIN,0,.2,4.55,7.6,5.9,9.45),(BODY,0,1.3,.85,3.7,-10.2,9.4),(WING,1.1,10.75,1.1,3.05,-1.95,5.3)],
+ 'c56x':[(ENG,1.15,2.15,1.7,2.95,.9,4.4),(PYLON,.48,1.4,1.92,2.4,1.2,4.35),(PLANE,0,3.32,2.78,3.48,5.25,7.1),(BODY,0,.55,2.3,3.55,2,7.3),(FIN,0,.18,2.45,5.3,5.4,8.05),(STRAKE,0,.72,1.45,1.95,4.2,6.45),(BODY,0,1,.63,2.87,-8.1,7.4),(WING,.4,8.65,.65,1.48,-1.95,2.05)],
+ 'e55p':[(TIP,7.68,8,1.3,2.25,1.6,3.05),(ENG,1,1.95,1.77,2.87,1.3,3.97),(PYLON,.5,1.25,2.06,2.48,1.45,4),(TOP,0,.18,4.16,4.93,5.46,7.82),(PLANE,.07,3,4.51,4.8,5.5,7.82),(FIN,0,.18,2.35,4.8,1.6,7),(STRAKE,0,.06,1.34,1.9,4.45,6.33),(BODY,0,1.12,.38,2.8,-7.9,6.47),(WING,.97,8,.78,2.18,-1.86,3)]}
+PARTS['f90p'],PARTS['c56p']=PARTS['f900'],PARTS['c56x'] # the same aircraft with plain tips, and the one that is 20 cm longer
+TIPS={'e35l':9.5,'pc12':7.47,'b190':8.2,'f2th':10.05,'f900':10.05,'e55p':7.75} # from here on a wing bends up into its winglet, where both are one island
+BARE={'cl60':[(2013,0,2048,110)],'e35l':[(1985,0,2048,165),(1050,827,1124,864)],'pc24':[(440,745,630,830),(1840,905,2048,1005)],'b190':[(199,917,317,965),(458,896,577,944),(1933,786,2023,864)],'dh8a':[(1753,0,1802,108)],'f2th':[(944,885,1161,993),(1416,898,1470,952)]} # places in the picture that never take paint: polished edges that several parts share, blinds of windows, lamps
 PANES={'pc12':(1.95,2.5),'b190':(1.95,2.55)} # here a window is an island of its own with a rim in the colour of the body. Between these heights
 STEP={'pc12'} # the nose is lower than the cabin, so the top of the body is measured over the cabin
 REACH={'pc12':(4.4,2.62,6.2,2.33)} # the island of the body goes up into the fin: above the line from one place and height to the other it is fin
 SHEEN={'pc24':{WING:([1.1,1.7,2.6,3],[.25,.25,.195,.18],9),PLANE:([0,4],[.21,.21],3.25)}} # the front edges of wing and tailplane are polished, nearly as light as the paint: at these places along the wing the strip is so wide, in metres, and here it ends
 WORN={'pc12':[(838,480,882,491),(823,517,895,532)]} # grey in the white picture, but in the colour of the body on the real one: the handle of the front door and the plate at its foot. Of their grey only a third is kept, as shade
-FRAMES={'pc24':[(540,57,633,199,0),(986,68,1058,134,1),(985,382,1062,451,1),(172,244,257,402,1)]} # doors with a wide grey frame in the white picture, which not every airline has, and whether a line may be drawn there. The last one is the frame of the front door as a piece of its own, above the first one
+FRAMES={'pc24':[(540,57,633,199,0),(986,68,1058,134,1),(985,382,1062,451,1),(172,244,257,402,1)],'e55p':[(1459,907,1496,1003,0),(972,317,1048,374,0)]} # doors with a wide grey frame in the white picture, which not every airline has, and whether a line may be drawn there. The last one is the frame of the front door as a piece of its own, above the first one
+GRILLES={'e55p':[(355,423,396,471),(308,484,347,527),(1641,76,1690,102),(1700,159,1739,222),(1705,234,1726,262)]} # openings with slats at the tail, grey in the white picture: the paint runs over them and only their shade stays, or they shine on a dark aircraft
+SLOTS={'c56x':[(338,383,398,405)],'c56p':[(334,379,394,401)]} # a row of dark slots so close together that the kit took the row for one window and left the white between them: they stay dark, and what is between them takes paint
+UNDER={'f2th','f900','f90p','c56x','c56p','e55p'} # under the panes, which are pieces of their own, the white picture has the windows once more: far away the skin closes over the panes, and there one sees these
 FLAT={'b190','dh8a'} # the engines are flat on their sides, so signs on them go straight up and not round
+TWICE,PLAIN={},{} # boxes in the picture of the body where bands are painted once more too, under those that are cut out of it: a lighter shape has the plain skin there. And plain colours at the foot of the picture that an airline may change: a name, and the box of that colour
+# A shape that we don't give away has its rows in private.json: that file stays out of the public copy of this kit (onlyHanded in tools/aircraft-source.ts), and so does the shape.
+if os.path.exists(geom.H+'/private.json'):
+    for t,r in json.load(open(geom.H+'/private.json')).items(): PARTS[t]=[({v:k for k,v in NAMES.items()}[n],*b) for n,*b in r['parts']]; BARE.update({t:r['bare']} if 'bare' in r else {}); FRAMES.update({t:r['frames']} if 'frames' in r else {}); SLOTS.update({t:r['slots']} if 'slots' in r else {}); TIPS.update({t:r['tips']} if 'tips' in r else {}); UNDER|={t} if r.get('under') is True else set(); TWICE.update({t:r['under']} if isinstance(r.get('under'),list) else {}); PLAIN.update({t:r['plain']} if 'plain' in r else {})
 def pieces(U,P): # which triangles hang together in the picture and on the aircraft
     q=np.round(np.concatenate([U.reshape(-1,2)*8,P.reshape(-1,3)/.004],1)).astype('i8'); _,v=np.unique(q,axis=0,return_inverse=True); v=v.reshape(-1,3); n=v.max()+1
     _,l=connected_components(coo_matrix((np.ones(len(v)*2),(np.r_[v[:,0],v[:,1]],np.r_[v[:,1],v[:,2]])),shape=(n,n)),False); return l[v[:,0]]
@@ -53,8 +65,9 @@ def frame(t):
     cut=[]
     for z in np.linspace(F['L1']+.2,min(1.,C1['lo'][2]),12): q=geom.across(hull,z); cut.append((q[np.abs(q[:,0])<.35][:,1].max(),np.abs(q[q[:,1]>F['win']-.4][:,0]).max()))
     top,F['R']=map(float,np.median(cut,0)); F['crown']=F['hump']=top if t in STEP else F['crown']; F['D']=F['crown']-F['belly']; F['k']=F['R']/1.975; F['L2']=C1['lo'][2] # there is no rear door for passengers: the one for the bags
-    fin=P[np.isin(cls,(FIN,TOP))]; F['fintop']=float(fin[...,1].max()); foot=P[cls==PLANE][...,1].min(); near=lambda y:slices(P[(np.abs(cen[:,0])<.3)&(cen[:,1]>F['crown']-.5)&(cen[:,2]>F['L']*.05)&(np.abs(n[:,0])>.35)],1,y) # the straight edges of the fin, between the fillet at its foot and the pod at its top
-    y=np.linspace(F['crown']+.45*(foot-F['crown']),foot-.12*(foot-F['crown']),12); e=near(y); F['le'],F['te']=(np.polyfit(y,q,1).tolist() for q in e); y=np.linspace(F['crown']+.12*(F['fintop']-F['crown']),F['fintop']-.05,14); F['lines']=np.c_[y,np.array(near(y)).T].tolist()
+    wire=(np.ptp(P[...,2],1)>3)&(cls==0) # an aerial from the roof to the top of the fin
+    fin=P[np.isin(cls,(FIN,TOP))]; F['fintop']=float(fin[...,1].max()); foot=P[cls==PLANE][...,1].min(); near=lambda y:slices(P[(np.abs(cen[:,0])<.3)&~wire&(cen[:,1]>F['crown']-.5)&(cen[:,2]>F['L']*.05)&(np.abs(n[:,0])>.35)],1,y) # the straight edges of the fin, between the fillet at its foot and the pod at its top. Where the tailplane sits low on it, they are above that
+    head=P[cls==PLANE][...,1].max(); y=np.linspace(F['crown']+.45*(foot-F['crown']),foot-.12*(foot-F['crown']),12) if foot>(F['crown']+F['fintop'])/2 else np.linspace(head+.1*(F['fintop']-head),head+.8*(F['fintop']-head),12); e=near(y); F['le'],F['te']=(np.polyfit(y,q,1).tolist() for q in e); y=np.linspace(F['crown']+.12*(F['fintop']-F['crown']),F['fintop']-.05,14); F['lines']=np.c_[y,np.array(near(y)).T].tolist()
     F['finroot']=float(np.polyval(F['le'],F['crown'])); F['finend']=float(np.polyval(F['te'],F['crown']))
     F['chord']={}; far=np.abs(P[...,0]).max(1)
     for k,ax in ((WING,0),(PLANE,0),(TIP,1)): # the front and the rear edge at every place from the root to the end, with the polished strip in front
@@ -96,15 +109,22 @@ def bare(a,base): # glass, rubber, metal, grilles: what stays as the model has i
         m=cls==k; q=lum[m]; level[m]=l=np.percentile(q,90) if k==SPIN else np.percentile(q[q>180],70)
         if k==SPIN: continue
         off=m&((lum<.80*l)|(sat>26)); off|=binary_closing(off,np.ones((9,9)))&m if k==TIP else False; core=binary_opening(off,np.ones((5,5))); wide=binary_propagation(core,mask=binary_dilation(core,iterations=4)&m&((lum<.92*l)|(sat>18))); holes=binary_fill_holes(wide)&~wide; lab,num=label(holes); size=np.bincount(lab.ravel()); wide|=holes&(size[lab]<900); keep|=wide # a light blind in a dark frame is part of the window
+    level=level[tuple(distance_transform_edt(cls==0,return_distances=False,return_indices=True))] # the first row of dots outside an island takes its colour too, and hands it on to the empty places: with a light of its own it would be a pale or a dark seam from far away
     shine=np.zeros((HT,W),'f4')
     for k,(at,wide,end) in SHEEN.get(a.t,{}).items():
         V,le,_=(np.array(q) for q in a.F['chord'][NAMES[k]]); m=a.cls==k; x=np.abs(a.P[m,0]); c=(V>.4)&(V<end-.2); le=np.interp(x,V[c],le[c])+(x-x.clip(V[c][0],V[c][-1]))*(le[c][-1]-le[c][-2])/(V[c][-1]-V[c][-2]); on=np.zeros((HT*SS,W*SS),'f4'); on[a.ys[m],a.xs[m]]=((np.interp(x,at,wide)-(a.P[m,2]-le))/.02+.5).clip(0,1)*(x<end); shine=np.maximum(shine,on.reshape(HT,SS,W,SS).sum((1,3))/np.maximum(np.bincount((a.ys[m]//SS).astype(int)*W+a.xs[m]//SS,minlength=HT*W).reshape(HT,W),1))
     return keep,level,shine
 def lightness(q): return q.min(2)
+def beneath(a,on,dark): # the windows that the panes hide: dark places with the body on both sides. The windscreen reaches up to the edge of the island, where it is open. A light blind in a dark window belongs to it
+    cls=np.zeros((HT,W),'i1'); cls[a.ys//SS,a.xs//SS]=a.was; body=cls[tuple(distance_transform_edt(cls==0,return_distances=False,return_indices=True))]==BODY; so=lambda q,ax:np.logical_or.accumulate(q,ax); back=lambda q,ax:np.flip(so(np.flip(q,ax),ax),ax); lies=binary_fill_holes(on)|body&so(on,1)&back(on,1)&(so(on,0)|back(on,0))
+    return binary_fill_holes(binary_closing(lies&dark&~on,np.ones((3,3))))&~on
 def finish(p,t,spec,nopanes):
-    a=p.a; S=lambda q:q.reshape(HT,SS,W,SS,*q.shape[2:]).mean((1,3)); w,h=W*SS,HT*SS; C=np.zeros((h,w,3),'f4'); K=np.zeros((h,w),'f4'); C[a.ys,a.xs]=p.C*p.A[:,None]; K[a.ys,a.xs]=p.A; on=np.zeros((h,w),'f4'); on[a.ys,a.xs]=1; k,c,on=S(K),S(C),S(on)
+    # Each pixel takes from its neighbours too, the less the farther away: between two pixels the graphics card mixes them evenly, and with the plain mean of its own four a line that climbs slowly along the body stood in steps for who looks from 4 metres away.
+    a=p.a; soft=lambda q,i:(lambda e:sum(v*np.take(e,range(j,j+q.shape[i],SS),i) for j,v in enumerate((.125,.375,.375,.125))))(np.pad(q,[(1,2) if n==i else (0,0) for n in range(q.ndim)],'edge')); S=lambda q:soft(soft(q,0),1); w,h=W*SS,HT*SS; C=np.zeros((h,w,3),'f4'); K=np.zeros((h,w),'f4'); C[a.ys,a.xs]=p.C*p.A[:,None]; K[a.ys,a.xs]=p.A; on=np.zeros((h,w),'f4'); on[a.ys,a.xs]=1; k,c,on=S(K),S(C),S(on)
     c=c/np.maximum(k,1e-6)[...,None]; k=k/np.maximum(on,1e-6); base=picture(t); keep,level,shine=bare(a,base); f=(base/level[...,None]).clip(0,1.02); g=keep&binary_erosion(keep|(on==0)) # the border of a window takes paint, but not where the island itself ends
     for x0,y0,x1,y1 in WORN.get(t,[]): f[y0:y1,x0:x1]=1-(1-f[y0:y1,x0:x1])*.35; g[y0:y1,x0:x1]=False
+    for x0,y0,x1,y1 in GRILLES.get(t,[]): g[y0:y1,x0:x1]=False
+    for x0,y0,x1,y1 in SLOTS.get(t,[]): g[y0:y1,x0:x1]=False
     if 'frames' in spec: # the paint runs over the frames, and only a line in this colour stays
         for x0,y0,x1,y1,drawn in FRAMES.get(t,[]):
             at=np.s_[y0:y1,x0:x1]; q=(lightness(base[at])<.92*level[at])&(on[at]>0); lab,_=label(q); r=lab==lab[(y1-y0)//2,:12].max(); r=binary_dilation(r)&(on[at]>0); f[at][r]=1; g[at][r]=False; deep=gaussian_filter(distance_transform_edt(np.pad(binary_fill_holes(r),1))[1:-1,1:-1],1)
@@ -113,7 +133,12 @@ def finish(p,t,spec,nopanes):
         q=nopanes(a,np.zeros_like(f),on>0) if spec['panes'] is False else np.max([nopanes(a,np.zeros_like(f),on>0,a.x(z[0]),a.x(z[1])) for z in spec['panes']] or [np.zeros_like(f)],0); q=q[...,0]>0; f[q]=np.maximum(f[q],.985); g&=~q
     near=lambda q:gaussian_filter(q.astype('f4'),.7,truncate=2); k=k*(1-near(g)/np.maximum(near(on>0),.05)).clip(0,1)*(1-shine); out=c*f*k[...,None]+base*(1-k[...,None])
     # Colour runs on over all of the empty places round an island, so that nothing shines through where a small picture is seen from far away, or where a sliver along an edge crosses from one island to the next.
-    im=Image.new('L',(W,HT)); d=ImageDraw.Draw(im); [d.polygon([tuple(map(float,q-.5)) for q in T],fill=1) for T in a.rest]; full=((np.asarray(im)>0)&(np.arange(HT)[:,None]<=HT-24))|(on>0); dist,(j,i)=distance_transform_edt(~full,return_indices=True); m=(dist>0)&(on[j,i]>0)&(np.arange(HT)[:,None]<=HT-24); out[m]=out[j[m],i[m]]
+    im=Image.new('L',(W,HT)); d=ImageDraw.Draw(im); [d.polygon([tuple(map(float,q-.5)) for q in T],fill=1) for T in a.rest]; full=((np.asarray(im)>0)&(np.arange(HT)[:,None]<=HT-24))|(on>0); dist,(j,i)=distance_transform_edt(~full,return_indices=True); m=(dist>0)&(on[j,i]>0)&(np.arange(HT)[:,None]<=HT-24); m&=~beneath(a,on>0,lightness(base)<150) if t in UNDER else True; out[m]=out[j[m],i[m]]
+    for x0,y0,x1,y1 in TWICE.get(t,[]): # what is dark there stays as the white picture has it
+        at=np.s_[y0:y1,x0:x1]; q=m[at]&(lightness(base[at])<.85*np.percentile(lightness(base[at]),95)); out[at][q]=base[at][q]
+    for name,colour in spec.get('plain',{}).items(): # and the same colour where it is painted under a band
+        x0,y0,x1,y1=PLAIN[t][name]; was=base[(y0+y1)//2,(x0+x1)//2]; to=[int(colour.lstrip('#')[i:i+2],16) for i in (0,2,4)]; out[y0:y1,x0:x1]=to
+        for x0,y0,x1,y1 in TWICE.get(t,[]): at=np.s_[y0:y1,x0:x1]; q=m[at]&(np.abs(base[at]-was).max(2)<14); out[at][q]=to
     return Image.fromarray(out.round().clip(0,255).astype('u1'))
 if __name__=='__main__':
     import sys

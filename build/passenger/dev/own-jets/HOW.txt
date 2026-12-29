@@ -1,0 +1,32 @@
+Our own jets: the Falcon 2000 (f2th), the Falcon 900 with and without winglets (f900, f90p), the Citation XLS and XLS+ (c56x, c56p) and the Phenom 300 (e55p), 28 and 29 December 2026.
+
+The makers of the game Mind the Wings drew these aircraft new, from makers' papers and from photos that were only looked at, and give them away under the GNU General Public License, version 2. No free model was used for them.
+
+Each has a folder of its own here under dev/: f2th, f900 (also makes f90p), c56x (also makes c56p) and e55p. The scripts in it hold all numbers of the aircraft, and its all.sh makes everything from them: the shape, the white picture, the three levels of detail and the lamps. own-jets has what they share: the modelling kit in kit/ (KIT.md in it says what each tool does), one script of the later steps in shared/, and togame.py for their into.py.
+
+Before that, for each of the four folders:
+1. Take a fresh copy of the whole folder that dev/ lies in, as /work/w4. A fresh one every time, because each of the four has its own version of some scripts, and they must not mix.
+2. In /work/w4:
+   npm install
+   cp -r dev/own-jets/kit . && cp -r dev/own-jets/shared/. . && cp -r dev/<folder>/kit/. .
+   The last one goes over the first two.
+3. A Python environment at /work/venv with numpy, scipy, pillow and bpy. That is Blender as a Python module, and each version of it wants one version of Python: 3.13 for bpy 5.3.
+
+Then, still in /work/w4:
+   bash dev/f2th/all.sh
+   bash dev/f900/all.sh, and bash dev/f900/all.sh f90p for the plain wing tips
+   bash dev/c56x/all.sh, and bash dev/c56x/all.sh c56p for the XLS+
+   bash dev/e55p/all.sh
+Each takes one or two minutes, the Phenom 300 about six the first time. What they make is in /work/p4: a folder for each type with model.json and Default.webp, and its entries in meta.json and lights.json.
+
+   ../venv/bin/python -I dev/<folder>/into.py ../p4 <game folder>
+puts the shape with its notice, the white picture and the entries for doors, lamps, engines, wings and windows into <game folder>/assets/aircraft. The lists meta.json, lights.json, engines.json, wings.json and windows.json have to be there already.
+
+The Phenom 300 needs one step more after that, because a few places in its picture served two parts at once. Copy the paint kit (build/paint) to <game folder>/tools/paint, then in <game folder>:
+   npm install meshoptimizer
+   node tools/paint/apart.mjs e55p
+
+   ../venv/bin/python -I dev/<folder>/facts.py
+writes facts.json: the measures that the rules of the game need, each with where it comes from. With TYPE=f90p or TYPE=c56p in front it does so for the plain wing tips or the XLS+.
+
+Where the numbers come from: f2th, f900 and c56x have them in measures.json, with a word about the source of each table and which ones were guesses. For e55p they stand in its scripts. A registration such as N34PC or a long number in a remark names the photo in which something was seen. The photos themselves are not here, and nothing here needs them.

@@ -93,7 +93,8 @@ class Painter:
         s.lay(m,al,c)
     def image(s,m,im,cx,cy,h,U,V): # a drawing on the points m; U runs to the right as one reads it, V up, in metres; centre and height
         d=drawing(im); w=h*d.width/d.height; r=math.radians(im.get('rot',0)); u,v=U[m]-cx,V[m]-cy; u,v=u*math.cos(r)+v*math.sin(r),-u*math.sin(r)+v*math.cos(r)
-        px=max(2.,1/s.texel()); n=max(8,int(h*px)); k=n/d.height; a=np.asarray(d.resize((max(1,round(d.width*k)),n),Image.LANCZOS).convert('RGBA')).astype('f4'); a=np.pad(a,((2,2),(2,2),(0,0))); a[...,:3]*=a[...,3:]/255; x=(u/w+.5)*(a.shape[1]-4)+1.5; y=(.5-v/h)*(a.shape[0]-4)+1.5
+        dots=((np.abs(u)<w/2)&(np.abs(v)<h/2)).sum()/(w*h); px=max(2.,1/s.texel(),min(dots,9e5)**.5 if s.a.small else 0); n=max(8,int(h*px)); # `dots`: how many lie on a square metre here. A place with a finer picture of its own shows a drawing sharper
+        k=n/d.height; a=np.asarray(d.resize((max(1,round(d.width*k)),n),Image.LANCZOS).convert('RGBA')).astype('f4'); a=np.pad(a,((2,2),(2,2),(0,0))); a[...,:3]*=a[...,3:]/255; x=(u/w+.5)*(a.shape[1]-4)+1.5; y=(.5-v/h)*(a.shape[0]-4)+1.5
         q=(x>0)&(y>0)&(x<a.shape[1]-1)&(y<a.shape[0]-1); i=np.nonzero(m)[0][q]; c=bil(a,x[q],y[q]); al=c[:,3:]/255*im.get('alpha',1); s.C[i]=s.C[i]*(1-al)+c[:,:3]*im.get('alpha',1); return w
     def texel(s): return s.a.F['L']/ (W*SS*.95)
 def bil(a,x,y):
@@ -204,7 +205,7 @@ def noplates(a,base): # many airlines don't have it
         if n['r']<1 or a.t not in PLATES: continue
         x0,v0,x1,v1=PLATES[a.t]; x=(a.P[:,2]-n['z0'])/n['r']; v=(a.P[:,1]-n['y'])/n['r']; m=(a.cls==ENG)&(np.abs(a.P[:,0]-n['x'])<n['r']*1.3)&(x>x0)&(x<x1)&(v>v0)&(v<v1); q[a.ys[m]//SS,a.xs[m]//SS]=True
     base=base.copy(); base[q]=np.median(base[q],0); return base
-GROUPS={'small':['cl60','e35l','pc24','pc12','b190','dh8a'],'pilatus':['pc12','pc24'],'a32x':['a319','a320','a321','a20n','a21n'],'b73x':['b737','b738','b739','b38m','b39m'],'b78':['b788','b789','b78x'],'b77':['b772','b77w','b77f'],'ejet':['e175','e75s','e190','e295'],'a33x':['a332','a333'],'wide':['a332','a333','a359','a388','b763','b76f','b772','b77w','b788','b789','b78x','b77f','b74f','b48f'],'b747':['b74f','b48f'],'cargo':['at7f','b75f','b76f','b77f','b74f','b48f']}
+GROUPS={'small':list(small.PARTS),'pilatus':['pc12','pc24'],'a32x':['a319','a320','a321','a20n','a21n'],'b73x':['b737','b738','b739','b38m','b39m'],'b78':['b788','b789','b78x'],'b77':['b772','b77w','b77f'],'ejet':['e175','e75s','e190','e295'],'a33x':['a332','a333'],'wide':['a332','a333','a359','a388','b763','b76f','b772','b77w','b788','b789','b78x','b77f','b74f','b48f'],'b747':['b74f','b48f'],'cargo':['at7f','b75f','b76f','b77f','b74f','b48f']}
 def spec_of(n): return json.load(open(f'{H}/{n}.json' if n=='test' else f'{H}/airlines/{n}.json'))
 if __name__=='__main__':
     n=sys.argv[1]

@@ -1,0 +1,678 @@
+{
+  "type": {
+    "icao": "F900",
+    "name": "Dassault Falcon 900EX / 900LX",
+    "shape_to_build": "900EX or LX with winglets as the first shape (PH-DTF is a 900EX with winglets), and the plain wing tip as a second one for 900B, 900C and older EX"
+  },
+  "axes": "x metres behind the nose tip along the body, y metres to the left of the middle, z metres above the ground, on its wheels at normal weight. Degrees for angles. All y are for the left side unless said otherwise; the right side is the mirror image.",
+  "how_measured": {
+    "text": "No three-view drawing of the maker could be reached. The points come from photos instead: the cameras of nine photos were solved together with some 90 points of the aircraft, scaled with sizes that the maker or the type certificate gives, and every traced line was cut with the solved shape.",
+    "source_words": {
+      "maker": "type certificate, manual, brochure or handbook of the maker (or of the engine maker)",
+      "photo": "measured in solved photos",
+      "guess": "by eye, from a sister part, or from a description without numbers"
+    },
+    "accuracy": "body outline 0.5 to 2 cm, width of nose 2 cm, width of the rear body 4 cm, windows, doors and panes 1 to 2 cm, intakes 1 to 2 cm, wheels 1 to 3 cm, points on wing and fin 2 to 3 cm, x of the winglet 5 cm, x of the tailplane tip 5 cm",
+    "check": "with the scale left free the photos gave a length of 20.07 against 20.21 of the maker; the scale was then set with wheelbase, window pitch and length. The front body came out like that of the 2000 within 1 to 3 cm, although it was solved from other photos",
+    "second_measuring": "Everything was measured a second time, independently: own cameras from 10 photos, no look at these numbers before, then a comparison. What differed was repaired here, and the note at that place says so."
+  },
+  "shared_with_the_other_type": [
+    {"part": "nose, cockpit glass, passenger door, probes", "says": "the same shape and the same x in both. All z are 0.015 to 0.02 higher on the 900 (bigger wheels)"},
+    {"part": "cabin body", "says": "the same round 2.50 m tube, windows of the same size and the same x for number 1 to 6; the 900 is 1.52 m longer before the body starts to narrow and has 12 windows a side, the 2000 has 9"},
+    {"part": "wing, winglet, landing lamp, belly fairing", "says": "the same parts, 0.508 m (one frame) further back on the 900 and 0.035 higher. The two flown versions agree in the second measuring within 2 cm, winglet 5 cm"},
+    {"part": "fin and tailplane", "says": "the same shape at the same x, but 0.45 m higher on the 900 (it stands on the duct of the middle engine), checked in six photos for front edge, back edge, hinge line and cap. Lower end of the fin differs"},
+    {"part": "engines", "says": "different: two big PW308C (pod 3.7 m long, 1.33 m thick) on the 2000; two slim TFE731 pods (3.15 m, 1.15 m) and a third engine in the tail on the 900"},
+    {"part": "rear body", "says": "different: the 2000 ends in a thin metal cone, the 900 in the round nozzle of the middle engine"},
+    {"part": "wheels", "says": "different sizes: main 26 inch against 29 inch"}
+  ],
+  "stance": {
+    "body_nose_down_degrees": {"value": 0.0, "source": "photo", "note": "the roof between x 6 and x 11 stays level within 1 cm; the row of windows is level"}
+  },
+  "overall": {
+    "length": {"value": 20.21, "source": "maker", "note": "EASA type certificate A.062: 20.2; maker's 900LX sheet 20.21"},
+    "span_with_winglets": {"value": 21.38, "source": "maker"},
+    "span_plain_tips": {"value": 19.33, "source": "maker", "note": "over the lamps; the metal edge of the plain tip was measured at y 9.50 to 9.54"},
+    "height": {"value": 7.55, "source": "maker", "note": "with the usual fat cap on the fin; the points here give 7.557. The maker's 900LX sheet says 7.67, no photo shows that. Plain top: 7.43"},
+    "tail_span": {"value": 7.6, "source": "photo", "note": "between 7.56 and 7.67 in six photos; a trade site says 7.74. Plus or minus 6 cm"},
+    "wheelbase": {"value": 7.9, "source": "maker"},
+    "track": {"value": 4.45, "source": "maker", "note": "middle of the left pair to middle of the right pair"},
+    "main_wheel": {
+      "diameter": {"value": 0.737, "source": "maker", "note": "tyre 29 x 7.7-15"},
+      "width": {"value": 0.196, "source": "maker"},
+      "rim_diameter": {"value": 0.38, "source": "maker"},
+      "wheels_per_leg": {"value": 2, "source": "photo"},
+      "loaded_centre_height": {"value": 0.335, "source": "photo"}
+    },
+    "nose_wheel": {
+      "diameter": {"value": 0.445, "source": "maker", "note": "tyre 17.5 x 5.75-8"},
+      "width": {"value": 0.146, "source": "maker"},
+      "rim_diameter": {"value": 0.203, "source": "maker"},
+      "wheels_per_leg": {"value": 2, "source": "photo"},
+      "loaded_centre_height": {"value": 0.2, "source": "photo"}
+    },
+    "body_width": {"value": 2.5, "source": "maker", "note": "measured 2.50"},
+    "body_height": {"value": 2.5, "source": "photo", "note": "without the belly fairing: 2.49 to 2.51"},
+    "cabin_inside_width": {"value": 2.34, "source": "maker"},
+    "cabin_inside_height": {"value": 1.88, "source": "maker"},
+    "cabin_floor_width": {"value": 1.91, "source": "maker"},
+    "door_sill": {"value": 1.52, "source": "photo", "note": "top of the metal sill plate, plus or minus 5 cm. The lower cut of the door in the skin is lower: 1.40. The cabin floor is about 0.1 m above the sill (guess)"},
+    "wing_area": {"value": 49.0, "source": "maker", "note": "our outline with the plain tip and the part inside the body gives 50.1, 2 to 3 % more"},
+    "mean_chord": {"value": {"length": 2.8877, "front_x": 9.957}, "source": "maker", "note": "from the type certificate. Our outline gives 3.01. Our front edge at the kink lies 0.17 behind the ideal line, in four photos and again in the second measuring"},
+    "highest_take_off_weight_kg": {"value": 22226, "source": "maker", "note": "49,000 lb"}
+  },
+  "body": {
+    "stations": {"columns": ["x", "z_top", "z_bottom_with_fairing", "z_bottom_body_only", "half_width", "z_widest", "source_top", "source_bottom_with_fairing", "source_bottom_body_only", "source_half_width"], "source": "photo", "note": "side line from five photos; the width of the nose is the mean of the two types' fits (they differ by up to 10 cm at x 0.5 because no photo shows the nose from straight above). The top between x 13 and 18.3 lies hidden under the duct of the middle engine. Between the stations a smooth curve. The section is round everywhere: half ellipses above and below z_widest. Behind x 17.4 the lower line was put 1 to 4 cm lower after the second measuring (eight photos)", "rows": [
+      [0, 1.78, 1.78, 1.78, 0.0, 1.78, "photo", "photo", "photo", "photo, plus or minus 3 cm"],
+      [0.02, 1.833, 1.699, 1.699, 0.05, 1.784, "photo", "photo", "photo", "photo, plus or minus 3 cm"],
+      [0.05, 1.874, 1.678, 1.678, 0.088, 1.79, "photo", "photo", "photo", "photo, plus or minus 3 cm"],
+      [0.1, 1.919, 1.659, 1.659, 0.13, 1.8, "photo", "photo", "photo", "photo, plus or minus 3 cm"],
+      [0.15, 1.959, 1.64, 1.64, 0.167, 1.81, "photo", "photo", "photo", "photo, plus or minus 3 cm"],
+      [0.2, 1.997, 1.621, 1.621, 0.2, 1.82, "photo", "photo", "photo", "photo, plus or minus 3 cm"],
+      [0.27, 2.046, 1.593, 1.593, 0.237, 1.824, "photo", "photo", "photo", "photo, plus or minus 3 cm"],
+      [0.35, 2.097, 1.561, 1.561, 0.28, 1.828, "photo", "photo", "photo", "photo, plus or minus 3 cm"],
+      [0.5, 2.182, 1.508, 1.508, 0.345, 1.836, "photo", "photo", "photo", "photo, plus or minus 3 cm"],
+      [0.65, 2.256, 1.467, 1.467, 0.414, 1.845, "photo", "photo", "photo", "photo, plus or minus 3 cm"],
+      [0.8, 2.325, 1.433, 1.433, 0.482, 1.857, "photo", "photo", "photo", "photo, plus or minus 3 cm"],
+      [1, 2.412, 1.391, 1.391, 0.57, 1.883, "photo", "photo", "photo", "photo, plus or minus 3 cm"],
+      [1.2, 2.491, 1.354, 1.354, 0.658, 1.91, "photo", "photo", "photo", "photo, plus or minus 3 cm"],
+      [1.4, 2.557, 1.324, 1.324, 0.74, 1.937, "photo", "photo", "photo", "photo, plus or minus 3 cm"],
+      [1.55, 2.605, 1.306, 1.306, 0.797, 1.964, "photo", "photo", "photo", "photo, plus or minus 3 cm"],
+      [1.65, 2.64, 1.296, 1.296, 0.828, 1.992, "photo", "photo", "photo", "photo, plus or minus 3 cm"],
+      [1.75, 2.679, 1.287, 1.287, 0.857, 2.02, "photo", "photo", "photo", "photo"],
+      [1.85, 2.727, 1.279, 1.279, 0.881, 2.048, "photo", "photo", "photo", "photo"],
+      [1.95, 2.791, 1.27, 1.27, 0.899, 2.076, "photo", "photo", "photo", "photo"],
+      [2.05, 2.873, 1.261, 1.261, 0.908, 2.097, "photo", "photo", "photo", "photo"],
+      [2.15, 2.969, 1.251, 1.251, 0.912, 2.111, "photo", "photo", "photo", "photo"],
+      [2.25, 3.065, 1.241, 1.241, 0.916, 2.125, "photo", "photo", "photo", "photo"],
+      [2.35, 3.149, 1.234, 1.234, 0.926, 2.139, "photo", "photo", "photo", "photo"],
+      [2.45, 3.213, 1.228, 1.228, 0.946, 2.153, "photo", "photo", "photo", "photo"],
+      [2.55, 3.261, 1.224, 1.224, 0.974, 2.168, "photo", "photo", "photo", "photo"],
+      [2.7, 3.316, 1.219, 1.219, 1.023, 2.192, "photo", "photo", "photo", "photo"],
+      [2.85, 3.364, 1.213, 1.213, 1.074, 2.216, "photo", "photo", "photo", "photo"],
+      [3, 3.408, 1.206, 1.206, 1.114, 2.24, "photo", "photo", "photo", "photo"],
+      [3.15, 3.444, 1.199, 1.199, 1.134, 2.273, "photo", "photo", "photo", "photo"],
+      [3.3, 3.476, 1.193, 1.193, 1.139, 2.306, "photo", "photo", "photo", "photo"],
+      [3.5, 3.511, 1.184, 1.184, 1.149, 2.35, "photo", "photo", "photo", "photo"],
+      [3.75, 3.547, 1.169, 1.169, 1.193, 2.37, "photo", "photo", "photo", "photo"],
+      [4, 3.577, 1.156, 1.156, 1.246, 2.39, "photo", "photo", "photo", "photo"],
+      [4.5, 3.62, 1.147, 1.147, 1.277, 2.384, "photo", "photo", "photo", "photo"],
+      [5, 3.643, 1.15, 1.15, 1.248, 2.396, "photo", "photo", "photo", "photo"],
+      [5.5, 3.649, 1.147, 1.147, 1.229, 2.398, "photo", "photo", "photo", "photo"],
+      [6, 3.647, 1.141, 1.141, 1.226, 2.394, "photo", "photo", "photo", "photo"],
+      [7, 3.645, 1.065, 1.138, 1.235, 2.392, "photo", "photo", "guess", "photo"],
+      [8, 3.653, 1.01, 1.149, 1.245, 2.401, "photo", "photo", "guess", "photo"],
+      [9, 3.656, 0.94, 1.16, 1.25, 2.408, "photo", "photo", "guess", "photo"],
+      [10, 3.654, 0.94, 1.16, 1.25, 2.407, "photo", "photo", "guess", "photo"],
+      [11, 3.658, 0.888, 1.143, 1.249, 2.401, "photo", "photo", "guess", "photo"],
+      [12, 3.659, 1.062, 1.134, 1.249, 2.396, "photo", "photo", "guess", "photo"],
+      [12.5, 3.649, 1.127, 1.148, 1.25, 2.388, "photo", "photo", "guess", "photo"],
+      [13, 3.631, 1.158, 1.181, 1.248, 2.371, "guess", "photo", "guess", "photo, plus or minus 4 cm"],
+      [13.5, 3.615, 1.198, 1.227, 1.228, 2.413, "guess", "photo", "guess", "photo, plus or minus 4 cm"],
+      [14, 3.608, 1.262, 1.283, 1.177, 2.481, "guess", "photo", "guess", "photo, plus or minus 4 cm"],
+      [14.5, 3.603, 1.347, 1.352, 1.105, 2.552, "guess", "photo", "guess", "photo, plus or minus 4 cm"],
+      [15, 3.595, 1.439, 1.439, 1.024, 2.636, "guess", "photo", "photo", "photo, plus or minus 4 cm"],
+      [15.5, 3.586, 1.544, 1.544, 0.94, 2.728, "guess", "photo", "photo", "photo, plus or minus 4 cm"],
+      [16, 3.578, 1.667, 1.667, 0.857, 2.82, "guess", "photo", "photo", "photo, plus or minus 4 cm"],
+      [16.5, 3.567, 1.798, 1.798, 0.781, 2.897, "guess", "photo", "photo", "photo, plus or minus 4 cm"],
+      [17, 3.552, 1.93, 1.93, 0.717, 2.95, "guess", "photo", "photo", "photo, plus or minus 4 cm"],
+      [17.5, 3.535, 2.056, 2.056, 0.652, 2.995, "guess", "photo", "photo", "photo, plus or minus 4 cm"],
+      [18, 3.505, 2.19, 2.19, 0.577, 3.04, "guess", "photo", "photo", "photo, plus or minus 4 cm"],
+      [18.35, 3.461, 2.291, 2.291, 0.516, 3.067, "photo", "photo", "photo", "photo, plus or minus 4 cm"],
+      [18.7, 3.398, 2.387, 2.387, 0.452, 3.087, "photo", "photo", "photo", "photo, plus or minus 4 cm"],
+      [19, 3.335, 2.463, 2.463, 0.398, 3.095, "photo", "photo", "photo", "photo, plus or minus 4 cm"],
+      [19.2, 3.291, 2.512, 2.512, 0.361, 3.098, "photo", "photo", "photo", "photo, plus or minus 4 cm"]
+    ]},
+    "sections": {"columns": ["x", "z_top", "z_bottom_body", "half_width", "z_widest", "power_above_widest", "power_below_widest", "form", "source"], "source": "photo", "note": "superellipse |y/a|^n + |z/b|^n = 1 above and below the widest place; 2 is an ellipse. Between x 1.8 and 3.3 the panes cut flat faces into it", "rows": [
+      [0.2, 1.997, 1.621, 0.2, 1.82, 2.0, 2.0, "round", "photo"],
+      [0.75, 2.302, 1.444, 0.46, 1.85, 2.0, 2.0, "egg: fuller below, narrow top", "photo"],
+      [1.5, 2.589, 1.312, 0.78, 1.95, 2.0, 2.0, "egg, a soft flat top in front of the glass", "photo"],
+      [2.0, 2.829, 1.265, 0.905, 2.09, 2.0, 2.0, "round below, seven flat panes above: use the corners of the panes", "photo"],
+      [2.5, 3.238, 1.226, 0.959, 2.16, 2.0, 2.0, "round below, seven flat panes above: use the corners of the panes", "photo"],
+      [3.0, 3.408, 1.206, 1.114, 2.24, 2.0, 2.0, "round above, sides just behind the panes a little flat", "photo"],
+      [4.0, 3.577, 1.156, 1.246, 2.39, 2.0, 2.0, "round", "photo"],
+      [6.0, 3.647, 1.141, 1.226, 2.394, 2.0, 2.0, "round", "photo"],
+      [9.0, 3.656, 1.16, 1.25, 2.408, 2.0, 2.0, "round", "photo"],
+      [12.0, 3.659, 1.134, 1.249, 2.396, 2.0, 2.0, "round", "photo"],
+      [13.5, 3.615, 1.227, 1.228, 2.413, 2.0, 2.0, "oval, taller than wide", "photo"],
+      [15.0, 3.595, 1.439, 1.024, 2.636, 2.0, 2.0, "oval, taller than wide", "photo"],
+      [16.5, 3.567, 1.798, 0.781, 2.897, 2.0, 2.0, "oval, taller than wide", "photo"],
+      [18.0, 3.505, 2.19, 0.577, 3.04, 2.0, 2.0, "oval that closes to a circle", "photo"],
+      [19.0, 3.335, 2.463, 0.398, 3.095, 2.0, 2.0, "oval that closes to a circle", "photo"]
+    ]},
+    "nose": {"value": "a sharp but rounded beak: tip radius about 4 cm, tip at z 1.78, well below the middle. Upper line almost straight to the glass, lower line fuller", "source": "photo"},
+    "radome_joint": {"columns": ["place", "x", "z"], "source": "photo", "note": "fine straight ring, upright; the whole nose cone in front of it opens. 3 latches on one side and 2 on the other (manual of the 900)", "rows": [
+      ["top", 1.71, 2.61],
+      ["middle", 1.72, 2.11],
+      ["bottom", 1.71, 1.545]
+    ]},
+    "lightning_strips": {"columns": ["x_front", "x_back", "place"], "source": "photo", "note": "thin dark or metal strips on the front of the nose cone, both sides", "rows": [
+      [0.24, 0.57, "top"],
+      [0.33, 0.58, "upper side, y 0.12 to 0.31, z 1.96 to 2.09"],
+      [0.35, 0.57, "side, z 1.76"],
+      [0.08, 0.56, "lower side, z 1.64 to 1.51"]
+    ]},
+    "belly_fairing": {
+      "side": {"columns": ["x", "z_bottom", "half_width_at_z_1_50", "power_below"], "source": "photo", "note": "measured again on 29 December. The first table was wrong: it had 1.527 at x 12.1, where a photo from right ahead shows 1.22. Seen from right ahead the sides go down straight from the body, 2.45 m across under the wing, and the lower corners are round. Keel from side views of three aircraft, plus or minus 2 cm; the lowest place lies at x 10.6 to 11.1", "rows": [
+        [5.8, 1.225, 0.45, 2.0],
+        [6.15, 1.15, 0.55, 2.0],
+        [6.5, 1.097, 0.675, 1.9],
+        [6.8, 1.076, 0.813, 1.9],
+        [7.1, 1.06, 0.944, 2.0],
+        [7.4, 1.045, 1.055, 2.15],
+        [7.7, 1.028, 1.135, 2.35],
+        [8.0, 1.01, 1.185, 2.6],
+        [8.3, 0.99, 1.21, 2.85],
+        [8.7, 0.961, 1.222, 3.05],
+        [9.1, 0.942, 1.226, 3.15],
+        [9.6, 0.932, 1.227, 3.2],
+        [10.1, 0.922, 1.227, 3.2],
+        [10.6, 0.905, 1.227, 3.2],
+        [11.1, 0.903, 1.227, 3.2],
+        [11.6, 0.97, 1.226, 3.15],
+        [12.1, 1.052, 1.224, 3.1],
+        [12.6, 1.108, 1.205, 3.0],
+        [13.1, 1.152, 1.11, 2.85],
+        [13.6, 1.207, 0.945, 2.75],
+        [14.1, 1.28, 0.795, 2.65],
+        [14.6, 1.36, 0.69, 2.6],
+        [15.1, 1.454, 0.595, 2.5],
+        [15.6, 1.567, 0.49, 2.4],
+        [16.1, 1.695, 0.37, 2.2],
+        [16.6, 1.84, 0.26, 2.0]
+      ]},
+      "front": {"value": "starts as a soft wedge at x 6.4, under window 2 and 3, and carries the landing lamp in its front face", "source": "photo"},
+      "back": {"value": "runs out in a long flat boat tail that ends about x 15.3", "source": "photo"},
+      "exhaust_or_vents": {"value": "air inlet of the cooler and its outlet lie in the lower right rear of the fairing (manual of the 900 lists them, no sizes)", "source": "maker"}
+    },
+    "tail_end": {
+      "form": {"value": "the body ends in the round nozzle of the middle engine", "source": "photo"},
+      "nozzle": {"value": {"x": 19.435, "z": 2.89, "radius": 0.33, "x_at_the_sides": 19.49, "half_width_there": 0.305, "x_at_top_and_bottom": 19.38, "z_top": 3.235, "z_bottom": 2.555}, "source": "photo", "note": "the edge is NOT flat: it reaches 11 cm further back at the left and right side than at top and bottom, in one smooth wave (the two shells of the reverser meet at top and bottom). x and radius are the means. Thin edge, dark inside. The first version had a flat ring of 0.31 at z 2.925"},
+      "joint_of_the_nozzle_part": {"value": 18.7, "source": "photo", "note": "upright ring joint, 18.67 to 18.73 in four photos; paint ends here on most aircraft and bare grey metal follows. Fainter ring joints at 18.44, 17.83 and 16.96. The first version guessed 18.35"},
+      "thrust_reverser": {"value": "only the middle engine has one: two half shells that form the last metre of the body, hinged so that they swing out to the left and to the right and meet behind the nozzle. Open they reach back to x 20.0 and stand 0.5 m above and below the middle; the hole in the side of the body begins at x 18.95. The bay of the rods lies between them at top and bottom", "source": "photo", "note": "seen open on G-ZAHS while landing"}
+    },
+    "auxiliary_power_exhaust": {"value": {"x": 16.83, "y": -0.74, "z": 2.93, "hole_diameter": 0.21, "ring_diameter": 0.26}, "source": "photo", "note": "on the RIGHT side only: a round black hole with a bright bare metal ring, just behind the end of the right engine (N1960H, TC-MKR, G-ZAHS; PH-DTF shows it too). That it is the exhaust of the auxiliary power unit is concluded from its look, no paper was found that says so"},
+    "rear_vents": {"columns": ["what", "side", "x", "y", "z", "size"], "source": "photo", "note": "y is negative on the right", "rows": [
+      ["small dark dot", "left", 16.86, 0.73, 2.86, 0.05],
+      ["round vent low", "left", 16.8, 0.592, 2.295, 0.09],
+      ["round vent low", "left", 16.76, 0.522, 2.167, 0.09],
+      ["round vent low", "left", 16.7, 0.34, 1.966, 0.09],
+      ["double louvre, 0.34 long, 0.11 high", "right", 16.81, -0.41, 2.06, 0.34],
+      ["dark panel", "right", 14.93, -0.09, 1.43, 0.15],
+      ["small dot", "right", 17.74, -0.5, 3.3, 0.04],
+      ["small dot", "right", 16.4, -0.41, 1.93, 0.04],
+      ["small dot", "right", 15.96, -0.48, 1.86, 0.04],
+      ["small dot", "right", 15.54, -0.55, 1.78, 0.04]
+    ]},
+    "roof_panel": {"value": {"x": [11.69, 12.23], "y": [0.42, 0.76], "z": 3.5}, "source": "photo", "note": "oval outline on the left shoulder of the roof, just in front of the wall of the middle intake (G-ZAHS). N317A has a wider one at the same place. The right side was not seen"}
+  },
+  "wing": {
+    "sweep_quarter_chord": {"value": {"outside_the_kink": 24.83, "inside_the_kink": 29.0}, "source": "maker", "note": "24 degrees 50 minutes and 29 degrees; measured outside 24.6"},
+    "sweep_leading_edge": {"value": {"inside_the_kink": 34.8, "outside_the_kink": 27.7}, "source": "photo"},
+    "dihedral": {"value": 0.5, "source": "maker", "note": "of the wing without load. On the ground with fuel the front edge measures level to slightly hanging: use the z of the points"},
+    "bend_in_flight": {"value": "add 0.45 * ((y-1.2)/8.4)^2 m to z; the winglet then also leans in: its tip goes from y 10.69 to about 10.5 and comes 0.06 forward (the wing is swept, so bending it up takes the tip forward)", "source": "photo", "note": "winglet tips in six photos in flight: 0.33 to 0.65 m higher, y 10.47 to 10.57"},
+    "points": {"columns": ["place", "y", "x_front", "z_front", "x_back", "z_back", "chord", "thickness_share"], "source": "photo", "note": "z on the ground, slats and flaps in. Front and back edge from at least four photos each, z from the front view of an aircraft on the ground of the 2000; checked on three 900. thickness_share measured at the root (0.11) and at the winglet (0.10), between them guessed. The back edge inside y 5.1 was moved forward by 2 to 9 cm after the second measuring (three photos from below agree)", "rows": [
+      ["middle (hidden, lines carried on)", 0, 7.433, 1.535, 12.243, 1.305, 4.81, 0.115],
+      ["root, at the fairing", 1.28, 8.323, 1.502, 12.388, 1.315, 4.065, 0.11],
+      ["quarter of the inner part", 2.4, 9.102, 1.445, 12.513, 1.32, 3.411, 0.11],
+      ["kink of the back edge", 3.7, 10.005, 1.395, 12.683, 1.325, 2.678, 0.105],
+      ["kink of the front edge, start of the outer slat", 3.79, 10.068, 1.39, 12.706, 1.325, 2.638, 0.105],
+      ["middle of the outer flap", 5.1, 10.756, 1.375, 13.055, 1.335, 2.299, 0.1],
+      ["end of the outer flap, start of the aileron", 6.44, 11.46, 1.365, 13.408, 1.345, 1.948, 0.1],
+      ["middle of the aileron", 7.75, 12.148, 1.365, 13.765, 1.36, 1.617, 0.1],
+      ["end of the aileron", 9.05, 12.831, 1.365, 14.123, 1.38, 1.292, 0.1],
+      ["end of the slat", 9.34, 12.984, 1.365, 14.203, 1.385, 1.219, 0.1]
+    ]},
+    "source_by_column": {
+      "y": "photo",
+      "x_front": "photo",
+      "z_front": "photo",
+      "x_back": "photo",
+      "z_back": "photo, plus or minus 4 cm",
+      "thickness_share": "guess between root and tip"
+    },
+    "top_of_the_wing_seen_from_the_front": {"columns": ["y", "z_highest"], "source": "photo", "note": "height of the crest of the upper skin at that y: a check for the thickness and the setting angle", "rows": [
+      [1.45, 1.675],
+      [2.8, 1.595],
+      [3.8, 1.51],
+      [6.6, 1.475],
+      [8.86, 1.445],
+      [9.63, 1.421]
+    ]},
+    "setting_angle": {"value": {"root": 2.6, "kink": 1.4, "tip": -0.7}, "source": "photo", "note": "front edge up is plus; calculated from the points, plus or minus 0.7"},
+    "section_form": {"value": "front third full and round (nose radius about 1.5 % of the chord), flat top, thin and slightly hollow underneath near the back edge", "source": "guess", "note": "supercritical form, no section drawing found"},
+    "leading_edge_metal": {"value": "bare polished metal the whole way from the fairing to the winglet, slats included, 14 % of the chord deep on top; the winglet has a metal front edge too. Warm air, no black rubber", "source": "photo"},
+    "slats": {
+      "inner": {"value": "y 1.40 to 3.74, moves", "source": "photo", "note": "N7600P from below, slats out"},
+      "outer": {"value": {"y_from": 3.79, "y_to": 9.34, "chord_share": 0.14, "forward_when_out": 0.12, "down_when_out": 0.25}, "source": "photo", "note": "one long piece with a slanting inner end; 7 dark tracks show in the slot from below. chord_share is by eye. Parked aircraft stand with slats in or out: both seen. Measured again on three aircraft with slats out: the front edge goes 0.25 down (0.22 to 0.31) and 0.15 forward at the inner end, 0.08 at the outer end. The inner slat, where there is one, moves the same"}
+    },
+    "flaps": {"columns": ["flap", "corner", "x", "y", "source"], "source": "photo", "note": "seen from below (N7600P), where the slot is. On the upper side the flap goes under the skin; only the last 10 to 12 % of the chord show (guess). Single slotted, slides back and down", "rows": [
+      ["inner", "front inner", 11.748, 1.3, "photo"],
+      ["inner", "front outer", 12.008, 3.72, "photo"],
+      ["inner", "back outer", 12.683, 3.7, "photo"],
+      ["inner", "back inner", 12.383, 1.25, "photo"],
+      ["outer", "front inner", 12.018, 3.76, "photo"],
+      ["outer", "front outer", 13.038, 6.44, "photo"],
+      ["outer", "back outer", 13.408, 6.44, "photo"],
+      ["outer", "back inner", 12.693, 3.74, "photo"]
+    ]},
+    "flap_share_of_chord": {"columns": ["y", "share"], "source": "photo", "note": "on the lower side; aileron 0.23 (guess)", "rows": [
+      [1.28, 0.158],
+      [3.7, 0.253],
+      [4.98, 0.232],
+      [6.44, 0.19]
+    ]},
+    "flap_angles": {"value": [0, 7, 20, 48], "source": "maker", "note": "type certificate data sheet EASA A.062, issue 10, for the 900EX and its later kinds; 40 belongs to the oldest 900"},
+    "aileron": {"columns": ["corner", "x", "y"], "source": "photo", "note": "ends measured in photos from below; hinge line at 77 % of the chord is a guess", "rows": [
+      ["front inner", 12.978, 6.47],
+      ["front outer", 13.818, 9.03],
+      ["back outer", 14.123, 9.05],
+      ["back inner", 13.413, 6.47]
+    ]},
+    "airbrakes": {"columns": ["panel", "y_from", "y_to", "share_of_chord_front", "share_of_chord_back", "source"], "source": "photo", "note": "three panels on each wing (crew manual), hinged in front. The two outer ones were measured standing up on G-ZAHS after landing (the 900 and the 2000 have the same wing); PH-DTF shows the same two. The inner one stayed down in both photos, so its place is a guess. In those photos their back edge stood about 0.15 m above the wing", "rows": [
+      [1, 1.75, 3.55, 0.64, 0.76, "guess"],
+      [2, 3.9, 5.0, 0.62, 0.75, "photo for y, guess for the shares"],
+      [3, 5.0, 6.03, 0.62, 0.75, "photo for y, guess for the shares"]
+    ]},
+    "flap_track_fairings": {"columns": ["x_front", "x_back", "y", "z_low", "width"], "source": "photo", "note": "x and y measured; z_low and width by eye. Thin blades, not canoes. Only the third sticks out behind the wing, 0.4 m. The fourth is a small bracket", "rows": [
+      [11.948, 12.538, 2.4, 1.165, 0.09],
+      [11.998, 12.708, 3.7, 1.155, 0.09],
+      [12.468, 13.408, 4.94, 1.135, 0.09],
+      [12.958, 13.438, 6.45, 1.215, 0.05]
+    ]},
+    "winglet": {
+      "front_edge": {"columns": ["x", "y", "z"], "source": "photo", "note": "on the ground. x moved back by 6 cm after the second measuring (parked aircraft: five photos give the tip at 15.21 to 15.48, mean 15.33; two in flight and the 2000 lead to 15.36); plus or minus 5 cm. y and z agreed to 2 cm", "rows": [
+        [12.984, 9.34, 1.365],
+        [13.158, 9.62, 1.37],
+        [13.338, 9.9, 1.38],
+        [13.468, 10.04, 1.445],
+        [13.618, 10.16, 1.525],
+        [13.768, 10.27, 1.625],
+        [13.908, 10.33, 1.735],
+        [14.068, 10.39, 1.895],
+        [14.288, 10.45, 2.115],
+        [14.498, 10.51, 2.335],
+        [14.668, 10.56, 2.515],
+        [14.838, 10.61, 2.685],
+        [15.008, 10.66, 2.865],
+        [15.058, 10.67, 2.915]
+      ]},
+      "back_edge": {"columns": ["x", "y", "z"], "source": "photo", "note": "on the ground. x moved back by 6 cm after the second measuring (parked aircraft: five photos give the tip at 15.21 to 15.48, mean 15.33; two in flight and the 2000 lead to 15.36); plus or minus 5 cm. y and z agreed to 2 cm", "rows": [
+        [14.21, 9.36, 1.385],
+        [14.277, 9.66, 1.39],
+        [14.313, 9.91, 1.4],
+        [14.398, 9.98, 1.44],
+        [14.508, 10.1, 1.525],
+        [14.578, 10.19, 1.615],
+        [14.648, 10.27, 1.715],
+        [14.728, 10.34, 1.885],
+        [14.828, 10.4, 2.055],
+        [14.938, 10.45, 2.225],
+        [15.038, 10.5, 2.405],
+        [15.148, 10.56, 2.575],
+        [15.248, 10.61, 2.755],
+        [15.358, 10.686, 2.995]
+      ]},
+      "tip": {"value": "cut nearly square, 0.30 m long, rounded front corner; the back corner is the highest point", "source": "photo"},
+      "thickness": {"value": {"foot": 0.1, "middle": 0.08, "tip": 0.04}, "source": "photo", "note": "from the front view"},
+      "lean_outward_degrees": {"value": 16, "source": "photo", "note": "from upright, straight upper part"},
+      "form": {"value": "blended: the wing curves up in an arc of about 0.6 m radius, no corner. 1.6 m high. Front edge swept back about 45 degrees seen from the side", "source": "photo"}
+    },
+    "plain_tip": {
+      "outline": {"columns": ["x", "y", "z"], "source": "photo", "note": "mean of N7600P from below and CS-DLH from the side. With the bulge of the lamp glass the maker counts 9.665. Checked on N7600P by comparing left and right tip with the ends of the slats: 9.51 to 9.57", "rows": [
+        [12.984, 9.34, 1.365],
+        [13.128, 9.46, 1.37],
+        [13.548, 9.51, 1.38],
+        [13.908, 9.53, 1.385],
+        [14.258, 9.54, 1.39]
+      ]},
+      "form": {"value": "cut off almost straight along the flight line, upper and lower skin meet in a soft edge; clear glass with the lamps fills the front corner, x 13.06 to 13.49", "source": "photo"}
+    },
+    "fuel_cap": {"value": [11.708, 6.0, 1.475], "source": "guess", "note": "one gravity filler on top of each wing (manual), place not measured"}
+  },
+  "fin": {
+    "front_edge": {"columns": ["x", "z"], "source": "photo", "note": "starts from the top of the duct of the middle engine with a short curve. From x 16.17 on it is the front edge of the 2000, 0.45 higher: that fits six photos to 2 cm, the first version lay 3 to 5 cm too far forward. Under the cap it runs on at the same slope", "rows": [
+      [15.6, 4.7],
+      [15.815, 4.768],
+      [16.0, 4.93],
+      [16.168, 5.105],
+      [16.446, 5.404],
+      [16.997, 5.972],
+      [17.553, 6.549],
+      [17.975, 6.988]
+    ]},
+    "top_plain": {"columns": ["x", "z"], "source": "photo", "note": "the plain top of the 2000, 0.45 higher. Checked on N317A, seen from ahead: highest skin at 7.40, plus or minus 3 cm. On such an aircraft the red beacon stands on this top (see lamps) and not on the duct", "rows": [
+      [17.975, 6.988],
+      [17.995, 7.028],
+      [18.208, 7.278],
+      [18.289, 7.348],
+      [18.385, 7.384],
+      [18.514, 7.408],
+      [18.833, 7.425],
+      [19.233, 7.43],
+      [19.504, 7.398],
+      [19.384, 7.029]
+    ]},
+    "top_fat_cap": {"columns": ["x", "z"], "source": "photo", "note": "the cap of the 2000, 0.45 higher: 0.36 m wide, 1.88 m long. Fits LX-LXL, OO-GPE, N1960H, TC-MKR and PH-DTF; the first version had taken the longer cap of G-ZAHS for all. Highest point 7.557, the maker says 7.55", "rows": [
+      [18.07, 7.19],
+      [17.8, 7.28],
+      [17.72, 7.37],
+      [17.9, 7.48],
+      [18.26, 7.557],
+      [18.85, 7.55],
+      [19.6, 7.497],
+      [19.546, 7.325],
+      [19.512, 7.239],
+      [19.016, 7.105],
+      [18.37, 7.12]
+    ]},
+    "back_edge": {"columns": ["x", "z"], "source": "photo", "note": "the back edge of the 2000, 0.45 higher; fits six photos to 1 to 3 cm", "rows": [
+      [19.504, 7.398],
+      [19.384, 7.029],
+      [19.117, 6.004],
+      [18.766, 4.879]
+    ]},
+    "rudder": {"columns": ["place", "x", "z"], "source": "photo", "note": "as on the 2000, 0.45 higher; the hinge line fits in four photos. Its top edge runs level at z 7.10 under the cap. Three small dark hinge covers at (18.88, 6.84), (18.51, 5.84), (18.24, 5.07)", "rows": [
+      ["hinge top", 19.016, 7.1],
+      ["hinge middle", 18.605, 6.031],
+      ["hinge bottom", 18.201, 4.969],
+      ["bottom back", 18.754, 4.932]
+    ]},
+    "back_edge_below_tailplane": {"columns": ["x", "z"], "source": "photo", "note": "straight, slants FORWARD towards the bottom and meets the body just in front of the nozzle: the opposite of the 2000. Its flat face is 0.12 m wide under the tailplane, narrows to nothing at z 4 and is sharp from there to the body (seen from right behind)", "rows": [
+      [18.623, 4.605],
+      [18.5, 4.18],
+      [18.32, 3.5]
+    ]},
+    "bullet": {"columns": ["x", "z"], "source": "photo", "note": "end measured, form as on the 2000. Glass of the white rear lamp at its end", "rows": [
+      [18.65, 4.62],
+      [19.05, 4.8],
+      [19.23, 4.745],
+      [19.04, 4.7]
+    ]},
+    "vor_plates": {"value": {"corners_x_y": [[18.32, 0.075], [18.62, 0.075], [18.67, 0.212], [18.395, 0.212]], "z": 6.855, "thickness": 0.02, "y_tip": 0.212, "foot": {"x": [18.18, 18.7], "height": 0.045}}, "source": "photo", "note": "as on the 2000, 0.45 higher; seen in three photos of the 900. One thin LEVEL blade on each side on a flat oval foot. The grey or dark parallelogram that photos show below it is its shadow"},
+    "static_wicks": {"columns": ["x", "z"], "source": "photo", "note": "two, as on the 2000; the upper one was seen on PH-DTF and G-ZAHS", "rows": [
+      [19.6, 7.115],
+      [19.445, 6.689]
+    ]},
+    "thickness": {"columns": ["z", "half_width"], "source": "guess", "rows": [
+      [5.0, 0.13],
+      [5.9, 0.1],
+      [7.0, 0.075]
+    ]},
+    "ventral_fins": {"value": "none", "source": "photo"},
+    "top_fat_cap_long": {"columns": ["x", "z"], "source": "photo", "note": "only G-ZAHS (Royal Air Force): the front end reaches 15 to 20 cm further forward and the cap is a little higher. Not for other aircraft", "rows": [
+      [18.1, 7.165],
+      [17.8, 7.245],
+      [17.6, 7.32],
+      [17.53, 7.42],
+      [17.62, 7.52],
+      [17.86, 7.575],
+      [18.28, 7.61],
+      [18.9, 7.595],
+      [19.52, 7.535],
+      [19.42, 7.13],
+      [18.104, 7.105]
+    ]}
+  },
+  "tailplane": {
+    "points": {"columns": ["place", "x", "y", "z"], "source": "photo", "note": "measured again on 29 December, as it stands on the ground: trimmed about 6 degrees nose down (plus or minus 1.5) on all four parked or taxiing aircraft. The back edge at the fin was half a metre too far aft in the first table (19.17): four solved cameras give 18.52 to 18.75. Hangs down 3.7 degrees. Tip plus or minus 3 cm", "rows": [
+      ["front edge at the fin", 16.33, 0.16, 4.57],
+      ["front edge, a kink near the fin", 16.43, 0.4, 4.555],
+      ["front edge at the tip", 19.025, 3.72, 4.35],
+      ["widest point", 19.16, 3.79, 4.34],
+      ["back corner of the tip", 20.212, 3.72, 4.475],
+      ["back edge at the fin", 18.65, 0.16, 4.84]
+    ]},
+    "elevator": {"columns": ["corner", "x", "y"], "source": "photo", "note": "measured again with the tailplane. It ends at 60 % of the half span; the part of the back edge outside of it is fixed (seen in I-MIRL and TC-MKR). On one parked aircraft it hung down a little", "rows": [
+      ["front inner", 17.94, 0.15],
+      ["front outer", 19.02, 2.3],
+      ["back outer", 19.59, 2.3],
+      ["back inner", 18.65, 0.16]
+    ]},
+    "thickness_share": {"value": 0.09, "source": "guess"},
+    "tip": {"value": "front corner round (radius about 0.25 m), side edge straight", "source": "photo"},
+    "trim": {"value": 6, "source": "photo", "note": "degrees nose down on the ground"},
+    "material": {"value": "front edge painted or metal differs between aircraft; most show a bright metal strip", "source": "photo"},
+    "static_wicks": {"value": "2 or 3 on the fixed outer part of each back edge, none inside", "source": "photo"},
+    "gap": {"value": "dark crescent between fin and root of the tailplane, 1 to 2 cm, because the tailplane turns", "source": "photo"}
+  },
+  "engines": {
+    "type": {"value": "3 x Honeywell (AlliedSignal) TFE731-60", "source": "maker", "note": "EX and LX. 900 and 900B: TFE731-5"},
+    "pod": {"columns": ["x", "radius", "y", "z"], "source": "photo", "note": "circle at each x (rest 7 to 25 mm); the lower half is a little fuller by eye. Converges 2 degrees to the back. The first five rows are the lip and the end of the polished metal, measured again", "rows": [
+      [13.03, 0.408, 1.786, 2.925],
+      [13.05, 0.441, 1.784, 2.921],
+      [13.085, 0.468, 1.781, 2.916],
+      [13.13, 0.487, 1.777, 2.91],
+      [13.2, 0.497, 1.776, 2.911],
+      [13.35, 0.515, 1.774, 2.906],
+      [13.5, 0.534, 1.769, 2.9],
+      [13.7, 0.56, 1.763, 2.891],
+      [13.9, 0.567, 1.755, 2.885],
+      [14.1, 0.573, 1.748, 2.879],
+      [14.5, 0.556, 1.733, 2.871],
+      [14.7, 0.531, 1.724, 2.869],
+      [14.9, 0.506, 1.715, 2.867],
+      [15.3, 0.456, 1.696, 2.867],
+      [15.5, 0.418, 1.686, 2.869],
+      [15.7, 0.381, 1.676, 2.872],
+      [16.15, 0.292, 1.651, 2.883]
+    ]},
+    "toe_and_tilt": {"value": {"axis_goes_in_towards_the_back_degrees": 2.4, "axis_tilt_degrees": 0.8, "note": "front end higher than the middle by 5 cm"}, "source": "photo"},
+    "intake_ring": {"value": {"x": 13.03, "radius_at_the_front": 0.408, "inner_radius": 0.377, "metal_depth": 0.1, "back_edge_of_metal_x": 13.13, "radius_at_the_back_edge_of_metal": 0.488}, "source": "photo", "note": "measured again by itself: the round front line and the end of the metal were fitted as circles in five photos, plus or minus 1.5 cm in x, 0.5 cm in radius"},
+    "fan": {
+      "diameter": {"value": 0.78, "source": "maker", "note": "0.770 in another source"},
+      "blades": {"value": 22, "source": "maker", "note": "NASA report on this engine"},
+      "depth_behind_the_ring": {"value": 0.6, "source": "guess"},
+      "spinner_diameter": {"value": 0.27, "source": "guess"}
+    },
+    "nozzle": {"value": {"x": 16.15, "radius": 0.285, "z": 2.883}, "source": "photo", "note": "plain round end, no reverser on the side engines; dark inside with a short cone"},
+    "cowling_joints": {"value": [13.3, 15.5], "source": "guess", "note": "ring joints; the intake piece and the nozzle piece"},
+    "pylon": {"columns": ["place", "x", "y", "z"], "source": "photo", "note": "thick, level, with a pointed front that sticks out ahead of the intake and a long pointed end behind the nozzle; ends measured, y of the front by eye. Height about 0.28 m at the body (guess)", "air_opening": {"value": {"x": 12.75, "y": [1.13, 1.28], "z": [2.86, 2.935]}, "source": "photo", "note": "dark rectangular air inlet, 0.15 wide and 0.075 high, in the blunt front of the beak (N317A, G-ZAHS, both left). Seen from ahead the beak is a rounded nose 0.3 m high; only from above or from the side it looks sharp"}, "rows": [
+      ["front beak", 12.72, 1.3, 2.87],
+      ["front at the pod", 13.35, 1.35, 2.88],
+      ["back at the pod", 16.2, 1.42, 2.86],
+      ["back beak", 16.81, 0.74, 2.835]
+    ]},
+    "cowl_vent": {"value": [13.21, 0.78, 3.35], "source": "photo", "note": "small vent on the pylon side of the pod, seen on the right"},
+    "middle_engine": {
+      "intake_ring": {"value": {"x": 12.67, "z": 4.245, "radius_at_the_front": 0.415, "inner_radius": 0.387, "metal_depth": 0.1, "back_edge_of_metal_x": 12.77, "outer_radius": 0.484}, "source": "photo", "note": "round mouth above the roof, front edge upright; measured again as circles in four photos, plus or minus 1.2 cm. The lip is a round bead: 0.415 is its front line, 0.484 its thickest place at the end of the metal, 0.387 the edge of the hole (the first version had 0.42). Lowest place of the ring z 3.765; a short upright wall with its front edge at x 12.73 joins it to the roof"},
+      "duct": {"columns": ["x", "z_top", "half_width", "z_centre", "source_half_width"], "source": "photo", "note": "round tube on top, straight sides down into the roof with a soft fillet of 0.15 m. Behind x 15.6 the top becomes the foot of the fin", "rows": [
+        [12.67, 4.66, 0.415, 4.245, "photo"],
+        [12.71, 4.715, 0.463, 4.248, "photo"],
+        [12.77, 4.738, 0.484, 4.254, "photo"],
+        [13.1, 4.77, 0.457, 4.31, "photo"],
+        [13.4, 4.79, 0.44, 4.35, "photo"],
+        [14.0, 4.767, 0.39, 4.38, "photo"],
+        [14.6, 4.727, 0.35, 4.37, "photo"],
+        [15.1, 4.71, 0.32, 4.36, "guess"],
+        [15.55, 4.7, 0.28, 4.33, "guess"],
+        [16.2, 4.7, 0.24, 4.3, "guess"],
+        [17.0, 4.6, 0.2, 4.2, "guess"],
+        [18.3, 4.45, 0.15, 4.1, "guess"]
+      ]},
+      "joint": {"columns": ["x", "z"], "source": "photo", "note": "upright joint behind the intake piece", "rows": [
+        [13.21, 4.744],
+        [13.34, 3.52]
+      ]},
+      "grille": {"value": {"x": [15.2, 15.7], "z": [4.09, 4.165]}, "source": "photo", "note": "long narrow grille on both sides"},
+      "fan_and_nozzle": {"value": "the same engine as at the sides; the air goes down through an S-shaped duct to the tail", "source": "maker"}
+    },
+    "gap_to_the_body": {"value": {"smallest": 0.05, "x": [13.7, 14.1]}, "source": "photo", "note": "calculated from pod and body, plus or minus 4 cm; the pylon with a soft fillet closes it"}
+  },
+  "cockpit_windows": {
+    "panes": {"columns": ["pane", "corner", "x", "y", "z"], "source": "photo", "note": "corners of the dark glass; mirror front, middle and rear for the right side: SEVEN panes in all. All flat. Corners rounded 2 to 3 cm. The posts between them are painted like the body, 8 to 10 cm wide; the same as on the 2000 to 1 to 3 cm", "rows": [
+      ["centre (one pane over the middle)", "top left", 2.331, 0.157, 3.104],
+      ["centre (one pane over the middle)", "top right", 2.331, -0.157, 3.104],
+      ["centre (one pane over the middle)", "bottom right", 1.836, -0.173, 2.694],
+      ["centre (one pane over the middle)", "bottom left", 1.836, 0.173, 2.694],
+      ["front left", "top inner", 2.361, 0.243, 3.103],
+      ["front left", "top outer", 2.593, 0.553, 3.103],
+      ["front left", "bottom outer", 2.166, 0.667, 2.697],
+      ["front left", "bottom inner", 1.849, 0.277, 2.683],
+      ["middle left", "top front", 2.686, 0.605, 3.098],
+      ["middle left", "top back", 2.904, 0.745, 3.108],
+      ["middle left", "bottom back", 2.582, 0.906, 2.708],
+      ["middle left", "bottom front", 2.286, 0.714, 2.698],
+      ["rear left", "top front", 3.0, 0.78, 3.093],
+      ["rear left", "top back", 3.257, 0.832, 3.108],
+      ["rear left", "bottom back", 3.315, 1.052, 2.738],
+      ["rear left", "bottom front", 2.721, 0.923, 2.713]
+    ]},
+    "rear_pane": {"value": "leans the other way: its back edge slants backwards towards the bottom, so the last pane is a trapezium", "source": "photo"},
+    "opening": {"value": "the middle panes left and right open (guess); no visible handle outside", "source": "guess"},
+    "wipers": {"value": "two, parked flat at the foot of the front left and front right pane, arm about 0.35 m, pivot near (1.95, 0.55, 2.67)", "source": "photo"}
+  },
+  "cabin_windows": {
+    "number_each_side": {"value": 12, "source": "maker"},
+    "middles": {"columns": ["number", "x", "y", "z"], "source": "photo", "note": "pitch 0.508 m, but 0.57 before and behind the window with the exit", "rows": [
+      [1, 5.871, 1.206, 2.665],
+      [2, 6.38, 1.206, 2.665],
+      [3, 6.881, 1.206, 2.665],
+      [4, 7.391, 1.206, 2.665],
+      [5, 7.898, 1.206, 2.665],
+      [6, 8.403, 1.206, 2.665],
+      [7, 8.913, 1.206, 2.665],
+      [8, 9.48, 1.206, 2.665],
+      [9, 10.045, 1.206, 2.665],
+      [10, 10.553, 1.206, 2.665],
+      [11, 11.06, 1.206, 2.665],
+      [12, 11.575, 1.206, 2.665]
+    ]},
+    "glass": {"value": {"width": 0.275, "height": 0.357, "corner_radius": 0.125}, "source": "photo", "note": "upright rounded oblong, almost an egg"},
+    "frame": {"value": {"width": 0.3, "height": 0.38}, "source": "maker", "note": "opening in the skin; grey rim"},
+    "blank_plugs": {"value": [[12.26, 1.196, 2.667]], "source": "photo", "note": "NOT a small plug: a window closed with paint, as big as a window, round, about 0.38 m, only a fine ring to be seen. At x 12.26 on G-ZAHS, at 12.55 on LX-LXL; most aircraft show none"}
+  },
+  "doors": {
+    "passenger": {
+      "side": "left",
+      "clear_opening": {"value": {"width": 0.8, "height": 1.72}, "source": "maker", "note": "the maker's 900LX sheet says 1.70"},
+      "cut_in_the_skin": {"value": {"x": [3.888, 4.689], "z": [1.4, 3.195]}, "source": "photo"},
+      "outer_line_of_the_frame": {"value": {"x": [3.846, 4.733], "z": [1.373, 3.233], "corner_radius": 0.15}, "source": "photo", "note": "grey seal line 3 to 4 cm wide"},
+      "corners": {"columns": ["place", "x", "y", "z"], "source": "photo", "note": "on the skin of the body", "rows": [
+        ["top front", 3.845, 0.933, 3.094],
+        ["top", 4.25, 0.876, 3.233],
+        ["top back", 4.721, 1.016, 3.111],
+        ["back middle", 4.733, 1.239, 2.262],
+        ["bottom back", 4.736, 0.878, 1.519],
+        ["bottom", 4.274, 0.695, 1.373],
+        ["bottom front", 3.863, 0.839, 1.506],
+        ["front middle", 3.846, 1.187, 2.245]
+      ]},
+      "handle_panel": {"value": {"x": [4.2, 4.42], "z": [1.57, 1.82]}, "source": "photo"},
+      "sill": {"value": 1.52, "source": "photo"},
+      "opens": {"value": "swings out and down round its lower edge, stairs are built into its inside; lifted by an electric motor", "source": "maker"},
+      "number_of_steps": {"value": 6, "source": "photo", "note": "treads on the door, without the sill plate"},
+      "steps": {"columns": ["tread", "y", "z", "x_from", "x_to"], "source": "photo", "note": "six treads 0.50 to 0.55 m wide, 0.21 m apart, plus the sill plate and a hinged plate in front of it. y plus or minus 8 cm. The open door slopes about 45 degrees and its end stands about 0.15 m above the ground at y 2.35", "rows": [
+        [1, 1.12, 1.25, 4.08, 4.64],
+        [2, 1.42, 1.04, 4.08, 4.64],
+        [3, 1.6, 0.83, 4.08, 4.64],
+        [4, 1.8, 0.62, 4.08, 4.64],
+        [5, 2.0, 0.41, 4.08, 4.64],
+        [6, 2.2, 0.21, 4.08, 4.64]
+      ]},
+      "rails": {"value": "one polished tube handrail on the rear side, folding; two slim telescopic struts from the top of the opening to the outer end; no rail in front", "source": "photo"}
+    },
+    "emergency_exit": {
+      "side": "right",
+      "clear_opening": {"value": {"width": 0.534, "height": 0.916}, "source": "maker"},
+      "cut_in_the_skin": {"value": {"x": [9.21, 9.75], "z": [2.19, 3.09], "corner_radius": 0.08}, "source": "photo"},
+      "window_inside": {"value": 8, "source": "photo", "note": "counted from the front, right side; small flap of the handle above the window"},
+      "opens": {"value": "comes out inwards as a plug, in front of or over the wing", "source": "guess"}
+    },
+    "baggage": {
+      "side": "left",
+      "size": {"value": {"width": 0.95, "height": 0.75}, "source": "maker", "note": "clear opening"},
+      "cut_in_the_skin": {"value": {"x": [14.19, 15.14], "z": [1.6, 2.35]}, "source": "photo", "note": "front edge measured, z by eye. Four small round latch windows at (14.36, 2.19), (15.07, 2.22), (14.33, 1.85), (15.05, 1.875)"},
+      "handle_panel": {"value": {"x": [14.28, 14.42], "z": [1.82, 1.9]}, "source": "guess"},
+      "opens": {"value": "no photo with this door open was found; drawn as hinged at the bottom", "source": "guess"}
+    },
+    "service_doors": {"columns": ["what", "side", "x_from", "x_to", "z_from", "z_to", "source"], "source": "photo", "rows": [
+      ["rear compartment door, underneath", "middle", 14.6, 15.2, 1.35, 1.45, "guess"],
+      ["equipment door behind the wing root", "left", 8.16, 8.48, 1.52, 2.0, "photo"]
+    ]},
+    "nose_cone": {"value": "the whole nose in front of x 1.72 swings open for the radar", "source": "photo"}
+  },
+  "service_panels": {"columns": ["what", "side", "x", "z", "source"], "source": "maker", "note": "side and order from the crew manual of the 900 (figure of the walk-round); x and z are guesses except for the two round caps behind the door at (4.86 to 4.92, z 1.48 to 1.63)", "rows": [
+    ["pressure refuelling", "right", 13.11, 1.45, "guess"],
+    ["gravity fuel cap, one on each wing", "both, on top", 11.71, 1.45, "guess"],
+    ["fresh water", "left, back end of the wing root fairing", 12.91, 1.35, "guess"],
+    ["toilet", "right, low behind the wing", 13.71, 1.35, "guess"],
+    ["ground power, 28 volt", "right, low on the rear body", 15.0, 1.65, "guess"],
+    ["oxygen", "left, low behind the passenger door", 4.9, 1.6, "photo"],
+    ["hydraulic filler", "right, beside the ground power", 15.3, 1.65, "guess"]
+  ]},
+  "landing_gear": {
+    "main": {
+      "axle": {"value": {"x": 11.27, "z": 0.335, "wheel_middles_y": [2.03, 2.41]}, "source": "photo", "note": "wheels stand 0.38 apart (tyre prints of two photos from ahead); 0.47 before, which was too wide"},
+      "leg": {"value": {"x": [11.27, 11.3], "y": 2.22, "z_top": 1.17, "radius": 0.07}, "source": "photo", "note": "upright polished tube in a painted barrel; twin wheels on one axle, one on each side of the leg"},
+      "side_brace": {"value": {"from": [11.27, 1.65, 1.17], "to": [11.27, 2.13, 1.08]}, "source": "photo", "note": "short folding brace that goes inwards into the wing; torque link on the BACK of the leg (guess)"},
+      "plate_on_the_leg": {"columns": ["corner", "x", "y", "z"], "source": "photo", "note": "corners in order round the edge. A big flat door outside the wheels, fixed to the leg, OPEN on the ground; hangs outwards about 26 degrees; its lower front corner is cut away in a step round the tyre", "rows": [
+        [1, 11.06, 2.35, 1.17],
+        [2, 10.9, 2.6, 0.65],
+        [3, 11.12, 2.675, 0.5],
+        [4, 11.2, 2.76, 0.33],
+        [5, 11.52, 2.74, 0.37],
+        [6, 11.47, 2.35, 1.17]
+      ]},
+      "inner_door": {"value": "large, at the belly, hinged near the middle: opens only while the wheels move, SHUT on the ground", "source": "maker"},
+      "folds": {"value": "inwards: the wheels go into the belly, the legs into the wing", "source": "maker"},
+      "hub": {"value": "light grey, a ring of 10 round holes, dark centre cap", "source": "photo", "note": "on the 2000 LXS; the 900 has the same look"}
+    },
+    "nose": {
+      "axle": {"value": {"x": 3.37, "z": 0.2, "wheel_middles_y": [-0.123, 0.123]}, "source": "photo", "note": "two photos from ahead, plus or minus 0.7 cm; 0.35 apart before, which was too wide"},
+      "leg": {"columns": ["x", "z", "radius"], "source": "photo", "note": "leans back 4 degrees towards the bottom", "rows": [
+        [3.266, 1.15, 0.075],
+        [3.29, 0.834, 0.05],
+        [3.308, 0.613, 0.045],
+        [3.325, 0.33, 0.035]
+      ]},
+      "drag_brace": {"value": {"from": [2.85, 1.17], "to": [3.1, 0.95]}, "source": "photo", "note": "x and z, two thin tubes left and right that go forwards and up"},
+      "torque_link": {"value": {"points_x_z": [[3.33, 0.68], [3.556, 0.526], [3.31, 0.42]]}, "source": "photo", "note": "behind the leg"},
+      "steering": {"value": 60, "source": "maker", "note": "degrees to each side"},
+      "folds": {"value": "forwards into the nose", "source": "maker"},
+      "doors": {"columns": ["what", "x_from", "x_to", "y", "z_from", "z_to", "state"], "source": "photo", "rows": [
+        ["front door left and right", 1.69, 2.56, 0.33, 1.02, 1.25, "open on the ground, hang nearly upright"],
+        ["rear upper door, on the leg", 3.5, 3.8, 0, 0.585, 1.13, "open, slants back from the body to (3.80, 0.585), about 0.35 m wide"],
+        ["rear lower door, on the torque link", 3.456, 3.71, 0, 0.52, 0.754, "open, small, slants the same way"]
+      ]},
+      "hub": {"value": "light metal, plain dish with a dark cap", "source": "photo"}
+    },
+    "in_flight": {"value": {"main_wheels_hang_lower_by": 0.33, "nose_wheels_hang_lower_by": 0.11}, "source": "photo", "note": "legs without load, on CS-DLH just before landing, plus or minus 4 cm (2000; the 900 taken as the same)"}
+  },
+  "lamps": {
+    "list": {"columns": ["what", "x", "y", "z", "colour", "source", "note"], "source": "photo", "rows": [
+      ["navigation left", 13.34, 9.88, 1.37, "red", "photo", "winglet version: under clear glass at the front edge where the winglet starts to curve. Plain tip: front corner of the tip, y 9.45"],
+      ["navigation right", 13.34, -9.88, 1.37, "green", "photo", "mirror"],
+      ["strobe left and right", 13.39, 9.9, 1.37, "white", "maker", "in the same glass as the navigation lamps"],
+      ["rear navigation and strobe", 19.23, 0, 4.745, "white", "photo", "end of the bullet behind the tailplane"],
+      ["beacon on top", 14.972, 0, 4.737, "red", "photo", "flat red dome 0.12 m wide, 0.06 high; on the duct of the middle engine. Aircraft with the plain fin top (N317A) carry it on the fin instead, x about 19.0, z 7.41 to 7.49"],
+      ["beacon below", 8.83, 0, 0.943, "red", "photo", "under the belly; "],
+      ["landing lamp left and right", 7.71, 1.01, 1.263, "warm white", "photo", "big level oval glass 0.82 long and 0.42 high (along the skin) in a bright metal frame, in the front of the wing fairing; 600 watt lamp behind it that shines forwards. Pulses on some aircraft"],
+      ["taxi lamp", 3.15, -0.12, 0.741, "white", "photo", "round, 0.13 m, with a brass-coloured ring, on the right front of the nose leg; y by eye"],
+      ["ice lamp left and right", 7.38, 1.085, 1.53, "white", "photo", "round flush glass 0.11 m, above the oval lamp; shines along the front edge of the wing"],
+      ["round lamp or cap on the wing fairing, left and right", 8.91, 1.29, 1.865, "glass", "photo", "flush, 0.1 m; purpose not certain"],
+      ["logo lamps (extra)", 18.2, 1.2, 4.5600000000000005, "white", "guess", "two on top of the tailplane that light the fin; only on some aircraft"]
+    ]}
+  },
+  "aerials": {"columns": ["what", "x", "y", "z_tip", "source"], "source": "photo", "note": "blades are thin, painted white, 0.2 to 0.35 m long and swept back", "rows": [
+    ["pins on the roof", 5.49, 0, 3.67, "photo"],
+    ["low plates on the roof", 5.85, 0, 3.645, "photo"],
+    ["low plate on the roof", 6.345, 0, 3.646, "photo"],
+    ["VHF blade on the duct, leans back", 14.1, 0, 4.95, "photo"],
+    ["pin on the duct", 13.19, 0, 4.854, "photo"],
+    ["pin on the duct", 13.595, 0, 4.849, "photo"],
+    ["blade below, tip", 4.766, 0, 0.863, "photo"],
+    ["mast below", 7.14, 0, 1.06, "photo"],
+    ["mast below the rear body", 14.013, -0.154, 1.266, "photo"]
+  ]},
+  "probes": {"columns": ["what", "side", "x", "y", "z"], "source": "photo", "note": "pitot tubes are bent forward, 0.12 to 0.15 m long; the parked aircraft wears red covers on them", "rows": [
+    ["angle of attack vane", "both", 2.93, 1.1, 2.3],
+    ["pitot tube, upper", "both", 3.356, 1.045, 1.818],
+    ["pitot tube, lower", "both", 3.3, 0.54, 1.333],
+    ["brass-coloured static plate, 0.09 x 0.08", "both", 3.6, 0.95, 1.665],
+    ["round static plate on the nose", "both", 1.819, 0.87, 2.046],
+    ["small round plate", "both", 1.64, 0.735, 1.716],
+    ["temperature probe in front of the glass", "both", 1.62, 0.47, 2.55],
+    ["window of the enhanced vision camera on top of the nose, x 1.01 to 1.18", "middle", 1.09, 0, 2.45]
+  ]},
+  "static_wicks": {"value": "4 on each wing between aileron and tip, 2 or 3 on the outer back edge of each half of the tailplane, 2 on the rudder", "source": "maker", "note": "Dayton-Granger; the number on the tailplane from photos"}
+}

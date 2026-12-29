@@ -1,6 +1,6 @@
 // apart.mjs <type> ...: mends how a shape lies in its picture: one place served two parts, a small piece had a plain white and took no paint, a sliver ran from one part to another, a slit let the sky through. On the aircraft itself nothing moves by more than a few millimetres.
 // Run it again when a shape was brought over anew: what is already right stays. Then apart.py for the picture.
-import { writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { bounds, corners, folder, open, packed, triangles } from './shape.mjs';
 
 const HIGH = 1024, WIDE = 2048, PLAIN = [[0, WIDE], [1002, HIGH]]; // the plain colours are at the foot of a picture
@@ -36,6 +36,15 @@ const WRONG = {
     { both, at: [[1.8, 5], [0.8, 1.3], [0.88, 1.1]], from: [[16, 32], [1008, 1024]], skin }, // the rear ends of the covers under the wing
     { both, at: [[0.1, 0.35], [3.8, 4], [5.4, 5.8]], from: [[1902, 1906], [866, 870]], to: (u, v, [x, , z]) => [208 + (z - 5.46) / 0.27 * 12, 318 + (Math.abs(x) - 0.11) / 0.23 * 8] }, // the aerials on the fin
   ],
+  e55p: [ // plain white or grey, and on a dark aircraft the first thing that one sees: the doors on the main legs, the plates that close their wells, the fronts of the elevators
+    { both, at: [[1.45, 1.97], [0.2, 0.99], [-0.12, 0.47]], from: [[48, 64], [1008, 1024]], skin },
+    { both, at: [[0.74, 1.58], [0.65, 0.95], [-0.32, 0.49]], from: [[48, 64], [1008, 1024]], skin },
+    { both, at: [[0.15, 2.87], [4.55, 4.95], [6.47, 7.34]], from: [[48, 64], [1008, 1024]], skin },
+    { both, at: [[0, 0.12], [4.4, 5], [5.45, 7.4]], from: [[0, 32], [1008, 1024]], skin }, // the top of the fin, that one sees under the pod
+    { both, at: [[1.4, 1.58], [1.8, 2], [1.25, 1.75]], from: [[1447, 1455], [863, 871]], skin }, // the scoop under the right engine lay beside the pod in the picture
+    { both, at: [[1.42, 1.49], [1.7, 1.95], [2.15, 2.35]], from: [[48, 64], [1008, 1024]], skin }, // the drain under each engine
+    { both, at: [[0.02, 0.07], [2.84, 3.01], [3.5, 3.76]], from: [[48, 64], [1008, 1024]], skin }, // the two small scoops in front of the fin
+  ],
   pc12: [ // the neck behind the propeller and the scoop under the nose were plain white
     { at: [[-0.3, 0.3], [1.4, 1.6], [-6.6, -6.3]], from: [[80, 96], [1008, 1024]], to: () => [1219, 815] },
     { at: [[-0.12, 0.12], [0.95, 1.1], [-5.97, -5.61]], from: [[80, 96], [1008, 1024]], to: () => [1196, 816] },
@@ -52,6 +61,8 @@ const WRONG = {
     { at: [[-0.001, 0.001], [3.809, 3.813], [6.266, 6.272]], by: [0.004, 0] },
   ],
 };
+// A shape that we don't give away has its rows in private.json, under `wrong`, as small.py has them there. `to` can't stand there, because it is a function.
+const PRIVATE = new URL('private.json', import.meta.url); if (existsSync(PRIVATE)) for (const [t, { wrong }] of Object.entries(JSON.parse(readFileSync(PRIVATE, 'utf8')))) if (wrong) WRONG[t] = wrong;
 /** Which triangles hang together, on the aircraft and in the picture. */
 function islands(P, U, I) {
   const up = P.map((_, i) => i), at = new Map(), find = (i) => { while (up[i] !== i) i = up[i] = up[up[i]]; return i; };

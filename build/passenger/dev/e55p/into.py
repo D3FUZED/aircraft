@@ -1,0 +1,5 @@
+# into.py <page folder> <game folder>: puts the Phenom 300 (e55p) into a game folder: the shape with its notice, the white picture, and its entries in meta.json, lights.json, engines.json, wings.json and windows.json. Run it after every all.sh; it can be run again. Then apart.mjs of the paint kit, see own-jets/HOW.txt
+import subprocess, sys, os; HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE + '/../own-jets'); from togame import FREE, put
+page, game = sys.argv[1:3]
+NOTICE = f'Embraer Phenom 300, for the game Mind the Wings. Drawn new by the makers of the game on 28 December 2026: body, wings, tail, engines, landing gear, doors and stairs were built by scripts from measures of the real aircraft, taken from the papers of its maker and from photos that were only looked at. No part of any other model or photo is in it. {FREE} Names of airlines and makers belong to their owners, who have nothing to do with this game.'
+put(page, game, 'e55p', NOTICE, HERE + '/game.json'); subprocess.run(['node', HERE + '/ownbox.mjs', game + '/assets/aircraft/e55p/model.json'], check=True)
