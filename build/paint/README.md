@@ -161,7 +161,7 @@ For another one like the A319:
 
 After a change of the other shape, or of its white picture, all of it comes again, from step 2.
 
-**The same body with other engines or wing tips** needs none of these steps. The A330-900 and A330-800 are made by `node neo.mjs a339` and `node neo.mjs a338` out of the finished A330-300 and A330-200, and wear their pictures as they are. After a change of one of the old shapes, or of its place in the pictures, run both again. The 767s with curved wing tips are made by `node winglet.mjs b763w` and `node winglet.mjs b76wf` in the same way. `shape.mjs` opens and packs a `model.json` for all three tools, cuts a wing and puts another tip on (`trim`, `tips`).
+**The same body with other engines or wing tips** needs none of these steps. The A330-900 and A330-800 are made by `node neo.mjs a339` and `node neo.mjs a338` out of the finished A330-300 and A330-200, and wear their pictures as they are. After a change of one of the old shapes, or of its place in the pictures, run both again. The 767s with curved wing tips are made by `node winglet.mjs b763w` and `node winglet.mjs b76wf` in the same way. The A320s with the engines of the other maker or with other wing tips are made by `node a320.mjs <shape>`, whose list is at the top of that file. The new engines are in `a320.json`. `shape.mjs` opens and packs a `model.json` for all four tools, cuts a wing and puts another tip on (`trim`, `tips`).
 
 ## Rules
 

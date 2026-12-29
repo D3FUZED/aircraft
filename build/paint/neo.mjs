@@ -2,7 +2,7 @@
 // It wears the pictures of the old one (`sheet` in meta.json), so it costs no memory for paint. Every corner that moves keeps its place in the picture, and the new tip shows what the old one showed.
 // All measures are Airbus's: "A330 Aircraft Characteristics", 2-2-0 (size), 2-3-0 (heights) and 2-12-0 (the engine).
 import { readFileSync, writeFileSync } from 'node:fs';
-import { corner, corners, folder, json, line, normalOf, open, pieces, store, tips, triangles, trim, write } from './shape.mjs';
+import { corner, corners, folder, json, line, named, normalOf, open, pieces, store, tips, triangles, trim, write } from './shape.mjs';
 
 const TYPES = {
   a339: {
@@ -151,6 +151,5 @@ const lights = json('lights.json'), l = lights.types[R.of]; lights.types[type] =
 const put = (name, own) => { const f = new URL(name, folder); writeFileSync(f, line(readFileSync(f, 'utf8'), type, R.of, own)); }, e = json('engines.json')[(like ?? R).of], own = like ?? R, near = (z) => Math.round((engine(z, 0, like ?? R)[0] + (R.shift?.[1] ?? 0)) * 100) / 100;
 put('engines.json', { ...e, fan: { ...e.fan, ...own.fan, at: [[bx, by]], tip: near(e.fan.tip), face: near(e.fan.face), cut: e.fan.cut.map(near) }, reverse: { ...e.reverse, ...own.reverse, from: Math.round((own.reverse.from + (R.shift?.[1] ?? 0)) * 100) / 100 } });
 const wings = json('wings.json')[R.of]; put('wings.json', wings.like ? wings : { like: R.of });
-const words = new URL('names.json', folder), rows = readFileSync(words, 'utf8').split('\n').filter((q) => !q.startsWith(`"${type}"`)), same = rows.findIndex((q) => q.startsWith(`"${R.of}"`));
-if (same >= 0) { const next = rows.findIndex((q) => q.startsWith('"') && q > `"${type}"`); rows.splice(next < 0 ? rows.length : next, 0, rows[same].replace(R.of, type)); writeFileSync(words, rows.join('\n')); } // a nickname stands where it stands on the other one
+named(type, R.of);
 console.log(type, 'has a span of', span, 'm and', count.join('/'), 'triangles.');

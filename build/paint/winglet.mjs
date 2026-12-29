@@ -2,7 +2,7 @@
 // It wears the pictures of the one without (`sheet` in meta.json), so it costs no memory for paint. The tip shows a plain spot of the fin, so it has the colour that the airline has there, and the wing up to it stays grey.
 // Measures: each tip is 11 feet high and makes its wing five and a half feet longer (sustainablebrands.com, "UPS debuts winglets on 767 aircraft"), so 50.9 metres from tip to tip. The curve between is by eye.
 import { readFileSync, writeFileSync } from 'node:fs';
-import { corners, folder, json, line, open, store, tips, triangles, trim, write } from './shape.mjs';
+import { corners, folder, json, line, named, open, store, tips, triangles, trim, write } from './shape.mjs';
 
 const TYPES = {
   b763w: { of: 'b763', name: 'Boeing 767-300 with curved wing tips', notice: 'Made for the game out of our 767-300 on 29 December 2026: with the curved tips that many airlines had put on its wings.' },
@@ -40,6 +40,5 @@ meta[type] = { ...old, span, tri: count, kb, sheet: R.of }; writeFileSync(new UR
 const lamp = { nav: stations[1], strobe: stations[2] }, lights = json('lights.json'), l = lights.types[R.of];
 lights.types[type] = { ...l, lamps: l.lamps.map((q) => { const to = Math.abs(q.p[0]) > x0 && lamp[q.k]; return to ? { ...q, p: [Math.sign(q.p[0]) * round(to[0]), round(to[3]), round(to[1] - 0.02)] } : q; }) }; writeFileSync(new URL('lights.json', folder), JSON.stringify(lights));
 put('engines.json', json('engines.json')[R.of]); const wings = json('wings.json')[R.of]; put('wings.json', wings.like ? wings : { like: R.of });
-const words = new URL('names.json', folder), rows = readFileSync(words, 'utf8').split('\n').filter((q) => !q.startsWith(`"${type}"`)), same = rows.findIndex((q) => q.startsWith(`"${R.of}"`));
-if (same >= 0) { const next = rows.findIndex((q) => q.startsWith('"') && q > `"${type}"`); rows.splice(next < 0 ? rows.length : next, 0, rows[same].replace(R.of, type)); writeFileSync(words, rows.join('\n')); }
+named(type, R.of);
 console.log(type, 'has a span of', span, 'm, its tips end', (stations.at(-1)[3] - y0).toFixed(2), 'm above the wing, and it has', count.join('/'), 'triangles.');

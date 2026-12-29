@@ -30,6 +30,12 @@ export function bounds(a, q) { const every = (c, f, from) => { let m = from; for
 /** Puts a line about this shape into one of the lists that are written by hand, above that of the one it was made of. */
 export function line(text, type, of, own) { const all = text.split('\n').filter((q) => !q.startsWith(`"${type}"`)); all.splice(all.findIndex((q) => q.startsWith(`"${of}"`)), 0, `"${type}": ${JSON.stringify(own)},`); return all.join('\n'); }
 
+/** A nickname stands on the shape `type` where it stands on the shape `of` that it was made from. */
+export function named(type, of) {
+  const f = new URL('names.json', folder), rows = readFileSync(f, 'utf8').split('\n').filter((q) => !q.startsWith(`"${type}"`)), same = rows.findIndex((q) => q.startsWith(`"${of}"`)), next = rows.findIndex((q) => q.startsWith('"') && q > `"${type}"`);
+  if (same >= 0) { rows.splice(next < 0 ? rows.length : next, 0, rows[same].replace(of, type)); writeFileSync(f, rows.join('\n')); }
+}
+
 const clamp = (v) => Math.max(0, Math.min(1, v));
 /** Which corners hang together, by where they are. */
 export function pieces(P, I) {
