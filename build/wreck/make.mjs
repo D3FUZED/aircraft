@@ -15,11 +15,12 @@ await small({
     'sit_knees,sit_head,sit_back,wait,wait_look,phone,photo,cold,shock,cough,talk,idle',
     'hose,hose_walk,radio,point,wave_on,this_way,look_down,kneel_treat,kneel_talk,comfort',
     'lie_hurt,lie_side,lie_curled,lie_neat,still_back,still_front,still_side',
+    'sit_chair,rise_chair,shuffle_turn,sit_edge,legs_up,lie_raised,rail_down,help_rise,help_turn,help_sit,help_lay,blanket_off,lift_legs,bed_down,bed_up,stand_two',
   ].join(','),
 });
 
 /** Slides, hoses and tape need no shapes: js/gear draws them by itself. */
-const KINDS = ['stretcher', 'med_bag', 'cone', 'light_tower', 'tent', 'tape_post', 'blanket_drop', 'cover_a', 'cover_b', 'cover_c', 'backpack', 'handbag', 'shoes', 'case_cabin', 'case_medium', 'case_large', 'case_soft', 'case_open', 'duffel', 'clothes_a', 'clothes_b'];
+const KINDS = ['stretcher', 'aisle_chair', 'blanket_lap', 'blanket_fold', 'med_bag', 'cone', 'light_tower', 'tent', 'tape_post', 'blanket_drop', 'cover_a', 'cover_b', 'cover_c', 'backpack', 'handbag', 'shoes', 'case_cabin', 'case_medium', 'case_large', 'case_soft', 'case_open', 'duffel', 'clothes_a', 'clothes_b'];
 const gear = JSON.parse(readFileSync(join(full, 'gear.json'), 'utf8')), bin = inflateRawSync(Buffer.from(gear.bin, 'base64')), parts = []; let at = 0;
 const keep = ([from, size]) => { const now = [at, size]; parts.push(bin.subarray(from, from + size)); at += size; return now; };
 // Without the finest shape of each, for the same reason as with the people: the next one takes its place.
