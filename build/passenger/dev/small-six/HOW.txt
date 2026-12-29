@@ -1,0 +1,6 @@
+The Challenger 650 (cl60), Pilatus PC-24 (pc24), Legacy 600 (e35l), Pilatus PC-12 (pc12), Beech 1900D (b190) and Dash 8-100 (dh8a), 28 and 29 December 2026.
+
+Each type has a folder of its own here under dev/, and its all.sh makes everything from the originals to the shape. Before that:
+1. Copy what lies in its kit/ over the shared scripts, for this type alone: full2.py and cl60_full.py into dev/, everything else into the folder above dev/.
+2. Put the originals where the scripts look for them: originals/flightgear/fgaddon/Aircraft/. The numbers of the Challenger (shape.json) were read off its two originals by hand.
+into.py <workshop page> <game folder> puts the shape, the white picture and the entries for doors, lamps, wings and engines into the game. After that small-six/fix.py finds the cabin windows that glow at night.

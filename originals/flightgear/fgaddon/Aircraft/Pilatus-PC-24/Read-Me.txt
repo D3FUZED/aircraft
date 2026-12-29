@@ -1,0 +1,89 @@
+English/Français
+
+[English]
+----------
+
+A little history
+================
+
+Pilatus PC 24 Super Versatile Jet
+=================================
+
+Manufacturer                  :
+Type                          :
+Year                          :
+Powerplant                    :
+Wingspan                      :
+Length                        :
+Height                        :
+weight                        :
+Service ceiling               :
+Cruise speed                  :
+Rate of climb                 :
+Take-off distance             :
+Landing distance              :
+Range                         :
+Crew                          :
+
+Some useful keys:
+=================
+
+Thanks
+======
+
+===============
+BARANGER Emmanuel
+February, 21, 2015
+February, 24, 2015
+February, 26, 2025
+March,    13, 2025
+January,  28, 2026
+May,      06, 2026
+
+http://helijah.free.fr/flightgear/hangar.htm
+embaranger@gmail.com
+
+
+[Français]
+----------
+
+Un peu d'histoire
+=================
+
+Pilatus PC 24 Super Versatile Jet
+=================================
+
+Constructeur                  :
+Type                          :
+Année                         :
+Moteur                        :
+Envergure                     :
+Longueur                      :
+Hauteur                       :
+Poids                         :
+Altitude de croisière         :
+Vitesse de croisière          :
+Rate of climb                 :
+Atterrissage                  :
+Décollage                     :
+Autonomie                     :
+Equipage                      :
+
+
+Quelques touches utiles :
+=========================
+
+Remerciements
+=============
+
+===============
+BARANGER Emmanuel
+21 Février 2025
+24 Février 2025
+26 Février 2025
+13 Mars    2025
+28 Janvier 2026
+06 Mai     2026
+
+http://helijah.free.fr/flightgear/hangar.htm
+embaranger@gmail.com

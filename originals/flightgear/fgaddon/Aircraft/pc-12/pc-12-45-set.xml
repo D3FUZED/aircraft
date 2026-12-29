@@ -1,0 +1,83 @@
+<?xml version="1.0"?>
+<!--
+    This file is part of PC-12/45 Simulation for FlightGear
+
+    It is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 2 of the License, or
+    (at your option) any later version.
+
+    It is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this aircraft.  If not, see <http://www.gnu.org/licenses/>.
+
+    PC-12/45 Simulation for FlightGear by Bea Wolf (D-ECHO)
+    Started 01/2024
+-->
+
+
+<PropertyList include="pc-12-main.xml">
+	<sim>
+		<!--	Meta Data	-->
+		<description>Pilatus PC-12/45</description>
+		<author>Bea Wolf (D-ECHO)</author>
+		<flight-model archive="y">jsb</flight-model>
+		<aero archive="y">pc-12</aero>
+		<tags>
+			<tag>ga</tag>
+			<tag>cargo</tag>
+			<tag>transport</tag>
+			<tag>pilatus</tag>
+			<tag>1990s</tag>
+			<tag>2000s</tag>
+			<tag>retractable-gear</tag>
+			<tag>stol</tag>
+			<tag>1-engine</tag>
+			<tag>turboprop</tag>
+		</tags>
+		<status>alpha</status>
+		<rating>
+			<FDM type="int">0</FDM>
+			<systems type="int">0</systems>
+			<model type="int">0</model>
+			<cockpit type="int">0</cockpit>
+		</rating>
+		<previews>
+			<preview>
+				<type>cockpit</type>
+				<path>Previews/cockpit1.jpg</path>
+				<splash type="bool">true</splash>
+			</preview>
+			<preview>
+				<type>cockpit</type>
+				<path>Previews/cockpit2.jpg</path>
+				<splash type="bool">true</splash>
+			</preview>
+			<preview>
+				<type>exterior</type>
+				<path>Previews/exterior1.jpg</path>
+				<splash type="bool">true</splash>
+			</preview>
+			<preview>
+				<type>exterior</type>
+				<path>Previews/exterior2.jpg</path>
+				<splash type="bool">true</splash>
+			</preview>
+			<preview>
+				<type>exterior</type>
+				<path>Previews/exterior3.jpg</path>
+				<splash type="bool">true</splash>
+			</preview>
+			<preview>
+				<type>exterior</type>
+				<path>Previews/exterior4.jpg</path>
+				<splash type="bool">true</splash>
+			</preview>
+		</previews>
+	</sim>
+	
+</PropertyList>

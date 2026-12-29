@@ -21,5 +21,6 @@ if __name__=='__main__':
     e={'y':n(r[0][0][0]),'k':(geom.WIN.get(t) or {}).get('k',geom.SLOPE.get(t,0)),'h':n(r[0][0][1],2),'w':n(r[0][0][2],2),'z':[s[3] for s in r[0]]}; left=[n(a[1][0]-a[0][0]) for a in r]
     if len(r)>1: e['up']={'y':n(r[1][0][0]),'z':[s[3] for s in r[1]],'left':n(np.mean(left))}
     else: e['y']=n((r[0][0][0]+r[0][1][0])/2)
+    if (old:=(geom.WIN.get(t) or {}).get('round')): e['round']=old # how round they are is measured by hand: 2 for an ellipse, 3.5 for most when it isn't there
     print(t,json.dumps(e)); print([[len(s[3]) for s in a] for a in r],'windows; the left side is higher by',left)
     if put: f=geom.A+'/windows.json'; W=json.load(open(f)); W[t]=e; open(f,'w').write(json.dumps(dict(sorted(W.items())),separators=(',',':')))

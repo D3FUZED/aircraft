@@ -15,6 +15,7 @@ RISES={'il76':([4,23.3],[4.2,6.2])} # the rear of the body rises so far that its
 BIG=HUMP|{'b77f','il76'} # freighters that never had cabin windows: there is nothing to paint over
 REAR={'b74f':19.13,'b48f':21.93} # their rear door is only painted, so meta.json has none: its front edge
 TIPS={'a319','a320','a321','a20n','a21n','b737','b738','b739','b38m','b39m','b752','a332','a333','a359','a388','e175','e75s','e190','e295','b74f','bcs1','bcs3','crj9','crjx','rj85'}
+NARROW={'b190':.6} # half the width that a piece needs to count as the body
 APART={'bcs1','bcs3'} # types whose parts were kept as pieces of their own: the fin, the aerials, what holds the engines
 def sheet(t): return META[t].get('sheet',t) # whose pictures it wears: some shapes share those of a longer or shorter sister (sister.mjs)
 def straight(t,P): # some aircraft stand a little nose down: turned back, so that a row of windows runs level
@@ -36,7 +37,7 @@ def frame(t): # the measures that places are counted from
     n=np.cross(P[:,1]-P[:,0],P[:,2]-P[:,0]); n/=np.maximum(1e-9,np.linalg.norm(n,axis=1,keepdims=True))
     front=(z>M['nose']+L*.17)&(z<M['nose']+L*.30)&(np.abs(cen[:,0])<3.8)&(A3>.004)&(part==0); q=P[front].reshape(-1,3); q=q[q[:,1]>crown*.12]
     cuts=[] # cut the body across in front of the wing: its top, its underside and its width
-    big=[P[c==i] for i in np.unique(c) if (part[c==i]==0).mean()>.2 and np.abs(P[c==i][...,0]).min()<.6 and np.abs(P[c==i][...,0]).max()>.8]; B=np.concatenate(big) if big else P[part==0]
+    big=[P[c==i] for i in np.unique(c) if (part[c==i]==0).mean()>.2 and np.abs(P[c==i][...,0]).min()<.6 and np.abs(P[c==i][...,0]).max()>NARROW.get(t,.8)]; B=np.concatenate(big) if big else P[part==0]
     for zz in np.linspace(M['nose']+L*.17,M['nose']+L*.30,12):
         q=across(B,zz)
         if len(q)>5: cuts.append((q[np.abs(q[:,0])<.6][:,1].max(),q[np.abs(q[:,0])<.6][:,1].min(),np.abs(q[:,0]).max()))
@@ -88,13 +89,17 @@ def skin(P,part,c,F,Z): # the height of the body just beside the fin
     for z in Z:
         q=across(big,min(z,F['tail']-1)); q=q[(np.abs(q[:,0])>.3)&(np.abs(q[:,0])<.9)&(q[:,1]>F['crown']-1.5)][:,1]; r.append(q.max() if len(q) else np.nan)
     r=np.array(r); ok=~np.isnan(r); return np.interp(Z,Z[ok],r[ok])
-def girth(P,part,c,F,pos): # metres along the skin, up from the row of windows, for a body that isn't round: its outline every half metre, as distances from its middle in 60 directions
-    big=hull(P,part,c,F); yc=(F['crown']+F['belly'])/2; A=np.radians(np.linspace(-90,90,61)); Z=np.arange(F['nose']+1,F['tail']-2,.5); T=[]
+def girth(P,part,c,F,pos,big=None): # metres along the skin, up from the row of windows, for a body that isn't round: its outline every half metre, as distances from its middle in 60 directions
+    big=hull(P,part,c,F) if big is None else big; yc=(F['crown']+F['belly'])/2; A=np.radians(np.linspace(-90,90,61)); Z=np.arange(F['nose']+1,F['tail']-2,.5); T=[]
     for z in Z:
-        q=across(big,z); q[:,0]=np.abs(q[:,0]); g=np.arctan2(q[:,1]-yc,q[:,0]); d=np.hypot(q[:,0],q[:,1]-yc); k=np.rint((g+np.pi/2)/(np.pi/60)).astype(int); r=np.array([d[k==i].max() if (k==i).any() else np.nan for i in range(61)]); ok=~np.isnan(r); r=np.interp(A,A[ok],r[ok]); x,y=r*np.cos(A),yc+r*np.sin(A)
+        q=across(big,z); q[:,0]=np.abs(q[:,0])
+        if not len(q): T.append(T[-1]); continue # behind the last skin that takes paint
+        g=np.arctan2(q[:,1]-yc,q[:,0]); d=np.hypot(q[:,0],q[:,1]-yc); k=np.rint((g+np.pi/2)/(np.pi/60)).astype(int); r=np.array([d[k==i].max() if (k==i).any() else np.nan for i in range(61)]); ok=~np.isnan(r); r=np.interp(A,A[ok],r[ok]); x,y=r*np.cos(A),yc+r*np.sin(A)
         s=np.r_[0,np.cumsum(np.hypot(np.diff(x),np.diff(y)))]; T.append(s-np.interp(F['win'],y[10:],s[10:]) if y[-1]>F['win'] else s-s[-1])
     a=np.arctan2(pos[:,1]-yc,np.abs(pos[:,0])); return map_coordinates(np.array(T),[(pos[:,2]-Z[0])/.5,(a+np.pi/2)/(np.pi/60)],order=1,mode='nearest').astype('f4')
 def build(t,force=False):
+    import small
+    if t in small.PARTS: F,r=small.build(t); r['frame']=F; return r # made in a few seconds, so no copy is kept
     fn=f'{B}/cache/{t}.npz'; src=[f'{B}/geo/{t}.f32',os.path.abspath(__file__)]
     if not force and os.path.exists(fn) and os.path.getmtime(fn)>max(map(os.path.getmtime,src)):
         d=np.load(fn,allow_pickle=False); r={k:d[k] for k in d.files if k!='frame'}; r['frame']=json.loads(str(d['frame'])); return r

@@ -1,0 +1,21 @@
+# usage: into.py <page folder> <game folder>: puts the PC-12 into the game's folder: shape with its notice, white picture, and its entries in meta.json, lights.json, engines.json and wings.json. Run it after every all.sh; it can be run again
+import json,sys,os,shutil
+page,game=sys.argv[1:3]; A=game+'/assets/aircraft/'; T='pc12'
+NOTICE="Pilatus PC-12 NG, for the game Mind the Wings. A changed version of a free model by the FlightGear community. Made from: sourceforge.net/p/flightgear/fgaddon, trunk/Aircraft/pc-12, as it was on 28 December 2026, GPL-2.0 or later: Models/pc-12.ac, pc-12.xml and pc-12-lights.xml. By Bea Wolf (D-ECHO). Changed on 28 December 2026 by the makers of the game: brought from the PC-12/45 to the PC-12 NG with its wing tips, propeller and windows, turned into glTF in three levels of detail, windows closed and painted, doors, steps, cabin and gear made new or made to move, all paint drawn new. This file and the pictures beside it are free software: you may pass them on and change them under the GNU General Public License, version 2, https://www.gnu.org/licenses/old-licenses/gpl-2.0.html. They come WITHOUT ANY WARRANTY, without even the implied warranty of merchantability or fitness for a particular purpose. Aircraft and airline names and logos belong to their owners, who have nothing to do with this game."
+# one propeller in the nose, five blades, 2.67 m across, 1,700 turns a minute (type certificate data sheet, engine and propeller of the aircraft built from number 1576 on). It turns about the tilted line of the spinner (DOWN_ in prep.py). How wide the blades are at which distance from the middle, and where their paint, rubber and sticker begin and end, is measured on photos from straight in front, with the 2.67 m as the ruler
+WIDE=[(.21,.10),(.26,.12),(.40,.21),(.55,.22),(.72,.215),(.90,.20),(1.06,.17),(1.18,.14),(1.335,.13)]; R,HUB=1.335,.235; first=HUB*.9
+def wide(r): (a,p),(b,q)=next((k,l) for k,l in zip(WIDE,WIDE[1:]) if r<=l[0]+1e-9); return round(p+(q-p)*(r-a)/(b-a),3)
+ENG={'prop':{'at':[[0,1.671]],'r':R,'hub':HUB,'z':-6.665,'down':2,'cut':[-6.715,-6.595],'blades':5,'rpm':1700,'chord':[wide(first+(R-first)*i/13) for i in range(14)],'rear':.066,'slant':.05,'bare':round((.64-first)/(R-first),3),'boot':.64,'stripes':[[1.275,1.335,'white'],[1.19,1.235,'red']],'badge':[.70,.11,.055],'mark':1.0,'root':[.07,.236,.163]}}
+# flaps that slide back and turn down by 40 degrees (type data sheet and maker's leaflet), no slats and no spoilers. The boxes (`goes`) hold the back halves of the three covers on each side and the round end beside the cabin, which prep.py makes; the bare arms and the black hook beside them begin farther ahead and stay. Page z = x of the source - 1.741
+top=lambda x: round(1.4734-.10164*x-1.741,3); under=lambda x: round(1.0026-.0707*x-1.741,3); X=[.97,5.66]
+WING={'flaps':[{'x':X,'top':[top(x) for x in X],'under':[under(x) for x in X],'turn':40,'back':.3,'slot':.8,'goes':[[.43,.98,-.80,-.13],[.92,1.1,-.724,-.09],[3.01,3.19,-.872,-.33],[4.84,5.02,-1.001,-.54]]}]}
+one=lambda o: json.dumps(o,ensure_ascii=False,separators=(',',':'))
+M=json.load(open(A+'meta.json')); pm=json.load(open(page+'/meta.json')); L=json.load(open(A+'lights.json')); pl=json.load(open(page+'/lights.json'))
+def row(f,v): # engines.json and wings.json are written by hand, one line for each type
+    p=A+f+'.json'; s=open(p).read().rstrip(); J=json.loads(s); new='"%s":%s'%(T,one(v))
+    if T in J: s='\n'.join(new+(',' if l.rstrip().endswith(',') else '') if l.lstrip().startswith('"%s":'%T) else l for l in s.split('\n'))
+    else: assert s.endswith('}'); s=s[:-1].rstrip()+',\n'+new+'\n}'
+    json.loads(s); open(p,'w').write(s+'\n')
+os.makedirs(A+T,exist_ok=True); d=json.load(open(f'{page}/{T}/model.json')); d.pop('notice',None); open(f'{A}{T}/model.json','w').write(one({'notice':NOTICE,**d})); shutil.copy(f'{page}/{T}/Default.webp',f'{A}{T}/Default.webp')
+M[T]={**pm[T],'paint':M.get(T,{}).get('paint',['Default'])}; L['types'][T]=pl['types'][T]; row('engines',ENG); row('wings',WING); print('in the game:',T,{k:v for k,v in M[T].items() if k in('len','span','height','kb','tri')})
+open(A+'meta.json','w').write(one(M)); open(A+'lights.json','w').write(one(L))

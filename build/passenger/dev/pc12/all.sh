@@ -1,0 +1,3 @@
+#!/bin/bash
+# all.sh [quick]: everything from the source to the workshop's page, in this order. Two minutes; `quick` keeps the pictures of the last time
+set -e; cd "$(dirname "$0")/../.."; PY="../venv/bin/python -I"; $PY dev/pc12/cfg.py; $PY dev/pc12/prep.py > shots/prep.log; tail -2 shots/prep.log | cut -c1-200; [[ $1 == quick ]] || $PY dev/pc12/paint.py; dev/make2.sh pc12; $PY dev/pc12/sharp.py; $PY dev/pc12/parts.py; ROUND=1,.93 FARWHEEL=8 NOSE=1200 SEAMS=1 NEAR=.03 UVCLOSE=8,4 NW=.35 DOORS=.42 BITS=8,14 SMOOTH='.6,1.15,1.0,1.72,-2.6,.95,3;.6,.9,1.0,1.5,-2.65,-2.2,7' BUDGET='{"body":[7300,1720,430],"move":[3150,830,110]}' dev/fin.sh pc12; $PY dev/pc12/lamps.py | grep "NO SKIN" || true

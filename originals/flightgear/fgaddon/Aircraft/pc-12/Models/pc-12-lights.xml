@@ -1,0 +1,724 @@
+<?xml version="1.0"?>
+
+<PropertyList>
+	<!--	Ref. PIM, Section 7-15 and ref. GND, page 0-1-10
+	
+		Lights:
+			Navigation Lights		3	red (left wing), green (right wing), white (tail, below rudder)
+			Landing Lights		2	white	one per main landing gear
+			Taxi Lights			1	white	nose landing gear
+			Beacon			2	red	top of horizontal stab fairing, lower center fuselage
+			Strobe Lights		2	white	one per wing
+		optional
+			Recognition Lights	2	Left/Right Forward Outer Flap Fairing (optionally pulsing)
+			Logo Lights			2	white	Lower side of horizontal stabilizers
+
+	-->
+	
+	<!--	Properties	-->
+	<params>
+		<strobe type="string">systems/electrical/outputs/strobe-lights-norm</strobe>
+		<beacon type="string">systems/electrical/outputs/beacon-norm</beacon>
+		<nav-light type="string" n="0">systems/electrical/outputs/nav-light-norm[0]</nav-light>
+		<nav-light type="string" n="1">systems/electrical/outputs/nav-light-norm[1]</nav-light>
+		<landing-light type="string" n="0">systems/electrical/outputs/landing-light-norm[0]</landing-light>
+		<landing-light type="string" n="1">systems/electrical/outputs/landing-light-norm[1]</landing-light>
+		<taxi-light type="string" n="0">systems/electrical/outputs/taxi-light-norm</taxi-light>
+		<logo-lights type="string">systems/electrical/outputs/logo-lights-norm</logo-lights>
+	</params>
+	
+	<!--	Light attenuation tuned using http://wiki.ogre3d.org/tiki-index.php?page=-Point+Light+Attenuation	-->
+	
+	<!-- 	Taxi Lights	-->
+	<light>
+		<name>taxi-light</name>
+		<type>spot</type>
+		<position>
+			<x-m> -3.05</x-m>
+			<y-m>  0.0 </y-m>
+			<z-m> -0.45</z-m>
+		</position>
+		<direction>
+			<x>-1.0  </x>
+			<y> 0.0  </y>
+			<z>-0.013</z>
+		</direction>
+		<ambient>
+			<r>0.9</r>
+			<g>0.9</g>
+			<b>0.9</b>
+			<a>1</a>
+		</ambient>
+		<diffuse>
+			<r>0.9</r>
+			<g>0.9</g>
+			<b>0.9</b>
+			<a>1</a>
+		</diffuse>
+		<specular>
+			<r>0.9</r>
+			<g>0.9</g>
+			<b>0.9</b>
+			<a>1</a>
+		</specular>
+		<attenuation>
+			<c>1.0</c>
+			<l>0.022</l>
+			<q>0.0019</q>
+		</attenuation>
+		<spot-exponent>25</spot-exponent>
+		<spot-cutoff>30</spot-cutoff>
+		<range-m>200</range-m>
+		<dim-factor>
+			<property alias="/params/taxi-light[0]"/>
+		</dim-factor>
+	</light>
+	<model>
+		<path>Lights/white-light.xml</path>
+		<name>model-taxi-light</name>
+		<overlay>
+			<params>
+				<light-property alias="/params/taxi-light[0]"/>
+			</params>
+		</overlay>
+		<offsets>
+			<x-m> -3.05</x-m>
+			<y-m>  0.0 </y-m>
+			<z-m> -0.45</z-m>
+		</offsets>
+	</model>
+	<!--	Landing Lights	-->
+	<light>
+		<name>landing-light-left</name>
+		<type>spot</type>
+		<position>
+			<x-m>  0.1  </x-m>
+			<y-m> -2.2  </y-m>
+			<z-m> -0.25 </z-m>
+		</position>
+		<direction>
+			<x>-1.0  </x>
+			<y>-0.05  </y>
+			<z>-0.013</z>
+		</direction>
+		<ambient>
+			<r>0.9</r>
+			<g>0.9</g>
+			<b>0.9</b>
+			<a>1</a>
+		</ambient>
+		<diffuse>
+			<r>0.9</r>
+			<g>0.9</g>
+			<b>0.9</b>
+			<a>1</a>
+		</diffuse>
+		<specular>
+			<r>0.9</r>
+			<g>0.9</g>
+			<b>0.9</b>
+			<a>1</a>
+		</specular>
+		<attenuation>
+			<c>1.0</c>
+			<l>0.014</l>
+			<q>0.0007</q>
+		</attenuation>
+		<spot-exponent>65</spot-exponent>
+		<spot-cutoff>20</spot-cutoff>
+		<range-m>300</range-m>
+		<dim-factor>
+			<property alias="/params/landing-light[0]"/>
+		</dim-factor>
+	</light>
+	<light>
+		<name>landing-light-right</name>
+		<type>spot</type>
+		<position>
+			<x-m>  0.1  </x-m>
+			<y-m>  2.2  </y-m>
+			<z-m> -0.25 </z-m>
+		</position>
+		<direction>
+			<x>-1.0  </x>
+			<y> 0.05 </y>
+			<z>-0.013</z>
+		</direction>
+		<ambient>
+			<r>0.9</r>
+			<g>0.9</g>
+			<b>0.9</b>
+			<a>1</a>
+		</ambient>
+		<diffuse>
+			<r>0.9</r>
+			<g>0.9</g>
+			<b>0.9</b>
+			<a>1</a>
+		</diffuse>
+		<specular>
+			<r>0.9</r>
+			<g>0.9</g>
+			<b>0.9</b>
+			<a>1</a>
+		</specular>
+		<attenuation>
+			<c>1.0</c>
+			<l>0.014</l>
+			<q>0.0007</q>
+		</attenuation>
+		<spot-exponent>65</spot-exponent>
+		<spot-cutoff>20</spot-cutoff>
+		<range-m>300</range-m>
+		<dim-factor>
+			<property alias="/params/landing-light[1]"/>
+		</dim-factor>
+	</light>
+	<model>
+		<path>Lights/white-light.xml</path>
+		<name>model-landing-light-left</name>
+		<overlay>
+			<params>
+				<light-property alias="/params/landing-light[0]"/>
+			</params>
+		</overlay>
+		<offsets>
+			<x-m>  0.1  </x-m>
+			<y-m> -2.2  </y-m>
+			<z-m> -0.25 </z-m>
+		</offsets>
+	</model>
+	<model>
+		<path>Lights/white-light.xml</path>
+		<name>model-landing-light-right</name>
+		<overlay>
+			<params>
+				<light-property alias="/params/landing-light[1]"/>
+			</params>
+		</overlay>
+		<offsets>
+			<x-m>  0.1  </x-m>
+			<y-m>  2.2  </y-m>
+			<z-m> -0.25 </z-m>
+		</offsets>
+	</model>
+	
+	<!--	NAVIGATION LIGHTS	-->
+	<!--	Red	(left wingtip)
+		Green	(right wintip)
+		White	(tail)
+	-->
+	<light>
+		<name>red-navlight</name>
+		<type>spot</type>
+		<position>
+			<x-m>  0.25 </x-m>
+			<y-m> -8.0  </y-m>
+			<z-m>  0.6  </z-m>
+		</position>
+		<direction>
+			<x> -0.1  </x>
+			<y> -1.0  </y>
+			<z>  0.0  </z>
+		</direction>
+		<ambient>
+			<r>1.0</r>
+			<g>0.1</g>
+			<b>0.1</b>
+			<a>1</a>
+		</ambient>
+		<diffuse>
+			<r>1.0</r>
+			<g>0.1</g>
+			<b>0.1</b>
+			<a>1</a>
+		</diffuse>
+		<specular>
+			<r>1.0</r>
+			<g>0.1</g>
+			<b>0.1</b>
+			<a>1</a>
+		</specular>
+		<attenuation>
+			<c>1.0</c>
+			<l>0.22</l>
+			<q>0.20</q>
+		</attenuation>
+		<spot-exponent>1</spot-exponent>
+		<spot-cutoff>89</spot-cutoff>
+		<range-m>10</range-m>
+		<dim-factor>
+			<property alias="/params/nav-light[0]"/>
+		</dim-factor>
+	</light>
+	<light>
+		<name>green-navlight</name>
+		<type>spot</type>
+		<position>
+			<x-m>  0.25 </x-m>
+			<y-m>  8.0  </y-m>
+			<z-m>  0.6  </z-m>
+		</position>
+		<direction>
+			<x> -0.1  </x>
+			<y>  1.0  </y>
+			<z>  0.0  </z>
+		</direction>
+		<ambient>
+			<r>0.1</r>
+			<g>1.0</g>
+			<b>0.1</b>
+			<a>1</a>
+		</ambient>
+		<diffuse>
+			<r>0.1</r>
+			<g>1.0</g>
+			<b>0.1</b>
+			<a>1</a>
+		</diffuse>
+		<specular>
+			<r>0.1</r>
+			<g>1.0</g>
+			<b>0.1</b>
+			<a>1</a>
+		</specular>
+		<attenuation>
+			<c>1.0</c>
+			<l>0.22</l>
+			<q>0.20</q>
+		</attenuation>
+		<spot-exponent>1</spot-exponent>
+		<spot-cutoff>89</spot-cutoff>
+		<range-m>10</range-m>
+		<dim-factor>
+			<property alias="/params/nav-light[1]"/>
+		</dim-factor>
+	</light>
+	<light>
+		<name>tail-navlight</name>
+		<type>spot</type>
+		<position>
+			<x-m> 8.95</x-m>
+			<y-m> 0.0 </y-m>
+			<z-m> 2.91</z-m>
+		</position>
+		<direction>
+			<x>  1.0  </x>
+			<y>  0.0  </y>
+			<z>  0.0  </z>
+		</direction>
+		<ambient>
+			<r>0.5</r>
+			<g>0.5</g>
+			<b>0.5</b>
+			<a>1</a>
+		</ambient>
+		<diffuse>
+			<r>0.5</r>
+			<g>0.5</g>
+			<b>0.5</b>
+			<a>1</a>
+		</diffuse>
+		<specular>
+			<r>0.5</r>
+			<g>0.5</g>
+			<b>0.5</b>
+			<a>1</a>
+		</specular>
+		<attenuation>
+			<c>1.0</c>
+			<l>0.22</l>
+			<q>0.20</q>
+		</attenuation>
+		<spot-exponent>1</spot-exponent>
+		<spot-cutoff>89</spot-cutoff>
+		<range-m>20</range-m>
+		<dim-factor>
+			<property alias="/params/nav-light[0]]"/>
+		</dim-factor>
+	</light>
+	<model>
+		<name>model-red-navlight</name>
+		<path>Lights/red-navlight.xml</path>
+		<offsets>
+			<x-m>  0.25 </x-m>
+			<y-m> -8.0  </y-m>
+			<z-m>  0.6  </z-m>
+		</offsets>
+	</model>
+	<model>
+		<name>model-green-navlight</name>
+		<path>Lights/green-navlight.xml</path>
+		<offsets>
+			<x-m>  0.25 </x-m>
+			<y-m>  8.0  </y-m>
+			<z-m>  0.6  </z-m>
+		</offsets>
+	</model>
+	<model>
+		<name>model-tail-navlight</name>
+		<path>Lights/tail-navlight.xml</path>
+		<offsets>
+			<x-m> 8.95</x-m>
+			<y-m> 0.0 </y-m>
+			<z-m> 2.91</z-m>
+		</offsets>
+	</model>
+	
+	<!--	Strobe Lights	-->
+	<light>
+		<name>left-strobe</name>
+		<type>spot</type>
+		<position>
+			<x-m>  0.25 </x-m>
+			<y-m> -8.0  </y-m>
+			<z-m>  0.6  </z-m>
+		</position>
+		<direction>
+			<x> -0.1  </x>
+			<y> -1.0  </y>
+			<z>  0.0  </z>
+		</direction>
+		<ambient>
+			<r>1.0</r>
+			<g>1.0</g>
+			<b>1.0</b>
+			<a>1</a>
+		</ambient>
+		<diffuse>
+			<r>1.0</r>
+			<g>1.0</g>
+			<b>1.0</b>
+			<a>1</a>
+		</diffuse>
+		<specular>
+			<r>1.0</r>
+			<g>1.0</g>
+			<b>1.0</b>
+			<a>1</a>
+		</specular>
+		<attenuation>
+			<c>1.0</c>
+			<l>0.22</l>
+			<q>0.20</q>
+		</attenuation>
+		<spot-exponent>1</spot-exponent>
+		<spot-cutoff>89</spot-cutoff>
+		<range-m>10</range-m>
+		<dim-factor>
+			<property alias="/params/strobe"/>
+		</dim-factor>
+	</light>
+	<light>
+		<name>right-strobe</name>
+		<type>spot</type>
+		<position>
+			<x-m>  0.25 </x-m>
+			<y-m>  8.0  </y-m>
+			<z-m>  0.6  </z-m>
+		</position>
+		<direction>
+			<x> -0.1  </x>
+			<y>  1.0  </y>
+			<z>  0.0  </z>
+		</direction>
+		<ambient>
+			<r>1.0</r>
+			<g>1.0</g>
+			<b>1.0</b>
+			<a>1</a>
+		</ambient>
+		<diffuse>
+			<r>1.0</r>
+			<g>1.0</g>
+			<b>1.0</b>
+			<a>1</a>
+		</diffuse>
+		<specular>
+			<r>1.0</r>
+			<g>1.0</g>
+			<b>1.0</b>
+			<a>1</a>
+		</specular>
+		<attenuation>
+			<c>1.0</c>
+			<l>0.22</l>
+			<q>0.20</q>
+		</attenuation>
+		<spot-exponent>1</spot-exponent>
+		<spot-cutoff>89</spot-cutoff>
+		<range-m>10</range-m>
+		<dim-factor>
+			<property alias="/params/strobe"/>
+		</dim-factor>
+	</light>
+	<model>
+		<name>model-left-strobe</name>
+		<path>Lights/left-strobe.xml</path>
+		<offsets>
+			<x-m>  0.25 </x-m>
+			<y-m> -8.0  </y-m>
+			<z-m>  0.6  </z-m>
+		</offsets>
+	</model>
+	<model>
+		<name>model-right-strobe</name>
+		<path>Lights/right-strobe.xml</path>
+		<offsets>
+			<x-m>  0.25 </x-m>
+			<y-m>  8.0  </y-m>
+			<z-m>  0.6  </z-m>
+		</offsets>
+	</model>
+	
+	<!--	Beacon Lights	-->
+	<light>
+		<name>top-beacon</name>
+		<type>spot</type>
+		<position>
+			<x-m> 8.1 </x-m>
+			<y-m> 0.0 </y-m>
+			<z-m> 3.05</z-m>
+		</position>
+		<direction>
+			<x> 0.0 </x>
+			<y> 0.0 </y>
+			<z> 1.0 </z>
+		</direction>
+		<ambient>
+			<r>1.0</r>
+			<g>0.1</g>
+			<b>0.1</b>
+			<a>1</a>
+		</ambient>
+		<diffuse>
+			<r>1.0</r>
+			<g>0.1</g>
+			<b>0.1</b>
+			<a>1</a>
+		</diffuse>
+		<specular>
+			<r>1.0</r>
+			<g>0.1</g>
+			<b>0.1</b>
+			<a>1</a>
+		</specular>
+		<attenuation>
+			<c>1.0</c>
+			<l>2.0</l>
+			<q>4.0</q>
+		</attenuation>
+		<spot-exponent>0.1</spot-exponent>
+		<spot-cutoff>89</spot-cutoff>
+		<range-m>30</range-m>
+		<dim-factor>
+			<property alias="/params/beacon"/>
+		</dim-factor>
+	</light>
+	<light>
+		<name>bottom-beacon</name>
+		<type>spot</type>
+		<position>
+			<x-m>-0.3 </x-m>
+			<y-m> 0.0 </y-m>
+			<z-m>-0.35</z-m>
+		</position>
+		<direction>
+			<x> 0.0 </x>
+			<y> 0.0 </y>
+			<z>-1.0 </z>
+		</direction>
+		<ambient>
+			<r>1.0</r>
+			<g>0.1</g>
+			<b>0.1</b>
+			<a>1</a>
+		</ambient>
+		<diffuse>
+			<r>1.0</r>
+			<g>0.1</g>
+			<b>0.1</b>
+			<a>1</a>
+		</diffuse>
+		<specular>
+			<r>1.0</r>
+			<g>0.1</g>
+			<b>0.1</b>
+			<a>1</a>
+		</specular>
+		<attenuation>
+			<c>1.0</c>
+			<l>2.0</l>
+			<q>4.0</q>
+		</attenuation>
+		<spot-exponent>0.1</spot-exponent>
+		<spot-cutoff>85</spot-cutoff>
+		<range-m>30</range-m>
+		<dim-factor>
+			<property alias="/params/beacon"/>
+		</dim-factor>
+	</light>
+	<model>
+		<name>model-top-beacon</name>
+		<path>Lights/beacon.xml</path>
+		<overlay>
+			<params>
+				<light-property alias="/params/beacon"/>
+			</params>
+		</overlay>
+		<offsets>
+			<x-m> 8.1 </x-m>
+			<y-m> 0.0 </y-m>
+			<z-m> 3.05</z-m>
+		</offsets>
+	</model>
+	<model>
+		<name>model-bottom-beacon</name>
+		<path>Lights/beacon.xml</path>
+		<overlay>
+			<params>
+				<light-property alias="/params/beacon"/>
+			</params>
+		</overlay>
+		<offsets>
+			<x-m>-0.3 </x-m>
+			<y-m> 0.0 </y-m>
+			<z-m>-0.35</z-m>
+		</offsets>
+	</model>
+	
+	
+	<!--	Logo Lights	-->
+	<model>
+		<name>model-logo-light-left</name>
+		<path>Lights/white-light.xml</path>
+		<overlay>
+			<params>
+				<light-property alias="/params/logo-lights"/>
+			</params>
+		</overlay>
+		<offsets>
+			<x-m> 7.8 </x-m>
+			<y-m>-1.0 </y-m>
+			<z-m> 2.8 </z-m>
+			<pitch-deg>-90</pitch-deg>
+		</offsets>
+	</model>
+	<model>
+		<name>model-logo-light-right</name>
+		<path>Lights/white-light.xml</path>
+		<overlay>
+			<params>
+				<light-property alias="/params/logo-lights"/>
+			</params>
+		</overlay>
+		<offsets>
+			<x-m> 7.8 </x-m>
+			<y-m> 1.0 </y-m>
+			<z-m> 2.8 </z-m>
+			<pitch-deg>-90</pitch-deg>
+		</offsets>
+	</model>
+	<light>
+		<name>logo-light-left</name>
+		<type>spot</type>
+		<position>
+			<x-m> 7.8 </x-m>
+			<y-m>-1.0 </y-m>
+			<z-m> 2.8 </z-m>
+		</position>
+		<direction>
+			<x>-0.2  </x>
+			<y> 0.5  </y>
+			<z>-0.7 </z>
+		</direction>
+		<ambient>
+			<r>0.9</r>
+			<g>0.9</g>
+			<b>0.9</b>
+			<a>1</a>
+		</ambient>
+		<diffuse>
+			<r>0.9</r>
+			<g>0.9</g>
+			<b>0.9</b>
+			<a>1</a>
+		</diffuse>
+		<specular>
+			<r>0.9</r>
+			<g>0.9</g>
+			<b>0.9</b>
+			<a>1</a>
+		</specular>
+		<attenuation>
+			<c>1.0</c>
+			<l>0.5</l>
+			<q>1.1</q>
+		</attenuation>
+		<spot-exponent>5</spot-exponent>
+		<spot-cutoff>60</spot-cutoff>
+		<range-m>5</range-m>
+		<dim-factor>
+			<property alias="/params/logo-lights"/>
+		</dim-factor>
+	</light>
+	<light>
+		<name>logo-light-right</name>
+		<type>spot</type>
+		<position>
+			<x-m> 7.8 </x-m>
+			<y-m> 1.0 </y-m>
+			<z-m> 2.8 </z-m>
+		</position>
+		<direction>
+			<x>-0.2  </x>
+			<y>-0.5  </y>
+			<z>-0.7 </z>
+		</direction>
+		<ambient>
+			<r>0.9</r>
+			<g>0.9</g>
+			<b>0.9</b>
+			<a>1</a>
+		</ambient>
+		<diffuse>
+			<r>0.9</r>
+			<g>0.9</g>
+			<b>0.9</b>
+			<a>1</a>
+		</diffuse>
+		<specular>
+			<r>0.9</r>
+			<g>0.9</g>
+			<b>0.9</b>
+			<a>1</a>
+		</specular>
+		<attenuation>
+			<c>1.0</c>
+			<l>0.5</l>
+			<q>1.1</q>
+		</attenuation>
+		<spot-exponent>5</spot-exponent>
+		<spot-cutoff>60</spot-cutoff>
+		<range-m>5</range-m>
+		<dim-factor>
+			<property alias="/params/logo-lights"/>
+		</dim-factor>
+	</light>
+	
+	<animation>
+		<type>noshadow</type>
+		<object-name>model-taxi-light</object-name>
+		<object-name>model-landing-light-left</object-name>
+		<object-name>model-landing-light-right</object-name>
+		<object-name>model-red-navlight</object-name>
+		<object-name>model-green-navlight</object-name>
+		<object-name>model-tail-navlight</object-name>
+		<object-name>model-left-strobe</object-name>
+		<object-name>model-right-strobe</object-name>
+		<object-name>model-top-beacon</object-name>
+		<object-name>model-bottom-beacon</object-name>
+		<object-name>model-logo-light-left</object-name>
+		<object-name>model-logo-light-right</object-name>
+	</animation>
+</PropertyList>

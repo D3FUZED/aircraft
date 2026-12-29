@@ -1,12 +1,14 @@
 # side.py <out.png> <type/paint> ...: quick look at a finished picture on the aircraft: left side, right side, and both close up at nose and tail. No lights, no shadows.
 # side.py --grid <out.png> <type/paint> ...: with the numbers of the descriptions over it, to read a place off: behind L1, up the body, and s and t on the fin
 # side.py --roof <out.png> <type/paint> ...: from above and from below, for a shape that goes on over the roof or under the belly
+# side.py --round <out.png> <type/paint> ...: both sides, front, rear, above and below on one sheet. Together with --grid for the private aircraft: s and o on wing and tailplane as well
 import sys,os,numpy as np; from PIL import Image,ImageDraw
-import geom; from geom import B,W,HT
+import geom,small; from geom import B,W,HT
 from comp import comps
 def view(t,img,side,w,z0,z1,y0,y1):
     a,part,c=comps(t); P=a[...,:3]; U=a[...,3:]
     if side in ('above','below'): f=1 if side=='above' else -1; P=np.stack([-P[...,1]*f,P[...,0]*f,P[...,2]],2); side='left' # laid on its side, so that the rest stays the same
+    if side in ('front','back'): f=1 if side=='front' else -1; P=np.stack([P[...,2]*f,P[...,1],-P[...,0]*f],2); side='left' # turned: from here on z goes across, from the right wing to the left one
     k=w/(z1-z0); h=int((y1-y0)*k); sg=-1 if side=='left' else 1
     q=np.stack([(P[...,2]-z0)*k if side=='left' else (z1-P[...,2])*k,(y1-P[...,1])*k],2); d=P[...,0]*sg; D=np.full((h,w),-99.,'f4'); X=np.zeros((h,w,3),'f4'); X[:]=(150,172,190); T=np.asarray(img).astype('f4')
     n=np.cross(P[:,1]-P[:,0],P[:,2]-P[:,0]); n/=np.maximum(1e-9,np.linalg.norm(n,axis=1,keepdims=True)); vis=(n[:,0]*sg>.02); lit=.72+.28*np.clip(n[:,1]*.55+n[:,0]*sg*.75,0,1)
@@ -39,11 +41,27 @@ def sheet(t,img,full=1800,lines=False):
     for i in a: o.paste(i,(0,y)); y+=i.height+10
     for i,j in ((0,1),(2,3)): o.paste(b[i],(0,y)); o.paste(b[j],(w,y)); y+=b[i].height+5
     return o
+def spread(im,t,s,z0,z1,y1): # s and o on wing and tailplane, seen from above or from below
+    F=geom.build(t)['frame']; d=ImageDraw.Draw(im); k=im.size[0]/(z1-z0); f=1 if s=='above' else -1
+    for part in ('wing','tailplane'):
+        V,le,te=(np.array(q) for q in F['chord'][part]); o=np.linspace(0,1,11); x=V[0]+o*(V[-1]-V[0]); a,b=np.interp(x,V,le),np.interp(x,V,te)
+        for w in (-1,1):
+            at=lambda z,q:((z-z0)*k,(y1-q*w*f)*k)
+            for i in range(11): d.line([at(a[i],x[i]),at(b[i],x[i])],fill=(255,225,0) if i%5==0 else (120,130,140)); i%(2 if part=='wing' else 5)==0 and d.text((at(b[i],x[i])[0]+3,at(b[i],x[i])[1]-5),f'o{o[i]:g}',fill=(0,0,0))
+            for q in (0,.25,.5,.75,1): d.line([at(a[i]+(b[i]-a[i])*q,x[i]) for i in range(11)],fill=(0,220,255)); q in ((0,.5,1) if part=='wing' else (0,1)) and d.text(at(a[5]+(b[5]-a[5])*q+.05,x[5]),f's{q:g}',fill=(0,0,0))
+    return im
+def around(t,img,full=1800,lines=False):
+    M=geom.META[t]; z=(M['nose']-.3,M['tail']+.3); h=M['span']/2+.5; y=(-.2,M['height']+.2); w=(full-10)//2; a=[]
+    for s,q in (('left',(*z,*y)),('right',(*z,*y)),('front',(-h,h,*y)),('back',(-h,h,*y)),('above',(*z,-h,h)),('below',(*z,-h,h))):
+        i=view(t,img,s,w,*q); a.append(i if not lines else grid(i,t,s,*z,y[1]) if s in ('left','right') else spread(i,t,s,*z,h) if s in ('above','below') and t in small.PARTS else i)
+    o=Image.new('RGB',(full,sum(a[i].height+10 for i in (0,2,4))),(255,255,255)); y=0
+    for i in (0,2,4): o.paste(a[i],(0,y)); o.paste(a[i+1],(w+10,y)); y+=a[i].height+10
+    return o
 def roof(t,img,full=1800):
-    M=geom.META[t]; a=[view(t,img,s,full,M['nose']-.5,M['tail']+.5,-13,13) for s in ('above','below')]; o=Image.new('RGB',(full,a[0].height*2+10),(255,255,255)); o.paste(a[0],(0,0)); o.paste(a[1],(0,a[0].height+10)); return o
+    M=geom.META[t]; h=M['span']/2+.5 if t in small.PARTS else 13; a=[view(t,img,s,full,M['nose']-.5,M['tail']+.5,-h,h) for s in ('above','below')]; o=Image.new('RGB',(full,a[0].height*2+10),(255,255,255)); o.paste(a[0],(0,0)); o.paste(a[1],(0,a[0].height+10)); return o
 if __name__=='__main__':
-    o=[]; lines='--grid' in sys.argv; lines and sys.argv.remove('--grid'); over='--roof' in sys.argv; over and sys.argv.remove('--roof')
-    for a in sys.argv[2:]: t,n=a.split('/'); f=f'{B}/out/{t}/{n}.webp'; f=f if os.path.exists(f) else f'{geom.A}/{geom.sheet(t)}/{n}.webp'; i=Image.open(f).convert('RGB'); o.append(roof(t,i) if over else sheet(t,i,lines=lines))
+    o=[]; lines='--grid' in sys.argv; lines and sys.argv.remove('--grid'); over='--roof' in sys.argv; over and sys.argv.remove('--roof'); whole='--round' in sys.argv; whole and sys.argv.remove('--round')
+    for a in sys.argv[2:]: t,n=a.split('/'); f=f'{B}/out/{t}/{n}.webp'; f=f if os.path.exists(f) else f'{geom.A}/{geom.sheet(t)}/{n}.webp'; i=Image.open(f).convert('RGB'); o.append(roof(t,i) if over else around(t,i,lines=lines) if whole else sheet(t,i,lines=lines))
     w=max(i.width for i in o); r=Image.new('RGB',(w,sum(i.height+20 for i in o)),(255,255,255)); y=0
     for i in o: r.paste(i,(0,y)); y+=i.height+20
     r.save(sys.argv[1])

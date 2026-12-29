@@ -2,7 +2,7 @@
 # It reads only the game's own files and the drawings of the airlines' signs. Everything is placed by where it lies on the real aircraft, so one description fits every type.
 import os,sys,json,re,subprocess,hashlib,math,copy,functools,numpy as np
 from PIL import Image,ImageDraw,ImageFont,ImageFilter
-import geom,sister; from geom import W,HT,SS,BODY,FIN,ENG,TIP,GDOOR,H,B
+import geom,sister,small; from geom import W,HT,SS,BODY,FIN,ENG,TIP,GDOOR,H,B
 GAME=os.path.abspath(geom.A+'/../..'); Image.MAX_IMAGE_PIXELS=None
 def rgb(c):
     if isinstance(c,(list,tuple)): return np.array(c[:3],'f4')
@@ -57,7 +57,7 @@ def weight(f,w):
 # ---------- places
 class Aircraft:
     def __init__(s,t):
-        g=geom.build(t); s.t=t; s.F=g['frame']; s.ys,s.xs,s.P,s.N,s.cls=(g[k] for k in ('ys','xs','P','N','cls')); F=s.F; s.k=F['k']; s.yc=(F['crown']+F['belly'])/2
+        g=geom.build(t); s.t=t; s.F=g['frame']; s.ys,s.xs,s.P,s.N,s.cls=(g[k] for k in ('ys','xs','P','N','cls')); s.rest,s.was=g.get('rest'),g.get('was'); s.small=t in small.PARTS; F=s.F; s.k=F['k']; s.yc=(F['crown']+F['belly'])/2
         P=s.P; s.side=np.where(P[:,0]>0,1,-1) # +1 is the right side of the aircraft (nose towards -z, right is +x)
         s.v=np.where(P[:,1]>F['win'],(P[:,1]-F['win'])/(F['crown']-F['win']),(P[:,1]-F['win'])/(F['win']-F['belly']))
         r=np.hypot(P[:,0],P[:,1]-s.yc); ang=np.arctan2(P[:,1]-s.yc,np.abs(P[:,0])); a0=math.asin(max(-1,min(1,(F['win']-s.yc)/F['R']))); s.arc=g['arc'] if 'arc' in g else (ang-a0)*F['R'] # up along the skin from the row of windows, in metres
@@ -77,13 +77,17 @@ def spline(P,closed): # a smooth line through the points
         a,b,c,d=Q[i:i+4]; out.append(.5*(2*b+(c-a)*u+(2*a-5*b+4*c-d)*u**2+(3*b-a-3*c+d)*u**3))
     return np.vstack(out+([] if closed else [P[-1:]]))
 class Painter:
-    def __init__(s,ac): s.a=ac; s.C=np.full((len(ac.xs),3),255,'f4'); s.A=np.zeros(len(ac.xs),'f4'); s.M={}
+    def __init__(s,ac): s.a=ac; s.C=np.full((len(ac.xs),3),255,'f4'); s.A=(~np.isin(ac.cls,(small.WING,small.PLANE,small.SPIN))).astype('f4') # how much of the model's own colour is covered: nothing on a wing until a description says so
     def lay(s,m,alpha,color): # alpha for the points m
-        al=np.asarray(alpha,'f4'); al=np.broadcast_to(al,(m.sum(),))[:,None]; s.C[m]=s.C[m]*(1-al)+np.asarray(color,'f4')*al
+        al=np.asarray(alpha,'f4'); al=np.broadcast_to(al,(m.sum(),))[:,None]
+        if s.a.small: al=s.cover(m,al)
+        s.C[m]=s.C[m]*(1-al)+np.asarray(color,'f4')*al
+    def cover(s,m,al): # paint on what has none yet covers it completely, however thin it is
+        was=s.A[m][:,None]; now=was+(1-was)*al.clip(0,1); s.A[m]=now[:,0]; return np.where(was<1,al/np.maximum(now,1e-6),al)
     def mask(s,poly,z,y): # how much of every point lies inside an outline given in side view (z,y in metres)
         poly=np.asarray(poly); lo=np.array([z.min(),y.min()])-.2; hi=np.array([z.max(),y.max()])+.2; q=90/s.a.k if s.a.k<1.2 else 70/s.a.k; q=min(q,9000/(hi[0]-lo[0])); w,h=((hi-lo)*q).astype(int)+2; im=Image.new('L',(w*2,h*2)); ImageDraw.Draw(im).polygon([tuple(p) for p in ((poly-lo)*q*2)],255); im=np.asarray(im.resize((w,h),Image.BOX)).astype('f4')/255; return bil(im,(z-lo[0])*q-.5,(y-lo[1])*q-.5)
-    def fill(s,m,e,z,y,poly):
-        F=s.a.F; al=s.mask(poly,z[m].clip(F['nose']-2,F['tail']+2),y[m].clip(F['belly']-2.5,F['fintop']+1)) if poly is not None else np.ones(m.sum(),'f4'); al=al*e.get('alpha',1); c=rgb(e['color'])
+    def fill(s,m,e,z,y,poly,part=False):
+        F=s.a.F; al=s.mask(poly,*((z[m],y[m]) if part else (z[m].clip(F['nose']-2,F['tail']+2),y[m].clip(F['belly']-2.5,F['fintop']+1)))) if poly is not None and m.any() else np.ones(m.sum(),'f4'); al=al*e.get('alpha',1); c=rgb(e['color'])
         if 'to' in e: # a gradual change between two colours: "from" and "until" are places, "way" x or y
             g=e['grad']; q=z[m] if e.get('way','x')=='x' else y[m]; k=((q-g[0])/(g[1]-g[0])).clip(0,1)[:,None]; c=rgb(e['color'])*(1-k)+rgb(e['to'])*k if e['to']!='none' else c; al=al*(1-k[:,0]) if e['to']=='none' else al
         s.lay(m,al,c)
@@ -104,13 +108,22 @@ def paint(spec,t):
     spec=copy.deepcopy(spec); 
     for k in [re.sub('.$','',t)]+[g for g,l in GROUPS.items() if t in l]+([sister.ALL[t]['of']] if t in sister.ALL else [])+[t]: # the type itself has the last word
         if k in spec.get('types',{}): spec=merge(spec,spec['types'][k])
-    a=Aircraft(t); F=a.F; p=Painter(a); P=a.P; body=(a.cls==BODY)|(a.cls==GDOOR); fin=a.cls==FIN; eng=a.cls==ENG; tip=a.cls==TIP; z,y=P[:,2],P[:,1].copy(); y[a.cls==GDOOR]=F['belly']+.02; g=a.k
+    a=Aircraft(t); F=a.F; p=Painter(a); P=a.P; body=(a.cls==BODY)|(a.cls==GDOOR); fin=np.isin(a.cls,(FIN,small.TOP)); eng=a.cls==ENG; tip=a.cls==TIP; z,y=P[:,2],P[:,1].copy(); y[(a.cls==GDOOR)&(not a.small)]=F['belly']+.02; g=a.k
     p.C[body]=rgb(spec.get('body','#ffffff')); p.C[fin]=rgb(spec.get('fin',spec.get('body','#ffffff'))); p.C[eng]=rgb(spec.get('engine','#ffffff')); p.C[tip]=rgb(spec.get('tip','#ffffff'))
     if 'nosedoor' in spec: p.C[(a.cls==GDOOR)&(z<F['nose']+.25*F['L'])]=rgb(spec['nosedoor'])
+    if a.small: # parts that have a word of their own on the small aircraft. Without it wings, tailplane and spinner stay as they are in the model
+        for n,c in (('pylon',small.PYLON),('strakes',small.STRAKE),('fintop',small.TOP),('aerials',small.AERIAL)): p.C[a.cls==c]=rgb(spec.get(n,spec.get('fin',spec.get('body','#ffffff')) if n in('fintop','aerials') else spec.get('body','#ffffff')))
+        for n,c in (('wing',small.WING),('tailplane',small.PLANE),('spinner',small.SPIN)):
+            for face,v in (spec[n] if isinstance(spec[n],dict) else {'':spec[n]}).items() if n in spec else (): m=(a.cls==c)&((a.N[:,1]>.1)==(face=='top') if face else True); p.C[m]=rgb(v); p.A[m]=1
     far=9*max(F['L'],10)
     for e in aslist(spec.get('shapes')): # on the body, the fin or both, one after the other
-        on=e.get('on','body'); m={'body':body,'fin':fin,'tail':body|fin,'all':body|fin}[on]; sd=e.get('side'); m=m&(a.side==(1 if sd=='right' else -1)) if sd else m
-        pt=(lambda q:a.finpt(q)) if on in('fin','tail') and not e.get('xv') else (lambda q:(a.x(q[0]),a.y(q[1]))); sm=e.get('smooth',True)
+        on=e.get('on','body'); part=on in('wing','tailplane','tip'); zz,yy=z,y
+        if part: # [s,o]: 0 front edge to 1 rear edge, 0 root to 1 end
+            if not a.small or on not in F['chord']: continue
+            m,s,o,sc,oc=small.along(a,{'wing':small.WING,'tailplane':small.PLANE,'tip':TIP}[on]); zz,yy=np.zeros_like(z),np.zeros_like(y); zz[m]=s*sc; yy[m]=o*oc; face=e.get('face'); m=m&((a.N[:,1]>.1)==(face=='top') if face in('top','under') else small.outer(a)==(face=='out') if face else True)
+        else: m={'body':body,'fin':fin,'tail':body|fin,'all':body|fin,'strakes':a.cls==small.STRAKE}[on]
+        sd=e.get('side'); m=m&(a.side==(1 if sd=='right' else -1)) if sd else m
+        pt=(lambda q:(q[0]*sc,q[1]*oc)) if part else (lambda q:a.finpt(q)) if on in('fin','tail') and not e.get('xv') else (lambda q:(a.x(q[0]),a.y(q[1]))); sm=e.get('smooth',True)
         if 'grad' in e: e=dict(e); e['grad']=[pt([q,0])[0] if e.get('way','x')=='x' else pt([0,q])[1] for q in e['grad']]
         def line(c): c=spline([pt(q) for q in c],False) if sm else np.array([pt(q) for q in c]); return c
         if 'poly' in e: poly=np.array([pt(q) for q in e['poly']]); poly=spline(poly,True) if sm else poly
@@ -120,7 +133,7 @@ def paint(spec,t):
         elif 'behind' in e: c=line(e['behind']); poly=np.vstack([c,[far*2,c[-1][1]],[far*2,c[0][1]]])
         elif 'before' in e: c=line(e['before']); poly=np.vstack([c,[-far*2,c[-1][1]],[-far*2,c[0][1]]])
         else: poly=None
-        p.fill(m,e,z,y,poly)
+        p.fill(m,e,zz,yy,poly,part)
     under=body&(a.N[:,1]<-.25) # what one sees from below, with the nose to the left: up is the left wing
     if t in BELOW: under&=a.ys>=BELOW[t]*SS
     for e in aslist(spec.get('belly')): # shapes and signs on the underside: along the body as always, and across in metres of an A320, + to the left wing
@@ -157,7 +170,7 @@ def paint(spec,t):
         for e in aslist(spec.get('enginesigns')):
             for io in ('out','in') if e.get('face','both')=='both' else (e['face'],):
                 sg=np.sign(n['x']); face=(np.abs(P[:,0])>abs(n['x'])) if io=='out' else (np.abs(P[:,0])<abs(n['x'])); left=(sg<0)==(io=='out') # seen from this side the nose points left
-                arc=np.where(io=='out',ang,np.where(ang>0,math.pi-ang,-math.pi-ang))*n['r']; u=z if left else -z; X=n['z0']+e.get('x',1.6)*n['r']; q=m&face; flip=e.get('flip') and not left
+                arc=np.where(io=='out',ang,np.where(ang>0,math.pi-ang,-math.pi-ang))*n['r'] if t not in small.FLAT else P[:,1]-n['y']; u=z if left else -z; X=n['z0']+e.get('x',1.6)*n['r']; q=m&face; flip=e.get('flip') and not left
                 p.image(q,e,X if left or flip else -X,e.get('v',.1)*n['r'],e['h']*n['r'],z if flip else u,arc)
     for e in aslist(spec.get('tipsigns')):
         for sd in ((-1,1) if e.get('side','both')=='both' else (1,) if e['side']=='right' else (-1,)):
@@ -165,12 +178,13 @@ def paint(spec,t):
             if not q.any(): continue
             for io in ('out','in'):
                 if e.get('face','both') not in('both',io): continue
-                face=q&((a.N[:,0]*sd>0)==(io=='out')); 
+                face=q&((small.outer(a) if a.small else a.N[:,0]*sd>0)==(io=='out')); 
                 if not face.any(): continue
                 left=(sd<0)==(io=='out'); cx=(z[face].min()+z[face].max())/2+e.get('dx',0); lo,hi=P[face,1].min(),P[face,1].max(); u=z if left else -z; flip=e.get('flip') and not left; p.image(face,e,cx if left or flip else -cx,lo+e.get('at',.6)*(hi-lo),e['h']*(hi-lo),z if flip else u,P[:,1])
-    if 'tipin' in spec: m=tip&(a.N[:,0]*a.side<0); p.C[m]=rgb(spec['tipin']) if not isinstance(spec['tipin'],list) else p.C[m]
+    if 'tipin' in spec: m=tip&(~small.outer(a) if a.small else a.N[:,0]*a.side<0); p.C[m]=rgb(spec['tipin']) if not isinstance(spec['tipin'],list) else p.C[m]
     return finish(p,t,spec)
 def finish(p,t,spec):
+    if p.a.small: return small.finish(p,t,spec,nopanes)
     a=p.a; w,h=W*SS,HT*SS; C=np.zeros((h,w,3),'f4'); K=np.zeros((h,w),'f4'); C[a.ys,a.xs]=p.C; K[a.ys,a.xs]=1; E=np.zeros((h,w),'f4'); e=a.cls==ENG; E[a.ys[e],a.xs[e]]=1
     S=lambda q:q.reshape(HT,SS,W,SS,*q.shape[2:]).mean((1,3)); k=S(K); c=S(C)/np.maximum(k,1e-6)[...,None]; en=S(E)>.5
     base=np.asarray(Image.open(f'{geom.A}/{geom.WHITE.get(t,geom.sheet(t))}/Default.webp').convert('RGB')).astype('f4'); base=noplates(a,base) if spec.get('plates') is False else base; sk=k>.5; lum=base.min(2); wh=np.percentile(lum[sk&(lum>200)],70); f=(base/wh).clip(0,1.02)
@@ -190,7 +204,7 @@ def noplates(a,base): # many airlines don't have it
         if n['r']<1 or a.t not in PLATES: continue
         x0,v0,x1,v1=PLATES[a.t]; x=(a.P[:,2]-n['z0'])/n['r']; v=(a.P[:,1]-n['y'])/n['r']; m=(a.cls==ENG)&(np.abs(a.P[:,0]-n['x'])<n['r']*1.3)&(x>x0)&(x<x1)&(v>v0)&(v<v1); q[a.ys[m]//SS,a.xs[m]//SS]=True
     base=base.copy(); base[q]=np.median(base[q],0); return base
-GROUPS={'a32x':['a319','a320','a321','a20n','a21n'],'b73x':['b737','b738','b739','b38m','b39m'],'b78':['b788','b789','b78x'],'b77':['b772','b77w','b77f'],'ejet':['e175','e75s','e190','e295'],'a33x':['a332','a333'],'wide':['a332','a333','a359','a388','b763','b76f','b772','b77w','b788','b789','b78x','b77f','b74f','b48f'],'b747':['b74f','b48f'],'cargo':['at7f','b75f','b76f','b77f','b74f','b48f']}
+GROUPS={'small':['cl60','e35l','pc24','pc12','b190','dh8a'],'pilatus':['pc12','pc24'],'a32x':['a319','a320','a321','a20n','a21n'],'b73x':['b737','b738','b739','b38m','b39m'],'b78':['b788','b789','b78x'],'b77':['b772','b77w','b77f'],'ejet':['e175','e75s','e190','e295'],'a33x':['a332','a333'],'wide':['a332','a333','a359','a388','b763','b76f','b772','b77w','b788','b789','b78x','b77f','b74f','b48f'],'b747':['b74f','b48f'],'cargo':['at7f','b75f','b76f','b77f','b74f','b48f']}
 def spec_of(n): return json.load(open(f'{H}/{n}.json' if n=='test' else f'{H}/airlines/{n}.json'))
 if __name__=='__main__':
     n=sys.argv[1]

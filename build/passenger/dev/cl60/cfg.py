@@ -1,0 +1,9 @@
+# cfg.py -> cfg/cl60.json and the doors' entry in doorspec.json: what the pipeline (dev/full2.py, finish.py) has to know about this type
+import json,os; H=os.path.abspath(os.path.dirname(os.path.abspath(__file__))+'/../..')+'/'; P=H+'dev/cl60/'
+c=dict(bodies=[dict(file='xml/cl60.ac',xml=['xml/cl60.xml'])],main=['cl60.png'],normals='xml/cl60_n.npz',real=[20.85,19.6],
+    textures={'cl60.png':None,**{'cl60%s.png'%k:P+'cl60%s.png'%k for k in 'nwmgd'}},low={'cl60w.png':54,'cl60n.png':96,'cl60m.png':.8,'cl60g.png':110,'cl60d.png':130}, # pixels a metre of the side pictures
+    doors=dict(L1=dict(parts='^doorL1',kind='stairs',ch='L',xml=['^door/L1$',1],deep=1.1),L1rail=dict(parts='^railL1',kind='stairs',ch='L',xml=['^door/rail$',1],room=0),C1=dict(parts='^doorC1',kind='cargo',ch='C',xml=['^door/C1$',1],deep=1.2)),
+    panesFrom='^CabinPane$',even=1,need=1,drop='^$',keep='^(near.*|screen.|noseskin|fairskin|fairtop|fuselageskin|tooth|wingtips|lamps|pylons|apu|dorsal|fin|(lip|duct|lining|spinner|intake|nacelle|nozzle).)$',gear='(?i)gear|wheel',rows=.8,showUp='(?i)geardoor|wheel',fine='^(near.*|screen.|noseskin|fairskin|fairtop|apu|lining.|fuselageskin|mainbay|nosebay|wings|pylons|tailbulge|fin|finmetal|tailplane|tailmetal|wingmetal|winglets|lamps|(nacelle|duct|lip|spinner|nozzle|intake).|dorsal|intakehole|flapfairings|louvre|tooth|wingtips)$',paneSide=[.95,1.5],halfwidth=1.5,liveries=dict(Default=dict(paint=P+'cl60.png')))
+json.dump(c,open(H+'cfg/cl60.json','w'),indent=1)
+S=json.load(open(H+'doorspec.json')); k={'way':'keep'}
+S['types']['cl60']={'keep':[[4.4,5.1,1.215,1.45,10.3,11.2]],'all':{'stairs':{'way':'keep','secs':7},'cargo':{'way':'keep','secs':5}},'doors':{'L1':{'secs':7,**k},'L1rail':{'secs':7,**k},'C1':{'secs':5,**k}}}; json.dump(S,open(H+'doorspec.json','w'),indent=1)

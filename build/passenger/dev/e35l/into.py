@@ -1,0 +1,21 @@
+# usage: into.py <page folder> <game folder>: puts the Legacy 600/650 into the game's folder: its shape with the notice, its white picture, and its entries in meta.json, lights.json, engines.json and wings.json. Can be run again; run it after every all.sh and lamps.py
+import json,sys,os,shutil
+page,game=sys.argv[1:3]; A=game+'/assets/aircraft/'; T='e35l'
+NOTICE="Embraer Legacy 600 and 650, for the game Mind the Wings. A changed version of free models by the FlightGear community. Made from: gitlab.com/flightgear/fgdata, AI/Aircraft/Embraer-Legacy, GPL-2.0: Models/legacy.ac, by Chuck Dome and Innis Cunningham; and sourceforge.net/p/flightgear/fgaddon, trunk/Aircraft/Embraer-ERJ-145, GPL-2.0: Models/erj145.ac with its parts, by Emmanuel Baranger, with contributions by Brett Harrison, Buckaroo and Jonathan Redpath. Changed on 28 December 2026 by the makers of the game: all surfaces made again after the maker's drawings, brought to the size and the stance of the real aircraft, turned into glTF in three levels of detail, doors and gear made to move, lamps placed, painted plain white. This file and the pictures beside it are free software: you may pass them on and change them under the GNU General Public License, version 2, https://www.gnu.org/licenses/old-licenses/gpl-2.0.html. They come WITHOUT ANY WARRANTY, without even the implied warranty of merchantability or fitness for a particular purpose. Airline names and logos belong to their owners, who have nothing to do with this game."
+# All in the metres of the game's model: x right, y up, z back from the middle. The fan: 24 blades, 0.978 m across, 8,500 turns a minute at most (type certificate of the AE 3007 A2), against the clock seen from behind;
+# its middle is a blunt light cone with twelve bolts. Reverse thrust: two shells at the back of the cover, above and below. They stand on their rear edge, which goes a little into the pipe; two pale green frames show in the hole, and past them one looks through
+swatch=lambda c:[round((json.load(open(page+'/../w4/full/%s/layout.json'%T))['swatches'].index(c)+.5)*16/2048,5),round(1-8/1024,5)] # where a plain colour lies in the picture
+dz=round(13.11844-json.load(open(page+'/../w4/full/%s/layout.json'%T))['mid'],3); Z=lambda *v:[round(q+dz,3) for q in v] # the places were measured with the middle at 13.118 behind the nose
+ENG={'fan':{'at':[[2.105,3.195]],'r':.489,'hub':.18,'tip':Z(4.39)[0],'face':Z(4.56)[0],'cut':Z(4.6,4.62),'blades':24,'way':1,'apart':1,'spinner':'bolts','rpm':8500,'look':'titanium'},'reverse':{'kind':'doors','from':Z(6.99)[0],'to':Z(7.81)[0],'angles':[[30,150],[-150,-30]],'turn':52,'hinge':1,'sink':.32,'frames':swatch([176,196,92]),'rim':swatch([124,58,47])}}
+WING=dict(flaps=[dict(x=[1.17,3.79],top=Z(1.93,1.9),under=Z(1.55,1.57),turn=36,back=.32,rise=.21,arms=dict(turn=16,back=.14)),dict(x=[3.79,7.42],top=Z(1.81,2.53),under=Z(1.51,2.3),turn=36,back=.27,rise=.15,arms=dict(turn=16,back=.14))],vane=.1,spoilers=[dict(x=[1.17,3.79],front=Z(1.52,1.53),n=2,turn=45)]) # no slats: the real one has none
+one=lambda o: json.dumps(o,ensure_ascii=False,separators=(',',':'))
+M=json.load(open(A+'meta.json')); pm=json.load(open(page+'/meta.json')); L=json.load(open(A+'lights.json')); pl=json.load(open(page+'/lights.json'))
+def row(f,v): # engines.json and wings.json are written by hand, one line for each type
+    p=A+f+'.json'; s=open(p).read().rstrip(); J=json.loads(s); new='"%s":%s'%(T,one(v))
+    if T in J: s='\n'.join(new+(',' if l.rstrip().endswith(',') else '') if l.startswith('"%s":'%T) else l for l in s.split('\n'))
+    else: assert s.endswith('}'); s=s[:-1].rstrip()+',\n'+new+'\n}'
+    json.loads(s); open(p,'w').write(s+'\n')
+assert pl['types'][T]['lamps'],'run lamps.py first'
+os.makedirs(A+T,exist_ok=True); d=json.load(open(f'{page}/{T}/model.json')); d.pop('notice',None); open(f'{A}{T}/model.json','w').write(one({'notice':NOTICE,**d})); shutil.copy(f'{page}/{T}/Default.webp',f'{A}{T}/Default.webp')
+M[T]={**pm[T],'paint':M.get(T,{}).get('paint',['Default'])}; L['types'][T]=pl['types'][T]; row('engines',ENG); row('wings',WING); print('in the game:',T,{k:v for k,v in M[T].items() if k in('len','span','height','kb','tri')})
+open(A+'meta.json','w').write(one(M)); open(A+'lights.json','w').write(one(L))
