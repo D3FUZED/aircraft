@@ -97,7 +97,7 @@ def build(t,force=False):
     F,a,part,c,n,A3=frame(t); P=a[...,:3]; U=a[...,3:]; E=engines(P,part,c,A3,n,F['L'],F['R'],t not in BIG and t not in APART); F['eng']=[{k:v for k,v in e.items() if k!='ids'} for e in E]; cen=P.mean(1); M=META[t]
     cls=np.zeros(len(P),'i1'); half=F['span']/2; crown=F['crown']; hump=np.where(cen[:,2]<0,F['hump'],crown); yc=(crown+F['belly'])/2
     ym=yc if t not in HUMP|RISES.keys() else np.interp(cen[:,2],*(RISES.get(t) or middle(P,part,c,F))) # the rear of the body rises, and its underside lies above the middle of the front
-    G={i+1 for i,m in enumerate(M['moves']) if m['ch']=='G'}; GD=[i for i in G if re.search('door|gd|gear_cover',M['moves'][i-1]['name'],re.I)]; gear=np.isin(part,list(G)); gdoor=np.isin(part,GD)
+    G={i+1 for i,m in enumerate(M['moves']) if m['ch']=='G'}; GD=[i for i in G if re.search(r'door|gd|gear_cover|dr\d',M['moves'][i-1]['name'],re.I)]; gear=np.isin(part,list(G)); gdoor=np.isin(part,GD)
     rad=np.c_[cen[:,0],cen[:,1]-ym]; rn=np.linalg.norm(rad,axis=1); out=(n[:,:2]*rad).sum(1)/np.maximum(rn,1e-6)
     one=np.zeros(len(P),bool) # wings, tailplanes and engines: pieces on one side only that reach out
     for i in np.unique(c): q=P[c==i][...,0]; one[c==i]=(q.min()>-.35 or q.max()<.35) and np.abs(q).max()>F['R']*1.35

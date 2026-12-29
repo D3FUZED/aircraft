@@ -1,8 +1,8 @@
 // neo.mjs <type>: makes an A330neo out of the A330 that we have: the larger engines, the long curved wing tips and the black frame around the cockpit windows. The rest is the same aircraft.
 // It wears the pictures of the old one (`sheet` in meta.json), so it costs no memory for paint. Every corner that moves keeps its place in the picture, and the new tip shows what the old one showed.
 // All measures are Airbus's: "A330 Aircraft Characteristics", 2-2-0 (size), 2-3-0 (heights) and 2-12-0 (the engine).
-import { readFileSync, writeFileSync } from 'node:fs';
-import { corner, corners, folder, json, line, normalOf, open, pieces, store, tips, triangles, trim, write } from './shape.mjs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { bounds, folder, json, line, open, pack, packed } from './shape.mjs';
 
 const TYPES = {
   a339: {
@@ -35,6 +35,9 @@ const TYPES = {
 };
 /** The black frame around the cockpit windows, seen from the side: along the aircraft and up. It has no corner that points inwards, and it goes through the nose from one side to the other. */
 const FRAME = [[-31, 5.33], [-28.6, 5.33], [-28.42, 5.36], [-28.28, 5.46], [-28.22, 5.62], [-28.22, 5.95], [-28.29, 6.07], [-28.45, 6.14], [-28.9, 6.16], [-31, 6]];
+/** The wing where it is cut, in parts of its depth: how far behind the front edge, how far above the line from edge to edge. */
+const TOP = [[0, 0], [0.015, 0.021], [0.04, 0.036], [0.1, 0.057], [0.2, 0.074], [0.32, 0.083], [0.5, 0.082], [0.7, 0.06], [0.86, 0.032], [1, 0.001]], UNDER = [[0.015, -0.009], [0.05, -0.011], [0.18, -0.013], [0.4, -0.012], [0.7, -0.007]];
+const FINE = [[TOP, UNDER, 1], [[0, 2, 4, 6, 8, 9].map((i) => TOP[i]), [UNDER[2], UNDER[4]], 2], [[0, 5, 9].map((i) => TOP[i]), [], 4]];
 
 const type = process.argv[2], R = { ...TYPES[type] }; if (!R.of) throw new Error(`Which one? ${Object.keys(TYPES).join(', ')}`);
 const like = TYPES[R.like]; if (like) { const [up, on] = R.shift; Object.assign(R, { tip: like.tip.map(([x, a, b, y]) => [x, a + on, b + on, y + up]), lamps: Object.fromEntries(Object.entries(like.lamps).map(([k, [x, y, z]]) => [k, [x, y + up, z + on]])) }); }
@@ -54,13 +57,27 @@ function pylon(x, y, z) {
   const f = clamp((p.wing - z) / (p.wing - p.front)), skin = ay + read(R.cowl, Math.min(z, end), 1), high = by - ay + read(R.cowl, Math.min(z, end), 3) - read(R.cowl, Math.min(z, end), 1) - p.flat * Math.max(0, y - skin), low = p.up * clamp((p.top - y) / (p.top - p.bottom)) * clamp((1 - z) / 1.5);
   return f === 0 && low === 0 ? null : [x + bx - ax, y + high * f + low * (1 - f), z + ((z < end ? read(R.cowl, z, 2) : z) - z) * f];
 }
+/** Which corners hang together, by where they are. */
+function pieces(P, I) {
+  const up = P.map((_, i) => i), at = new Map(), find = (i) => { while (up[i] !== i) i = up[i] = up[up[i]]; return i; };
+  P.forEach((p, i) => { const k = p.map((v) => Math.round(v * 300)).join(); if (at.has(k)) up[find(i)] = find(at.get(k)); else at.set(k, i); });
+  for (let k = 0; k < I.length; k += 3) { up[find(I[k + 1])] = find(I[k]); up[find(I[k + 2])] = find(I[k]); }
+  const all = new Map(); P.forEach((_, i) => { const g = find(i); if (!all.has(g)) all.set(g, []); all.get(g).push(i); }); return [...all.values()];
+}
 /** The best a + bx + cy + dz for a list of places, for u or v. */
 function fit(rows) {
   const M = Array.from({ length: 4 }, () => new Array(5).fill(0)); for (const [p, v] of rows) { const q = [1, ...p]; for (let a = 0; a < 4; a++) { for (let b = 0; b < 4; b++) M[a][b] += q[a] * q[b]; M[a][4] += q[a] * v; } } for (let a = 0; a < 4; a++) M[a][a] += 1e-7;
   for (let a = 0; a < 4; a++) { let t = a; for (let r = a; r < 4; r++) if (Math.abs(M[r][a]) > Math.abs(M[t][a])) t = r; [M[a], M[t]] = [M[t], M[a]]; for (let r = 0; r < 4; r++) if (r !== a) { const f = M[r][a] / M[a][a]; for (let c = a; c < 5; c++) M[r][c] -= f * M[a][c]; } }
   const k = M.map((r, a) => r[4] / r[a]); return ([x, y, z]) => k[0] + k[1] * x + k[2] * y + k[3] * z;
 }
+const normalOf = (a, b, c) => { const u = b.map((v, i) => v - a[i]), w = c.map((v, i) => v - a[i]); return [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]]; }, unit = (n) => { const l = Math.hypot(...n) || 1; return n.map((v) => v / l); };
 
+/** The corners of a body, in metres: where they are, which way they look, where they lie in the picture, and the triangles. */
+function corners(views, j, node, index) {
+  const p = j.meshes[node.mesh].primitives[0], at = (name) => j.accessors[p.attributes[name]], n = at('POSITION').count, pos = new Int16Array(views[at('POSITION').bufferView].buffer), wide = at('NORMAL').componentType === 5122, nor = new (wide ? Int16Array : Int8Array)(views[at('NORMAL').bufferView].buffer), step = pack(j.bufferViews[at('NORMAL').bufferView]).byteStride / (wide ? 2 : 1), uv = new Uint16Array(views[at('TEXCOORD_0').bufferView].buffer), all = (of) => Array.from({ length: n }, (_, i) => of(i));
+  return { P: all((i) => [0, 1, 2].map((c) => pos[i * 4 + c] / 32767 * node.scale[c] + node.translation[c])), N: all((i) => [0, 1, 2].map((c) => nor[i * step + c] / (wide ? 32767 : 127))), U: all((i) => [uv[i * 2] / 65535, uv[i * 2 + 1] / 65535]), I: [...index], step, wide };
+}
+const triangles = (views, ix) => new (ix.componentType === 5125 ? Uint32Array : Uint16Array)(views[ix.bufferView].buffer, ix.byteOffset ?? 0, ix.count);
 /** Is this piece an engine, without its pylon? */
 const isEngine = (P, all, [ax, ay]) => { const side = Math.sign(P[all[0]][0]) || 1, z = all.map((i) => P[i][2]); return Math.max(...all.map((i) => Math.hypot(P[i][0] - side * ax, P[i][1] - ay))) < 1.85 && Math.max(...z) < -1.5 && Math.min(...z) > -9.8; };
 const donor = like && open(like.of), size = like && meta[like.of];
@@ -90,7 +107,7 @@ let looks = null; const count = [0, 0, 0], lists = new Map(); // where the old t
 for (const node of j.nodes) {
   const p = j.meshes[node.mesh].primitives[0], at = (name) => j.accessors[p.attributes[name]], ix = j.accessors[p.indices], level = Number(node.name.at(-1));
   lists.set(ix, triangles(views, ix)); if (!node.name.startsWith('body')) { count[level] += ix.count / 3; continue; }
-  const body = corners(views, j, node, lists.get(ix)), { P, N, U } = body; let { I } = body;
+  const body = corners(views, j, node, lists.get(ix)), { P, N, U, step } = body, most = body.wide ? 32767 : 127, n = P.length; let { I } = body;
 
   // 1. The engines.
   const engines = new Set();
@@ -124,13 +141,32 @@ for (const node of j.nodes) {
   }
   const spot = (side, kind, s, c, q) => { const L = looks[side][kind]; if (kind === 'top' || kind === 'under') return L.at(q); const f = 0.03 + 0.94 * s, e = 0.03 + 0.94 * c, m = (a, b) => a + (b - a) * f, z0 = m(L.low[1], L.high[1]), z1 = m(L.low[2], L.high[2]); return L.at([m(L.low[0], L.high[0]), m(L.lo, L.hi), z0 + (z1 - z0) * e]); };
 
-  // 3. The old wing ends at the cut, and the new tip begins there.
-  body.I = I; trim(body, R.cut); tips(body, level, R.tip, R.painted, spot); I = body.I;
+  // 3. The old wing ends at the cut.
+  const next = [], corner = (i, k, f) => { P.push(P[i].map((v, c) => v + (P[k][c] - v) * f)); N.push(unit(N[i].map((v, c) => v + (N[k][c] - v) * f))); U.push(U[i].map((v, c) => v + (U[k][c] - v) * f)); return P.length - 1; };
+  for (let k = 0; k < I.length; k += 3) {
+    const t = [I[k], I[k + 1], I[k + 2]], over = t.map((i) => Math.abs(P[i][0]) - R.cut), out = over.filter((v) => v > 0).length; if (out === 3) continue; if (!out) { next.push(...t); continue; }
+    const kept = []; for (let e = 0; e < 3; e++) { const f = (e + 1) % 3; if (over[e] <= 0) kept.push(t[e]); if ((over[e] <= 0) !== (over[f] <= 0)) kept.push(corner(t[e], t[f], over[e] / (over[e] - over[f]))); }
+    for (let e = 2; e < kept.length; e++) next.push(kept[0], kept[e - 1], kept[e]);
+  }
+  I = next;
 
-  // 4. The frame around the cockpit windows: the skin is cut along it, and what is inside shows a black dot.
+  // 4. The new tip: rings around the wing, one for each station.
+  const [top, under, every] = FINE[level], stations = R.tip.filter((_, i) => i % every === 0 || i === R.painted || i === R.tip.length - 1), run = [0]; for (let i = 1; i < stations.length; i++) run.push(run[i - 1] + Math.hypot(stations[i][0] - stations[i - 1][0], stations[i][3] - stations[i - 1][3]));
+  const painted = stations.indexOf(R.tip[R.painted]);
+  for (const side of [1, -1]) for (const [face, ring] of [['top', top], ['under', [top[0], ...under, top.at(-1)]]]) for (const [a, b, kind] of [[0, painted, face], [painted, stations.length - 1, face === 'top' ? 'in' : 'out']]) {
+    const first = P.length;
+    for (let i = a; i <= b; i++) {
+      const [x, z0, z1, y] = stations[i], [l, m] = [stations[Math.max(0, i - 1)], stations[Math.min(stations.length - 1, i + 1)]], lean = i === 0 ? 0.09 : Math.atan2(m[3] - l[3], m[0] - l[0]), deep = z1 - z0;
+      for (const [c, up] of ring) { const h = up * deep, q = [x - Math.sin(lean) * h, y + 0.045 * c * deep / 2.64 + Math.cos(lean) * h, z0 + c * deep]; P.push([q[0] * side, q[1], q[2]]); U.push(spot(side, kind, (run[i] - run[painted]) / (run.at(-1) - run[painted]), c, q)); N.push([0, 0, 0]); }
+    }
+    const w = ring.length; for (let i = 0; i < b - a; i++) for (let c = 0; c < w - 1; c++) { const q = [first + i * w + c, first + i * w + c + 1, first + (i + 1) * w + c + 1, first + (i + 1) * w + c]; for (const t of [[q[0], q[1], q[2]], [q[0], q[2], q[3]]]) { const m = normalOf(...t.map((k) => P[k])); if (Math.hypot(...m) < 1e-7) continue; const good = (face === 'top') === (m[1] > 0); I.push(...(good ? t : [t[0], t[2], t[1]])); for (const k of t) N[k] = N[k].map((v, e) => v + (good ? m[e] : -m[e])); } }
+    for (let i = first; i < P.length; i++) N[i] = unit(N[i]);
+  }
+
+  // 5. The frame around the cockpit windows: the skin is cut along it, and what is inside shows a black dot.
   const { glass, black, at: [on, high] } = R.frame, ring = FRAME.filter((_, i) => level < 2 || [0, 1, 3, 5, 7, 8, 9].includes(i)).map(([z, y]) => [z + on, y + high]), rear = Math.max(...ring.map((q) => q[0])), skin = [], dark = new Map(), glassy = (i) => { const [u, v] = [U[i][0] * old.w, U[i][1] * old.h]; return level < 2 && v > 900 && v < 930 && glass.some(([a, b]) => u > a && u < b); }; // from far away the glass is as black as its frame
   const shut = (i) => { if (!dark.has(i)) { P.push(P[i]); N.push(N[i]); U.push([black[0] / old.w, black[1] / old.h]); dark.set(i, P.length - 1); } return dark.get(i); }, fan = (q) => { for (let e = 2; e < q.length; e++) skin.push(q[0], q[e - 1], q[e]); };
-  const cuts = new Map(), between = (i, k, f) => { const id = i < k ? `${i},${k}` : `${k},${i}`; if (!cuts.has(id)) cuts.set(id, corner(body, i, k, f)); return cuts.get(id); };
+  const cuts = new Map(), between = (i, k, f) => { const id = i < k ? `${i},${k}` : `${k},${i}`; if (!cuts.has(id)) cuts.set(id, corner(i, k, f)); return cuts.get(id); };
   for (let k = 0; k < I.length; k += 3) {
     const t = [I[k], I[k + 1], I[k + 2]]; if (Math.min(...t.map((i) => P[i][2])) > rear || t.every(glassy)) { skin.push(...t); continue; }
     let inside = t; const away = [];
@@ -141,12 +177,25 @@ for (const node of j.nodes) {
     }
     if (!inside.length) { skin.push(...t); continue; } away.forEach(fan); fan(inside.map(shut));
   }
-  body.I = skin; count[level] += store(shape, node, body, lists);
+  I = skin;
+
+  // 6. Everything back into the lists, with only the corners that are still used.
+  const number = new Map(), order = []; I = I.map((i) => { if (!number.has(i)) { number.set(i, order.length); order.push(i); } return number.get(i); }); count[level] += I.length / 3;
+  const range = [0, 1, 2].map((c) => order.reduce(([a, b], i) => [Math.min(a, P[i][c]), Math.max(b, P[i][c])], [Infinity, -Infinity])), mid = range.map(([a, b]) => (a + b) / 2), size = Math.max(...range.map(([a, b]) => (b - a) / 2)); node.scale = [size, size, size]; node.translation = mid;
+  const list = (name, make) => { const a = at(name), bytes = pack(j.bufferViews[a.bufferView]).byteStride, out = make(order.length, bytes); views[a.bufferView] = new Uint8Array(out.buffer); a.count = order.length; if (name === 'POSITION') bounds(a, out); };
+  list('POSITION', (l) => { const q = new Int16Array(l * 4); order.forEach((i, e) => { for (let c = 0; c < 3; c++) q[e * 4 + c] = Math.round((P[i][c] - mid[c]) / size * 32767); }); return q; });
+  list('NORMAL', (l) => { const q = new (body.wide ? Int16Array : Int8Array)(l * step); order.forEach((i, e) => { for (let c = 0; c < 3; c++) q[e * step + c] = Math.round(N[i][c] * most); }); return q; });
+  list('TEXCOORD_0', (l) => { const q = new Uint16Array(l * 2); order.forEach((i, e) => { for (let c = 0; c < 2; c++) q[e * 2 + c] = Math.round(clamp(U[i][c]) * 65535); }); return q; });
+  const wide = lists.get(ix).constructor; if (order.length > 65535 && wide === Uint16Array) throw new Error('Too many corners'); lists.set(ix, wide.from(I));
+  console.log(node.name, n, 'corners became', order.length);
 }
-const kb = write(shape, lists, type, R.name, R.notice);
+// The lists of triangles can share one list of bytes.
+for (const b of new Set([...lists.keys()].map((a) => a.bufferView))) { let from = 0; const all = [...lists].filter(([a]) => a.bufferView === b); for (const [a, q] of all) { a.byteOffset = from; a.count = q.length; from += q.byteLength; } const out = new Uint8Array(from); for (const [a, q] of all) out.set(new Uint8Array(q.buffer, q.byteOffset, q.byteLength), a.byteOffset); views[b] = out; }
+const file = packed(shape); mkdirSync(new URL(type, folder), { recursive: true });
+writeFileSync(new URL(`${type}/model.json`, folder), JSON.stringify({ notice: shape.notice.replace(/^[^,]*/, R.name).replace(/$/, ` ${R.notice}`), glb: file.toString('base64') }));
 
 // What the other files say about it.
-const span = 2 * R.tip.at(-1)[0]; meta[type] = { ...old, span, tri: count, kb, sheet: R.of }; writeFileSync(new URL('meta.json', folder), JSON.stringify(meta));
+const span = 2 * R.tip.at(-1)[0]; meta[type] = { ...old, span, tri: count, kb: Math.round(file.length / 1024), sheet: R.of }; writeFileSync(new URL('meta.json', folder), JSON.stringify(meta));
 const lights = json('lights.json'), l = lights.types[R.of]; lights.types[type] = { ...l, lamps: l.lamps.map((q) => { const to = Math.abs(q.p[0]) > 25 && R.lamps[q.k]; return to ? { ...q, p: [Math.sign(q.p[0]) * to[0], to[1], to[2]] } : q; }) }; writeFileSync(new URL('lights.json', folder), JSON.stringify(lights));
 const put = (name, own) => { const f = new URL(name, folder); writeFileSync(f, line(readFileSync(f, 'utf8'), type, R.of, own)); }, e = json('engines.json')[(like ?? R).of], own = like ?? R, near = (z) => Math.round((engine(z, 0, like ?? R)[0] + (R.shift?.[1] ?? 0)) * 100) / 100;
 put('engines.json', { ...e, fan: { ...e.fan, ...own.fan, at: [[bx, by]], tip: near(e.fan.tip), face: near(e.fan.face), cut: e.fan.cut.map(near) }, reverse: { ...e.reverse, ...own.reverse, from: Math.round((own.reverse.from + (R.shift?.[1] ?? 0)) * 100) / 100 } });
