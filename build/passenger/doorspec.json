@@ -1144,6 +1144,65 @@
      "way": "keep"
     }
    }
+  },
+  "rj85": {
+   "all": {
+    "slide": {
+     "secs": 6
+    },
+    "cargo": {
+     "secs": 12,
+     "angle": 142
+    }
+   },
+   "doors": {
+    "L1": {
+     "secs": 14,
+     "steps": {
+      "n": 7,
+      "slope": 47
+     }
+    }
+   }
+  },
+  "il76": {
+   "all": {
+    "swing": {
+     "way": "keep",
+     "secs": 5,
+     "has_pack": 1
+    },
+    "cargo": {
+     "way": "keep",
+     "secs": 24
+    }
+   },
+   "doors": {
+    "T1": {
+     "secs": 24,
+     "kind_axis": "n"
+    },
+    "T2": {
+     "secs": 24,
+     "kind_axis": "n",
+     "thick": 0.05
+    },
+    "T3": {
+     "secs": 24,
+     "kind_axis": "n",
+     "thick": 0.05
+    },
+    "T4": {
+     "secs": 24,
+     "kind_axis": "n",
+     "thick": 0.05
+    },
+    "T5": {
+     "secs": 24,
+     "kind_axis": "n",
+     "thick": 0.05
+    }
+   }
   }
  }
 }

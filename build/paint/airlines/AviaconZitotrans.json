@@ -1,15 +1,12 @@
 {
-  "on": ["b763"],
+  "on": ["il76"],
   "body": "#fafbfb",
   "fin": "#fafbfb",
   "engine": "#e9ecee",
   "tip": "#fafbfb",
   "panes": false,
-  "shapes": [
-    {"before": [[["nose", 0.75], 1.4], [["nose", 0.85], 0], [["nose", 0.75], -1.4]], "color": "#8f9da4"}
-  ],
   "titles": [
-    {"logo": "file:AZS-ring.svg", "x": ["L1", 5.53], "right": {"x": ["L1", 0.5]}, "v": 0.78, "h": 0.98},
-    {"text": "AVIACON ZITOTRANS", "font": "philosopher", "weight": 700, "italic": true, "stretch": 0.86, "color": "#2c3238", "x": ["L1", 0.5], "right": {"x": ["L1", 0.77]}, "v": 0.76, "h": 0.47}
+    {"logo": "file:AZS-ring.svg", "x": ["L1", 1.24], "right": {"x": ["L1", -3.2]}, "v": 0.62, "h": 0.92},
+    {"text": "AVIACON ZITOTRANS", "font": "philosopher", "weight": 700, "italic": true, "stretch": 0.86, "color": "#2c3238", "x": ["L1", -3.45], "right": {"x": ["L1", -2.95]}, "v": 0.6, "h": 0.44}
   ]
 }

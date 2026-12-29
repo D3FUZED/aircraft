@@ -4,7 +4,7 @@ from PIL import Image
 import geom
 from comp import comps
 for t in sys.argv[1:]:
-    im=np.asarray(Image.open(f'{geom.A}/{t}/Default.webp').convert('L').resize((2048,1024))).astype(int)
+    im=np.asarray(Image.open(f'{geom.A}/{geom.sheet(t)}/Default.webp').convert('L').resize((2048,1024))).astype(int)
     a,part,c=comps(t); P=a[...,:3]; U=a[...,3:]; n=np.cross(P[:,1]-P[:,0],P[:,2]-P[:,0]); n/=np.maximum(1e-9,np.linalg.norm(n,axis=1,keepdims=True)); cen=P.mean(1); M=geom.META[t]; L=M['len']
     m=(np.abs(n[:,0])>.8)&(np.abs(cen[:,0])<3.8)&(np.abs(cen[:,0])>1)&(part==0)&(np.abs(cen[:,2])<L*.45)&(cen[:,1]>M['crown']*.45)
     pts=[]; rng=np.random.default_rng(1); A3=np.linalg.norm(np.cross(P[:,1]-P[:,0],P[:,2]-P[:,0]),axis=1)/2

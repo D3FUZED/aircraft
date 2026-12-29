@@ -1,0 +1,145 @@
+{
+ "bodies": [
+  {
+   "file": "xml/rj85.ac",
+   "xml": [
+    "xml/rj85.xml"
+   ]
+  }
+ ],
+ "main": [
+  "rj85.png"
+ ],
+ "textures": {
+  "rj85.png": null
+ },
+ "cuts": {
+  "L1": {
+   "side": -1,
+   "z": [
+    3.897,
+    4.747
+   ],
+   "y": [
+    1.88,
+    3.71
+   ],
+   "kind": "slide",
+   "r": 0.14,
+   "move": {
+    "out": 0.42,
+    "fwd": 0.95
+   }
+  },
+  "R1": {
+   "side": 1,
+   "z": [
+    3.897,
+    4.747
+   ],
+   "y": [
+    1.88,
+    3.353
+   ],
+   "kind": "slide",
+   "r": 0.14,
+   "move": {
+    "out": 0.42,
+    "fwd": 0.95
+   }
+  },
+  "L2": {
+   "side": -1,
+   "z": [
+    21.245,
+    22.095
+   ],
+   "y": [
+    1.88,
+    3.71
+   ],
+   "kind": "slide",
+   "r": 0.14,
+   "move": {
+    "out": 0.42,
+    "fwd": 0.95
+   }
+  },
+  "R2": {
+   "side": 1,
+   "z": [
+    21.245,
+    22.095
+   ],
+   "y": [
+    1.88,
+    3.353
+   ],
+   "kind": "slide",
+   "r": 0.14,
+   "move": {
+    "out": 0.42,
+    "fwd": 0.95
+   }
+  },
+  "C1": {
+   "side": 1,
+   "z": [
+    7.175,
+    8.525
+   ],
+   "y": [
+    0.78,
+    1.87
+   ],
+   "kind": "cargo",
+   "r": 0.1,
+   "move": {
+    "axis": "z",
+    "angle": 150,
+    "pivot": "top"
+   }
+  },
+  "C2": {
+   "side": 1,
+   "z": [
+    17.595,
+    18.505
+   ],
+   "y": [
+    0.9,
+    1.94
+   ],
+   "kind": "cargo",
+   "r": 0.1,
+   "move": {
+    "axis": "z",
+    "angle": 150,
+    "pivot": "top"
+   }
+  }
+ },
+ "cutfrom": "^fuselageskin$",
+ "real": [
+  28.57,
+  26.34
+ ],
+ "panesFrom": "^CabinPane$",
+ "drop": "^$",
+ "asglass": "^screen$",
+ "keep": "^(screen|fuselageskin)$",
+ "gear": "(?i)gear|wheel",
+ "rows": 0.6,
+ "showUp": "(?i)geardoor",
+ "fine": "^(fuselageskin|fin|mainbay|nosebay|wings)$",
+ "halfwidth": 1.78,
+ "paneSide": [
+  1.2,
+  2.0
+ ],
+ "liveries": {
+  "Default": {
+   "paint": "/work/w4/dev/rj85/Default.png"
+  }
+ }
+}

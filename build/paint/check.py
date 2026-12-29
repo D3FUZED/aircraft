@@ -8,7 +8,7 @@ if ph:
     for i,f in enumerate(ph): q=Image.open(f).convert('RGB'); q.thumbnail((w-6,int(w*.62)-4)); r.paste(q,(i*w,0))
     rows.append(r)
 for t in ty or spec_of(n)['on']:
-    M=geom.META[t]; f=f'{geom.B}/out/{t}/{n}.webp'; im=Image.open(f if os.path.exists(f) else f'{geom.A}/{t}/{n}.webp').convert('RGB'); v=[view(t,im,s,895,M['nose']-.5,M['tail']+.5,-.2,M['height']+.4) for s in ('left','right')]; r=Image.new('RGB',(W,v[0].height+6),(255,255,255)); r.paste(v[0],(0,0)); r.paste(v[1],(905,0)); ImageDraw.Draw(r).text((5,5),f'{n} {t}',(0,0,0)); rows.append(r)
+    M=geom.META[t]; f=f'{geom.B}/out/{t}/{n}.webp'; im=Image.open(f if os.path.exists(f) else f'{geom.A}/{geom.sheet(t)}/{n}.webp').convert('RGB'); v=[view(t,im,s,895,M['nose']-.5,M['tail']+.5,-.2,M['height']+.4) for s in ('left','right')]; r=Image.new('RGB',(W,v[0].height+6),(255,255,255)); r.paste(v[0],(0,0)); r.paste(v[1],(905,0)); ImageDraw.Draw(r).text((5,5),f'{n} {t}',(0,0,0)); rows.append(r)
 o=Image.new('RGB',(W,sum(r.height for r in rows))); y=0
 for r in rows: o.paste(r,(0,y)); y+=r.height
 o.save(out,quality=88)

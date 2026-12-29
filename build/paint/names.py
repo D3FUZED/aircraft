@@ -1,7 +1,7 @@
 # names.py [type ...]: where the game writes a nickname on the aircraft in our own paint (airlines/Own.json), and how large. Without a type: on all of its types.
 # Writes assets/aircraft/names.json, which assets/aircraft/names.js reads. Checks that there is skin everywhere under a name, and that nobody's window lies there.
 import sys,json,numpy as np
-import geom,kit
+import geom,kit,sister
 FILE=geom.A+'/names.json'; OWN=json.load(open(geom.H+'/airlines/Own.json')); PLACE=OWN['name'] # x: where it begins, v: how far its middle is above the row of windows, h: how high its capitals are, w: how long it may be. All in metres of an A320
 def place(t):
     p={**PLACE,**PLACE.get('types',{}).get(t,{})}; a=kit.Aircraft(t); F=a.F; k=a.k; slope=(geom.WIN.get(t) or {}).get('k',geom.SLOPE.get(t,0)); r=lambda v:round(float(v),4)
@@ -14,6 +14,7 @@ def place(t):
 if __name__=='__main__':
     try: old=json.load(open(FILE))['types']
     except FileNotFoundError: old={}
-    types=sys.argv[1:] or OWN['on']; new={} if not sys.argv[1:] else old
+    types=sys.argv[1:] or [x for t in OWN['on'] for x in (t,*sister.of(t))]; new={} if not sys.argv[1:] else old
     for t in types: new[t],bad=place(t); print(t,new[t],*bad,flush=True)
+    for t in [*new]: new.update({x:new[t] for x,m in geom.META.items() if m.get('sheet')==t and x not in sister.of(t)}) # an A330neo has its name where the A330 has it
     open(FILE,'w').write('{ "types": {\n'+',\n'.join(f'{json.dumps(t)}: {json.dumps(new[t])}' for t in sorted(new))+'\n} }\n')

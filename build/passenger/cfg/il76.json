@@ -1,0 +1,162 @@
+{
+ "bodies": [
+  {
+   "file": "xml/il76.ac",
+   "xml": [
+    "xml/il76.xml"
+   ]
+  }
+ ],
+ "main": [
+  "il76.png"
+ ],
+ "textures": {
+  "il76.png": null
+ },
+ "scaleLength": 1.0033,
+ "doors": {
+  "L1": {
+   "parts": "^crewdoorL$",
+   "kind": "swing",
+   "xml": [
+    "^door-L1$",
+    1
+   ]
+  },
+  "R1": {
+   "parts": "^crewdoorR$",
+   "kind": "swing",
+   "xml": [
+    "^door-R1$",
+    1
+   ]
+  },
+  "T1": {
+   "parts": "^(ramp|rampfloor)$",
+   "kind": "cargo",
+   "xml": [
+    "^door-T1$",
+    1
+   ],
+   "room": 0
+  },
+  "T2": {
+   "parts": "^hatchL1$",
+   "kind": "cargo",
+   "xml": [
+    "^door-T2$",
+    1
+   ],
+   "room": 0
+  },
+  "T3": {
+   "parts": "^hatchR1$",
+   "kind": "cargo",
+   "xml": [
+    "^door-T3$",
+    1
+   ],
+   "room": 0
+  },
+  "T4": {
+   "parts": "^hatchL2$",
+   "kind": "cargo",
+   "xml": [
+    "^door-T4$",
+    1
+   ],
+   "room": 0
+  },
+  "T5": {
+   "parts": "^hatchR2$",
+   "kind": "cargo",
+   "xml": [
+    "^door-T5$",
+    1
+   ],
+   "room": 0
+  },
+  "XRI1": {
+   "parts": "^bucketRI1$",
+   "kind": "swing",
+   "xml": [
+    "^door-XRI1$",
+    1
+   ]
+  },
+  "XRI2": {
+   "parts": "^bucketRI2$",
+   "kind": "swing",
+   "xml": [
+    "^door-XRI2$",
+    1
+   ]
+  },
+  "XRO1": {
+   "parts": "^bucketRO1$",
+   "kind": "swing",
+   "xml": [
+    "^door-XRO1$",
+    1
+   ]
+  },
+  "XRO2": {
+   "parts": "^bucketRO2$",
+   "kind": "swing",
+   "xml": [
+    "^door-XRO2$",
+    1
+   ]
+  },
+  "XLI1": {
+   "parts": "^bucketLI1$",
+   "kind": "swing",
+   "xml": [
+    "^door-XLI1$",
+    1
+   ]
+  },
+  "XLI2": {
+   "parts": "^bucketLI2$",
+   "kind": "swing",
+   "xml": [
+    "^door-XLI2$",
+    1
+   ]
+  },
+  "XLO1": {
+   "parts": "^bucketLO1$",
+   "kind": "swing",
+   "xml": [
+    "^door-XLO1$",
+    1
+   ]
+  },
+  "XLO2": {
+   "parts": "^bucketLO2$",
+   "kind": "swing",
+   "xml": [
+    "^door-XLO2$",
+    1
+   ]
+  }
+ },
+ "real": [
+  46.594,
+  50.504
+ ],
+ "drop": "^$",
+ "room": "^holdroom$",
+ "asglass": "^screen$",
+ "keep": "^(screen|screenframe|fuselageskin|disc.*)$",
+ "gear": "(?i)gear|wheel",
+ "rows": 0.6,
+ "showUp": "(?i)geardoor",
+ "fine": "^(fuselageskin|fin|mainbay|nosebay|wings|sponson|nozzle)$",
+ "halfwidth": 2.42,
+ "liveries": {
+  "Default": {
+   "paint": "/work/w4/dev/il76/Default.png"
+  }
+ }
+}

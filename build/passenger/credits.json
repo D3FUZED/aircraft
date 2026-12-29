@@ -37,7 +37,9 @@
   "bcs3": "Airbus A220-300",
   "l410": "Let L-410 UVP-E20",
   "crj9": "Bombardier CRJ900",
-  "crjx": "Bombardier CRJ1000"
+  "crjx": "Bombardier CRJ1000",
+  "rj85": "Avro RJ85",
+  "il76": "Ilyushin Il-76TD"
  },
  "sources": {
   "a320fam": {
@@ -239,6 +241,30 @@
     "shape, gear and white picture from FlightGear's add-ons, sourceforge.net/p/flightgear/fgaddon, revision 22033, Aircraft/CRJ700-family (`Models/CRJ900.ac`, `CRJ1000.ac`, `CRJ700-engine.ac`, `CRJ700-maingear.ac`, `CRJ700-nosegear.ac`, `CRJ900-Blank.png` and `CRJ1000-Blank.png`), under the Creative Commons Attribution 4.0 licence (https://creativecommons.org/licenses/by/4.0/)"
    ],
    "authors": "Ryan Miller (Skyop), Henning S. (D-JSB) and Daniel M., with contributions by Zbyszek, SP-LEC, 07-BUT, Roland Haeder, Robert Maheu and Thomas Ito-Haigh"
+  },
+  "rj85": {
+   "label": "Avro RJ85",
+   "types": [
+    "rj85"
+   ],
+   "date": "28 December 2026",
+   "from": [
+    "shape and gear from FlightGear's add-ons, sourceforge.net/p/flightgear/fgaddon, revision 22033, Aircraft/BAe-146 (`Models/bae146.ac` and `bae146.xml`), and wings, tail and small parts of its picture `texture.png`",
+    "its folding steps, and all other pictures, drawn by the makers of this game"
+   ],
+   "authors": "Emmanuel Baranger, and G. “N-Scot” Brown for the paint in that picture"
+  },
+  "il76": {
+   "label": "Ilyushin Il-76TD",
+   "types": [
+    "il76"
+   ],
+   "date": "28 December 2026",
+   "from": [
+    "shape, doors and gear from FlightGear's add-ons, sourceforge.net/p/flightgear/fgaddon, revision 22033, Aircraft/IL-76 (`Models/il76.ac` and `il76.xml`), and wings, tailplane and small parts of its picture `texture.png`",
+    "its hold, and all other pictures, drawn by the makers of this game"
+   ],
+   "authors": "Emmanuel Baranger"
   },
   "b75f": {
    "label": "757 freighter",

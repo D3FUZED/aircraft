@@ -11,13 +11,15 @@ WHITE={'e75s':'e175'} # has no white picture of its own, because nobody flies wh
 RAD={'e175':1.505,'e75s':1.505,'e190':1.505,'e295':1.505,'at76':1.43,'at7f':1.43} # half the width where the measuring below goes wrong
 SHAPE={'at7f':'at76','b75f':'b752','b76f':'b763'}
 HUMP={'b74f','b48f'} # the upper deck of a 747: its crown is measured behind that hump, where all other types have theirs, and distances along the skin follow the real outline
-BIG=HUMP|{'b77f'} # freighters that never had cabin windows: there is nothing to paint over
+RISES={'il76':([4,23.3],[4.2,6.2])} # the rear of the body rises so far that its underside lies above the middle of the front: how high the middle is, from where to where
+BIG=HUMP|{'b77f','il76'} # freighters that never had cabin windows: there is nothing to paint over
 REAR={'b74f':19.13,'b48f':21.93} # their rear door is only painted, so meta.json has none: its front edge
-TIPS={'a320','a321','a20n','a21n','b737','b738','b739','b38m','b39m','b752','a332','a333','a359','a388','e175','e75s','e190','e295','b74f','bcs1','bcs3','crj9','crjx'}
+TIPS={'a319','a320','a321','a20n','a21n','b737','b738','b739','b38m','b39m','b752','a332','a333','a359','a388','e175','e75s','e190','e295','b74f','bcs1','bcs3','crj9','crjx','rj85'}
 APART={'bcs1','bcs3'} # types whose parts were kept as pieces of their own: the fin, the aerials, what holds the engines
+def sheet(t): return META[t].get('sheet',t) # whose pictures it wears: some shapes share those of a longer or shorter sister (sister.mjs)
 def straight(t,P): # some aircraft stand a little nose down: turned back, so that a row of windows runs level
     w=WIN.get(t) or WIN.get(SHAPE.get(t)) or {}; k=w.get('k',SLOPE.get(t,0)); P=P.copy(); P[...,1]-=k*P[...,2]; return P
-WY={'l410':1.995,'crj9':3.16,'crjx':3.16,'a20n':4.40,'a320':4.38,'a321':4.36,'a332':6.18,'a333':6.22,'a359':5.97,'a388':6.25,'at76':2.32,'at7f':2.32,'b752':4.98,'b75f':4.98,'b763':5.15,'b76f':5.15,'b772':6.28,'b788':5.92,'e175':3.62,'e75s':3.62,'e190':3.56,'e295':3.86,'b77f':6.45,'b74f':6.35,'b48f':6.33} # height of the row of cabin windows, found with winrow.py, where windows.json has none. The big freighters have none: it is where the passenger aircraft has them, 1.2 m above the floor of the main deck
+WY={'il76':4.55,'l410':1.995,'rj85':2.87,'crj9':3.16,'crjx':3.16,'a20n':4.40,'a319':4.38,'a320':4.38,'a321':4.36,'a332':6.18,'a333':6.22,'a359':5.97,'a388':6.25,'at76':2.32,'at7f':2.32,'b752':4.98,'b75f':4.98,'b763':5.15,'b76f':5.15,'b772':6.28,'b788':5.92,'e175':3.62,'e75s':3.62,'e190':3.56,'e295':3.86,'b77f':6.45,'b74f':6.35,'b48f':6.33} # height of the row of cabin windows, found with winrow.py, where windows.json has none. The big freighters have none: it is where the passenger aircraft has them, 1.2 m above the floor of the main deck
 SLOPE={'crj9':0.0195,'crjx':0.0165,'a332':0.0255,'a333':0.024,'b772':0.009,'b788':0.0045,'b77f':0.0145,'bcs1':0.0125,'bcs3':0.0125}
 def across(B,zz): # where the pieces B cross the plane at zz
     pts=[]
@@ -94,7 +96,7 @@ def build(t,force=False):
         d=np.load(fn,allow_pickle=False); r={k:d[k] for k in d.files if k!='frame'}; r['frame']=json.loads(str(d['frame'])); return r
     F,a,part,c,n,A3=frame(t); P=a[...,:3]; U=a[...,3:]; E=engines(P,part,c,A3,n,F['L'],F['R'],t not in BIG and t not in APART); F['eng']=[{k:v for k,v in e.items() if k!='ids'} for e in E]; cen=P.mean(1); M=META[t]
     cls=np.zeros(len(P),'i1'); half=F['span']/2; crown=F['crown']; hump=np.where(cen[:,2]<0,F['hump'],crown); yc=(crown+F['belly'])/2
-    ym=yc if t not in HUMP else np.interp(cen[:,2],*middle(P,part,c,F)) # the rear of the body rises, and its underside lies above the middle of the front
+    ym=yc if t not in HUMP|RISES.keys() else np.interp(cen[:,2],*(RISES.get(t) or middle(P,part,c,F))) # the rear of the body rises, and its underside lies above the middle of the front
     G={i+1 for i,m in enumerate(M['moves']) if m['ch']=='G'}; GD=[i for i in G if re.search('door|gd|gear_cover',M['moves'][i-1]['name'],re.I)]; gear=np.isin(part,list(G)); gdoor=np.isin(part,GD)
     rad=np.c_[cen[:,0],cen[:,1]-ym]; rn=np.linalg.norm(rad,axis=1); out=(n[:,:2]*rad).sum(1)/np.maximum(rn,1e-6)
     one=np.zeros(len(P),bool) # wings, tailplanes and engines: pieces on one side only that reach out
@@ -111,6 +113,7 @@ def build(t,force=False):
     if t=='a388': r=np.ptp(P,1); cls[(cls==TIP)&(r[:,0]>1.2*r[:,1])]=0 # the front edge of the wing faces outwards too, so far does it sweep back
     cls[gdoor&(np.abs(cen[:,0])<F['R']+(.2 if t in BIG else 1.2))&(cen[:,1]>F['belly']-2.2*F['k'])]=GDOOR
     if t in APART: cls[(cls==GDOOR)&(cen[:,2]>-F['L']*.2)]=0 # the doors on the main legs have the grey of the wing, and share its picture
+    if t=='il76': cls[(cls==0)&(part==0)&(np.abs(cen[:,0])<3.7)&(cen[:,1]<3.8)&(np.abs(cen[:,2])<12)&(U[...,1].max(1)<1-512/HT)]=BODY # the covers of the main wheels belong to the body
     if t=='c208': # two pieces that the measures above miss: the lower part of the rudder and the lower half of the pod under the belly
         cls[(cls==0)&(part==0)&(np.abs(cen[:,0])<.12)&(np.abs(n[:,0])>.8)&(cen[:,1]>2)&(cen[:,2]>4.6)]=FIN
         side=n[:,0]*np.sign(cen[:,0]); cls[(cls==0)&((part==0)|((part==5)&(side>.9)))&(np.abs(cen[:,0])<.75)&(cen[:,1]>.4)&(cen[:,1]<1.12)&(cen[:,2]>-4.1)&(cen[:,2]<2.6)&(side>-.2)&(n[:,1]<.5)]=BODY

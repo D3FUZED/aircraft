@@ -1,0 +1,19 @@
+{
+  "about": "Shapes made out of a longer or shorter sister: sister.mjs makes the shape, sister.py its place in the pictures. Metres are counted from the middle of the other one towards its tail, dots as in its picture.",
+  "a319": {
+    "of": "a320", "name": "Airbus A319",
+    "notice": "Made shorter for the game out of our A320 on 28 December 2026: 1.6 m less in front of the wing, 0.53 m less between the wing and the rear hold, 1.6 m less behind that.",
+    "line": [[-40, -38.4], [-9.71, -8.11], [-8.27, -8.024], [-7, -7], [1.5, 1.5], [2.95, 2.417], [4.82, 4.287], [6.6, 4.9], [10.2, 8.067], [40, 37.867]],
+    "middle": 0.2665, "nose": -14, "tail": 12, "behind": 6, "wide": 2.2,
+    "size": [2048, 1024], "k": 54.365, "u": 1025.1, "own": 1394.4, "from": [-11.7, 8.25], "room": [-13.4, 11.9],
+    "strips": [
+      { "v": [366, 492.7], "down": -366, "under": [366, 421] },
+      { "v": [491, 566], "down": -352 },
+      { "v": [631, 762], "down": -409, "under": [707, 762] },
+      { "v": [850, 908], "down": -281, "under": [850, 908], "k": 32.867, "u": 1364.33, "own": 1340.4 }],
+    "windows": [[-8.157, -1.6], [2.42, 0], [4.1, 0.561], [7, 2.245], [99, 2.133]],
+    "nose at": 1.6, "tail at": -2.133, "rear": 6,
+    "wipe": { "Lufthansa": [[775, 61, 864, 69], [775, 283, 864, 291]], "AirFrance": [[882, 67, 923, 72], [882, 281, 923, 286]] },
+    "letters": { "AerLingus": -5.5, "AirCanada": -4, "AirFrance": -5.5, "American": -2, "BritishAirways": -5, "Delta": -7.8, "EasyJet": -7.3, "Finnair": 3.2, "JetBlue": -6.1, "Lufthansa": -6.5, "UnitedAirlines": -6.1, "UralAirlines": 2.3, "UzbekistanAirways": -7, "Vueling": -6.7 }
+  }
+}

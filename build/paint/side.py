@@ -43,7 +43,7 @@ def roof(t,img,full=1800):
     M=geom.META[t]; a=[view(t,img,s,full,M['nose']-.5,M['tail']+.5,-13,13) for s in ('above','below')]; o=Image.new('RGB',(full,a[0].height*2+10),(255,255,255)); o.paste(a[0],(0,0)); o.paste(a[1],(0,a[0].height+10)); return o
 if __name__=='__main__':
     o=[]; lines='--grid' in sys.argv; lines and sys.argv.remove('--grid'); over='--roof' in sys.argv; over and sys.argv.remove('--roof')
-    for a in sys.argv[2:]: t,n=a.split('/'); f=f'{B}/out/{t}/{n}.webp'; f=f if os.path.exists(f) else f'{geom.A}/{t}/{n}.webp'; i=Image.open(f).convert('RGB'); o.append(roof(t,i) if over else sheet(t,i,lines=lines))
+    for a in sys.argv[2:]: t,n=a.split('/'); f=f'{B}/out/{t}/{n}.webp'; f=f if os.path.exists(f) else f'{geom.A}/{geom.sheet(t)}/{n}.webp'; i=Image.open(f).convert('RGB'); o.append(roof(t,i) if over else sheet(t,i,lines=lines))
     w=max(i.width for i in o); r=Image.new('RGB',(w,sum(i.height+20 for i in o)),(255,255,255)); y=0
     for i in o: r.paste(i,(0,y)); y+=i.height+20
     r.save(sys.argv[1])

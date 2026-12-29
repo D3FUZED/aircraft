@@ -103,6 +103,7 @@ class Job:
         s.add('move',m,T); X['all']=s.G['move']['P'][s.G['move']['T']==T].astype(float)
         getattr(s,'way_'+sp['way'])(X); p['secs']=sp['secs']
         if sp.get('ch'): p['ch']=sp['ch']
+        if sp.get('steps'): s.airsteps(X)
         return X
     def line(s,m,F,side,t,lin,rim,axis): # inside of a door that is only an outer skin: the same shape set in, and the edge all round
         M=s.G['move']; P=M['P'].astype(float); N=M['N'].astype(float); key=lambda v:tuple(np.round(P[v],3)); E={}
@@ -130,6 +131,29 @@ class Job:
         s.L['moves'].append(q); s.add('move',mesh,len(s.L['moves'])-1)
     def clear(s,X,u,skip=0): # smallest distance between the open door and the skin beside it (negative = inside)
         M=moves.mat(X['p']['steps'],u); Q=X['all']@M[:3,:3].T+M[:3,3]; Q=Q[Q[:,0]*X['side']>.05]; k=s.skin(X['side'],Q[:,1],Q[:,2],X['lim']); d=X['side']*Q[:,0]-k; d=d[~np.isnan(d)]; return float(d.min()) if len(d) else 9.
+    def airsteps(s,X): # folding steps of its own below a door, as on the RJ85: once the door is out of the way they swing out of the doorway, and their lower half slides down to the ground
+        q=X['sp']['steps']; side=X['side']; part=q.get('part',.45); zc=X['zc']; sill=X['lo'][1]; a=math.radians(q.get('slope',47)); L_=s.L['moves']
+        for p in L_: # the door itself is done after this part of the time
+            if (p.get('door') or p['name'])==X['d']['name'] and p['ch']!='G':
+                for e in p['steps']: e['v']=[[round(u*part,4),v] for u,v in e['v']]+[[1,e['v'][-1][1]]]
+        o0=float(s.skin(side,[sill-.06],[zc],X['lim'])[0])-q.get('deep',.10); y0=sill-q.get('under',.05); d=np.array([math.cos(a),-math.sin(a)]); n=np.array([math.sin(a),math.cos(a)]); W=lambda o,y,z:np.array([side*o,y,zc+z]); at=lambda t,h,z:W(*(np.array([o0,y0])+d*t+n*h),z)
+        n_=q.get('n',7); gap=q.get('ground',.07); rise=sill/(n_+1); full=(y0-gap)/math.sin(a); half=full*.5+.09; k,kt,kr=s.col([196,199,203]),s.col([112,116,112]),s.col([228,230,232]); w=q.get('w',.70)/2; meet=full-half
+        up=Mesh(); lo=Mesh()
+        for m,t0,t1,ww in((up,0,half,w),(lo,meet,full,w-.035)):
+            for z in(-ww,ww): m.box(at(t0,-.16,z-.014),at(t1,-.16,z)-at(t0,-.16,z),at(t0,.03,z)-at(t0,-.16,z),W(0,0,.028)-W(0,0,0),k) # the two cheeks
+            for i in range(1,n_+1): # treads lie level when it is out
+                y=sill-rise*i; t=(y0-y+.0)/math.sin(a)
+                if (t<=half-.04) if m is up else (t>half-.04): c=at(t,0,0); m.box(c+np.array([-side*.125,-.03,-ww+.014]),[side*.25,0,0],[0,.035,0],[0,0,2*ww-.028],kt)
+            for z in(-ww,ww): # hand rails on posts
+                g=lambda t,h:at(t,h,z); r0,r1=t0+(.12 if m is up else .10),t1-.10; hh=q.get('rail',.62)
+                for t in(r0,(r0+r1)/2,r1): m.rod(g(t,.0),g(t,hh),.014,kr,5)
+                m.rod(g(r0,hh),g(r1,hh),.018,kr,6); m.rod(g(r0,hh*.5),g(r1,hh*.5),.011,kr,5)
+        turn=dict(k='r',c=r3(W(o0,y0,0)),a=[0,0,1],v=[[0,round((90+math.degrees(a))*side,2)],*[[round(part-.03+(.86-part+.03)*u,4),round((90+math.degrees(a))*side*(1-(3*u*u-2*u**3)),2)] for u in np.linspace(0,1,9)],[1,0]])
+        slide=dict(k='t',c=[0,0,0],a=[round(float(x),4) for x in W(*d,0)-W(0,0,0)],v=[[0,round(-meet,3)],[.72,round(-meet,3)],*[[round(.72+.28*u,4),round(-meet*(1-(3*u*u-2*u**3)),3)] for u in np.linspace(.125,1,8)]])
+        slide['a']=[round(float(side*d[0]),4),round(float(d[1]),4),0]
+        back=dict(k='t',c=[0,0,0],a=[side,0,0],v=[[0,-q.get('back',.24)],[round(part-.03,4),-q.get('back',.24)],[.66,0],[1,0]]) # folded away they stand a little further in, clear of the shut door
+        for nm,m,S in((' steps',up,[back,turn]),(' steps low',lo,[back,turn,slide])): L_.append(dict(name=X['d']['name']+nm,ch=X['p']['ch'],door=X['d']['name'],arm=2,lin=1,steps=S)); s.add('move',m,len(L_)-1)
+        print(s.t,'steps at',X['d']['name'],'out to %.2f m from the middle, %.2f m from the sill, %d treads of %.3f m, %d triangles'%((o0+d[0]*full),(o0+d[0]*full)-o0,n_,rise,(len(up.P)+len(lo.P))//3))
     def way_carry(s,X): # stays flat, carried round by an arm on the front edge of the doorway: a little up and in, out, forward, and to rest ahead of the doorway
         sp,side=X['sp'],X['side']; hh=sp.get('armh',.26); span=[X['ya']-hh/2,X['ya'],X['ya']+hh/2,X['ya']+hh*.95]; qn=X['P'][np.argsort(X['P'][:,1])]; qn=qn[abs(qn[:,2]-X['zc'])<X['w']*.8]; X['xm']=float(s.panel(X,span*2,[X['zc']]*4+[X['zc']-.08]*4).min()); X['xi']=X['xm']-max(.1,sp.get('thick',.1))-.02; F=max(sp.get('fwd',0),X['w']+sp.get('beyond',.03)); D=sp.get('turn',160); lift=sp.get('lift',.05); pull=sp.get('pull',.02); g=sp['gap']; a0=(X['xi'],-X['zc']); fr=sp.get('unlatch',.16)
         ze=X['zc']-F; ys=np.linspace(X['lo'][1]+.1,X['hi'][1]-.25,5); W2=X['w']/2

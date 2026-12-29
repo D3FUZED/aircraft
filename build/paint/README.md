@@ -128,13 +128,29 @@ On `bcs1` and `bcs3` the inner and the outer side of each engine and of each win
 - **Measure the windows first, then paint.** After a new model: `windows.py bcs1 4.28 put`, `windows.py bcs3 4.34 put`, delete `work/cache/bcs*`, paint, and `node put.ts <Name> bcs1 bcs3`. Without the types it wants every type of the airline painted again.
 - **Who flies whose.** Those of Austrian and Air Serbia are airBaltic's own, in airBaltic's paint, so they have no `bcs` in `on`. See `LENT` in `looks.ts`.
 
+## A shape that shares its pictures
+
+The A319 wears the pictures of the A320. What is different on its shorter body has a place in a corner that the A320 leaves empty, and `kit.py` paints that corner whenever it paints an `a320`. So there is no `a319` in `on`, and `put.ts` knows only `a320`. Titles, signs and stripes keep their distance to the nose or the tail, as `letters` in `sisters.json` says for the pictures that came with the model.
+
+For another one, such as the 757-300 or the 767-400:
+
+1. A block in `sisters.json`: `of`, and `line`, pairs of metres on the longer or shorter one that we have and on the new one. `strips` are the rows of the picture that need a second place, and `down` how many dots further down it lies. Look at the picture first: `$PY side.py --grid` and the white one itself show what is empty.
+2. `node sister.mjs <type>` makes the shape, with its doors, lamps, engines and wings, out of the one in `assets/aircraft/`.
+3. `node dump.mjs ../../assets/aircraft work/geo`, delete `work/cache/<type>*`, then `$PY sister.py <type>`: the white picture, the one for nicknames, and those that came with the model.
+4. Paint every airline of the other type again, and put the pictures into the game with their type: `$PY kit.py <Name> a320`, `node put.ts <Name> a320`. **Leave out those in `letters`.** With a type behind the name `put.ts` puts ours over a picture that came with the model, and says nothing. Eleven were gone like that, until Git brought them back.
+5. `$PY names.py <type>`, then look at all of them from both sides: `$PY side.py work/<out.png> <type>/<Name>`.
+
+After a change of the other shape, or of its white picture, all of it comes again, from step 2.
+
+**The same body with other engines or wing tips** needs none of these steps. The A330-900 and A330-800 are made by `node neo.mjs a339` and `node neo.mjs a338` out of the finished A330-300 and A330-200, and wear their pictures as they are. After a change of one of the old shapes, or of its place in the pictures, run both again. `shape.mjs` opens and packs a `model.json` for `sister.mjs` and `neo.mjs`.
+
 ## Rules
 
 - Photos are only for looking at. Nothing of a photo goes into a picture, a file or a drawing, not traced by a program either. Curves are placed by eye, as numbers.
 - The airline's own sign, from a drawing. Never a sign of our own invention. If there is no drawing: draw the sign carefully as an SVG in `signs/<CODE>.svg`, after the photo, as close as you can get.
 - Leave out every file that `THIRD_PARTY_NOTICES.md` of these collections names (`grep <file> work/npm/node_modules/flyt-wingsuit-logo/THIRD_PARTY_NOTICES.md`): those ask for a credit and the same licence.
 - Today's paint, the one most of its aircraft wear, on the type that really flies. No special paints, no old ones, no alliance paints, no stickers, no registration, no names of aircraft. No flags unless they are a large part of the paint.
-- A model that stands in for another type (an Avro RJ85 on `e75s`) wears what the real type wears, placed where it looks right on the model.
+- A model that stands in for another type (a Superjet on `e190`) wears what the real type wears, placed where it looks right on the model.
 
 ## What a good one looks like
 

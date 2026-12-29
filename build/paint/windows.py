@@ -4,7 +4,7 @@ import sys,json,numpy as np
 from PIL import Image
 import geom
 def row(t,y): # [right side, left side], each: height, half the height, half the width, places along the body
-    g=geom.build(t); dark=np.asarray(Image.open(f'{geom.A}/{t}/Default.webp').convert('RGB')).astype('f4').min(2)[g['ys']//geom.SS,g['xs']//geom.SS]; dark=np.clip((200-dark)/160,0,1); out=[]
+    g=geom.build(t); dark=np.asarray(Image.open(f'{geom.A}/{geom.sheet(t)}/Default.webp').convert('RGB')).astype('f4').min(2)[g['ys']//geom.SS,g['xs']//geom.SS]; dark=np.clip((200-dark)/160,0,1); out=[]
     for s in (1,-1):
         P=g['P']; m=(g['cls']==geom.BODY)&(np.abs(g['N'][:,0])>.5)&(np.sign(P[:,0])==s)&(np.abs(P[:,1]-y)<.5); p,d=P[m],dark[m]; st=np.arange(geom.META[t]['nose'],geom.META[t]['tail'],.02)
         h=np.histogram(p[:,2],st,weights=d)[0]/np.maximum(1,np.histogram(p[:,2],st)[0]); on=np.r_[0,(h>.12).astype(int),0]; e=np.flatnonzero(np.diff(on)); W=[]
