@@ -1,0 +1,12 @@
+{
+  "on": ["b350"],
+  "body": "#fdfdfd",
+  "fin": "#fdfdfd",
+  "engine": "#fdfdfd",
+  "tip": "#fdfdfd",
+  "wing": "#fdfdfd",
+  "tailplane": "#fdfdfd",
+  "titles": [
+    {"text": "T7-CAL", "font": "arimo", "weight": 600, "color": "#22262e", "align": "middle", "x": ["L1", 20.6], "v": -0.35, "h": 0.76}
+  ]
+}

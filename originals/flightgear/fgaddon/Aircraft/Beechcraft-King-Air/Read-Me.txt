@@ -1,0 +1,76 @@
+English/Français
+
+[English]
+----------
+
+A little history
+================
+
+Beechcraft Super King Air
+=========================
+
+Manufacturer                  :
+Type                          :
+Year                          :
+Powerplant                    :
+Wingspan                      :
+Length                        :
+Height                        :
+weight max                    :
+Cruise speed                  :
+Range                         :
+Crew                          :
+
+Some useful keys:
+=================
+
+Thanks
+======
+
+===============
+BARANGER Emmanuel
+July,     25, 2025
+November, 11, 2025
+February, 11, 2026
+February, 12, 2026
+June,     18, 2026
+
+http://helijah.free.fr/flightgear/hangar.htm
+embaranger@gmail.com
+
+
+[Français]
+----------
+
+Beechcraft Super King Air
+=========================
+
+Constructeur                  :
+Type                          :
+Année                         :
+Moteur                        :
+Envergure                     :
+Longueur                      :
+Hauteur                       :
+Poids max au décollage        :
+Vitesse estimée de croisière  :
+Autonomie estimée             :
+Equipage                      :
+
+
+Quelques touches utiles :
+=========================
+
+Remerciements
+=============
+
+===============
+BARANGER Emmanuel
+25 Juillet  2025
+11 Novembre 2025
+11 Février  2026
+12 Février  2026
+17 Juin     2026
+
+http://helijah.free.fr/flightgear/hangar.htm
+embaranger@gmail.com

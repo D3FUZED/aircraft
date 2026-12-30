@@ -149,7 +149,7 @@ On `bcs1` and `bcs3` the inner and the outer side of each engine and of each win
 
 ## The small aircraft
 
-`cl60` (Challenger 604, 605 and 650), `e35l` (Legacy 600 and 650), `pc24`, `pc12`, `b190` (Beech 1900), `dh8a` (Dash 8-100 of the Coast Guard), `f2th` (Falcon 2000), `f900` and `f90p` (Falcon 900, with upright ends of the wings and with plain ones), `c56x` (Citation XLS), `c56p` (XLS+) and `e55p` (Phenom 300). Their pictures have a place of their own for every part, so the kit knows them by that place (`small.py`) and not by their shape. Paint goes to the very edge of each part. All words above work on them, and there are more, because their owners often paint everything:
+`cl60` (Challenger 604, 605 and 650), `e35l` (Legacy 600 and 650), `pc24`, `pc12`, `b190` (Beech 1900), `dh8a` (Dash 8-100 of the Coast Guard), `f2th` (Falcon 2000), `f900` and `f90p` (Falcon 900, with upright ends of the wings and with plain ones), `c56x` (Citation XLS), `c56p` (XLS+), `e55p` (Phenom 300), `b350` (King Air 350) and `da62` (DA62). Their pictures have a place of their own for every part, so the kit knows them by that place (`small.py`) and not by their shape. Paint goes to the very edge of each part. All words above work on them, and there are more, because their owners often paint everything:
 
 | Word | What it colours | Without it |
 | --- | --- | --- |
@@ -157,12 +157,12 @@ On `bcs1` and `bcs3` the inner and the outer side of each engine and of each win
 | `tailplane` | the same for the tailplane | as in the model |
 | `tip` | the upright ends of the wings. `tipin` their inner side, the one that goes on from the top of the wing | white |
 | `pylon` | what holds an engine at the tail: `cl60`, `e35l`, `pc24`, the Falcons, the Citations and `e55p` | the colour of `body` |
-| `strakes` | the fins below the tail, and on `b190` also the small wings there and what hangs under the tailplane: `e35l`, `pc24`, `pc12`, `b190`, `c56x`, `c56p`, `e55p` | the colour of `body` |
-| `fintop` | the long pod where fin and tailplane meet: `e35l`, `pc12`, `b190`, `e55p`. On the others it belongs to the fin | the colour of `fin` |
-| `spinner` | the cap of the propeller: `pc12`, `b190` | polished metal |
+| `strakes` | the fins below the tail, and on `b190` also the small wings there and what hangs under the tailplane: `e35l`, `pc24`, `pc12`, `b190`, `c56x`, `c56p`, `e55p`, `b350` | the colour of `body` |
+| `fintop` | the long pod where fin and tailplane meet: `e35l`, `pc12`, `b190`, `e55p`, `b350`. On the others it belongs to the fin | the colour of `fin` |
+| `spinner` | the cap of the propeller: `pc12`, `b190`, `b350` | polished metal |
 | `aerials` | the flat aerials on both sides of the fin: `pc24`, `pc12` | the colour of `fin` |
 | `frames` | the wide grey frames of the doors: `pc24`, and `e55p` with the front door and the way out over the right wing. The paint runs over them. On `pc24` a line in this colour stays, on `e55p` nothing: draw the ring of its pattern with a shape, as `DasPrivateJets.json` does | as in the model |
-| `plain` | a colour at the foot of the picture that differs between airlines: `{"band":"#b9bcbf"}` for the band round the doors. It works on a type that has a row of that name in `private.json` | as in the model |
+| `plain` | a colour at the foot of the picture that differs between airlines: `{"band":"#b9bcbf"}` for the band round the doors, `finedge` for the front edge of the fin where that wears paint. It works on a type that has a row of that name in `private.json` | as in the model |
 
 **An aircraft in one colour** needs `body`, `fin`, `engine`, `tip`, `wing` and `tailplane`, all six. Pylons, strakes and pod follow by themselves.
 
@@ -182,10 +182,13 @@ On `bcs1` and `bcs3` the inner and the outer side of each engine and of each win
 | `f900`, `f90p` | 0.63 m | -7.7, 24.5 | 1.6 to 10.6 | 6.0 to 12.1 | 13.1 to 17.9 | 14.8 | 0.28 | 2.6 |
 | `c56x`, `c56p` | 0.48 m | -9.8, 23.4 | -0.7 to 7.6 | 3.6 to 9.9 | 8.8 to 13.4 | 11.3 | 0.33 | 2.3 |
 | `e55p` | 0.43 m | -11.2, 25.1 | -0.7 to 8.0 | 2.7 to 9.4 | 10.1 to 16.1 | 13.3 | 0.39 | 2.3 |
+| `b350` | 0.40 m | -5.0, 30.9 | 4.5 to 13.1 | 5.2 to 11.4 | -0.7 to 11.3 | 14.0 | 0.48 | 2.4 |
+| `da62` | 0.30 m | -15.0, 15.3 | none in a row | -6.2 to -0.8 | -9.0 to 0.5 | 4.1 | | 3.6 |
 
 - **`L2` is the front edge of the bag door,** because there is no rear door for people.
+- **`b350`** has only one door, behind the wing: that is its `L2`, and its `L1` is a place behind the cockpit. **`da62`** has no door behind the wing: its `L2` is where the cabin ends, and `L1` the rear edge of the pilot's door. Its spinners and the polished edges of its wings share a place in the picture, so `spinner` does nothing there.
 - **A title** needs `v` minus half of `h` above the top of a window, and `v` plus half of `h` well below the top of the body. Of `b190` that leaves 0.6 to 3.2, much more than on an airliner.
-- **What stays as in the model:** glass and its frames, the lips of the engines, polished or black front edges, exhausts, the black radar on the right wing of `pc12`, everything black on the belly of `dh8a`. The aerials of the body, legs and lamps are plain spots at the foot of the picture. No word reaches them, and a white aerial stays white on a dark roof.
+- **What stays as in the model:** glass and its frames, the lips of the engines, polished or black front edges, exhausts, the black radar on the right wing of `pc12`, everything black on the belly of `dh8a`. The aerials of the body, legs and lamps are plain spots at the foot of the picture. No word reaches them, and a white aerial stays white on a dark roof. The glass of `b350` and `da62` is a piece of its own, and the lightest model draws the panes that the white picture has under it: `UNDER` in `small.py` keeps those. After `put.ts` look into the picture itself: every window has to be dark in it.
 - **`dh8a`** has no upright ends, its spinners are dark, and the fairings under its wing stay white. From the side, engines and wheels hide the middle of its body: a name stands behind them, from about 11.
 - **`e35l`:** fin and pod share a hand's width of the picture. In two colours the border between them is ragged there, so give both the same, or draw the border with a shape on `fin` a little lower. Its small plates and the covers of its hinges wear what lies beside them. The right winglet has less room in the picture than the left one, so a small sign there is a little blurred.
 - **`cl60`:** the pipe for cold air in front of the fin belongs to the fin. The rear of the pylons is grey metal, where the exhaust passes.
@@ -196,7 +199,7 @@ On `bcs1` and `bcs3` the inner and the outer side of each engine and of each win
 - **The pattern that Embraer sells with the Phenom** is on four of the five in `airlines/`, `DasPrivateJets.json`, `Atmospherica.json`, `AlphaAviation.json` and `ElioJet.json`: light above, dark below, one border for all of them. The next one with it needs only its own colours. Start from the file that is closest, and compare the two thin lines above the border: one fills the room between them, one leaves them out.
 - **`pc24`:** the rear doors of the wheels take the colour of the body at their height.
 - **`pc12`:** the handle of the front door and the plate at its foot are grey in the white picture, and wear the paint (`WORN` in `small.py`). The skin of the body runs up into the fin without an edge. `REACH` in `small.py` says where the kit ends the one and begins the other. For another border give `fin` the colour of `body` and paint with a shape on `tail`.
-- **Engines of `b190` and `dh8a` are flat at their sides,** so a sign goes straight up on them. On `pc12` `engine`, `engineshapes` and `enginesigns` do nothing: its cowling is the front of the body.
+- **Engines of `b190`, `dh8a`, `b350` and `da62` are flat at their sides,** so a sign goes straight up on them. On `pc12` `engine`, `engineshapes` and `enginesigns` do nothing: its cowling is the front of the body.
 - **They stand level, but `e35l`, `pc24` and `e55p` a little nose down.** The kit knows that from `k` in `windows.json`, turns them back before it looks into `PARTS`, and a stripe along the windows runs level with them. A photo of one that rolls may show it otherwise.
 - **Lamps in the skin and rows of slots stay as they are.** `BARE` in `small.py` has pieces that never take paint, `SLOTS` rows of dark slots so close together that the kit took them for one window and left the white between them. Both are boxes in the white picture. Look for more of them with a dark paint.
 - **Windows below the panes.** On our own shapes a pane is a piece of its own, and the skin below it has the window once more in the white picture. From 300 metres on the skin closes over the panes, and then one sees that. The types in `UNDER` keep it, otherwise the colour of the body ran over it from the edges and tore the windows.
@@ -221,7 +224,7 @@ On `bcs1` and `bcs3` the inner and the outer side of each engine and of each win
 - **The sky shows through:** two edges don't meet. `by` moves the corner, by millimetres.
 - **Dark latches or seams that look like dirt on a bright paint** are in the white picture itself. `SOFT` in `apart.py` makes them lighter.
 
-**Another one of this kind:** a row in `PARTS`, a box for each part. Of a shape that we don't give away it stands in `private.json` instead, which looks like `{"<type>":{"parts":[["wing",0.7,11,0.6,1.9,-1.7,2.3]]}}`, with the name of the part first; `bare`, `frames`, `slots`, `tips` and `plain` (a name, and the box of that colour) may stand next to `parts`, as the tables of that name in `small.py`, and `under`: `true` when the windows are painted a second time under the panes, or boxes in the picture of the body where bands are painted twice as well, and `wrong`, as in `WRONG` in `apart.mjs` but without `to`. That file never goes into the public copy of this kit. `$PY small.py <type>` says which places of the picture went to which part, how large they are, and what got no paint. Add the test paint and look at all six sides, close up too (`--round`): a wrong box shows as a part in the wrong colour, and a place that two parts share as a spot far from where it belongs.
+**Another one of this kind:** a row in `PARTS`, a box for each part. Of a shape that we don't give away it stands in `private.json` instead, which looks like `{"<type>":{"parts":[["wing",0.7,11,0.6,1.9,-1.7,2.3]]}}`, with the name of the part first; `bare`, `frames`, `slots`, `tips` and `plain` (a name, and the box of that colour) may stand next to `parts`, as the tables of that name in `small.py`, and `under`: `true` when the windows are painted a second time under the panes, or boxes in the picture of the body where bands are painted twice as well, and `wrong`, as in `WRONG` in `apart.mjs`, where `to` is one place, such as a free colour at the foot of the picture. That file never goes into the public copy of this kit. `$PY small.py <type>` says which places of the picture went to which part, how large they are, and what got no paint. Add the test paint and look at all six sides, close up too (`--round`): a wrong box shows as a part in the wrong colour, and a place that two parts share as a spot far from where it belongs.
 
 ## A shape that shares its pictures
 

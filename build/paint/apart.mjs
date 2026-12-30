@@ -61,8 +61,8 @@ const WRONG = {
     { at: [[-0.001, 0.001], [3.809, 3.813], [6.266, 6.272]], by: [0.004, 0] },
   ],
 };
-// A shape that we don't give away has its rows in private.json, under `wrong`, as small.py has them there. `to` can't stand there, because it is a function.
-const PRIVATE = new URL('private.json', import.meta.url); if (existsSync(PRIVATE)) for (const [t, { wrong }] of Object.entries(JSON.parse(readFileSync(PRIVATE, 'utf8')))) if (wrong) WRONG[t] = wrong;
+// A shape that we don't give away has its rows in private.json, under `wrong`, as small.py has them there. `to` is a function above and one place in the picture there: a plain colour at its foot.
+const PRIVATE = new URL('private.json', import.meta.url); if (existsSync(PRIVATE)) for (const [t, { wrong }] of Object.entries(JSON.parse(readFileSync(PRIVATE, 'utf8')))) if (wrong) WRONG[t] = wrong.map((r) => (r.to ? { ...r, to: () => r.to } : r));
 /** Which triangles hang together, on the aircraft and in the picture. */
 function islands(P, U, I) {
   const up = P.map((_, i) => i), at = new Map(), find = (i) => { while (up[i] !== i) i = up[i] = up[up[i]]; return i; };

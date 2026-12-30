@@ -1,0 +1,107 @@
+{
+ "bodies": [
+  {
+   "file": "xml/da62.ac",
+   "xml": [
+    "xml/da62.xml"
+   ]
+  }
+ ],
+ "main": [
+  "da62.png"
+ ],
+ "normals": "xml/da62_n.npz",
+ "places": 1,
+ "real": [
+  9.17,
+  14.57
+ ],
+ "textures": {
+  "da62.png": null,
+  "da62m.png": "/work/w4/dev/da62/da62m.png"
+ },
+ "doors": {
+  "L1": {
+   "parts": "^doorL1(?![0-9])",
+   "kind": "swing",
+   "ch": "L",
+   "xml": [
+    "^door/L1$",
+    1
+   ],
+   "deep": 1.1,
+   "within": 0.03
+  },
+  "C1": {
+   "parts": "^doorC1(?![0-9])",
+   "kind": "cargo",
+   "ch": "C",
+   "xml": [
+    "^door/C1$",
+    1
+   ],
+   "deep": 0.7,
+   "within": 0.03
+  }
+ },
+ "drop": "^$",
+ "metal": "$^",
+ "glass": "$^",
+ "dark": "$^",
+ "keep": "^fuselageskin",
+ "gear": "(?i)^(gear|wheel)",
+ "showUp": "(?i)geardoor",
+ "fine": ".",
+ "always": "^(duct|disc|pipe|nozzle|cone|spinner|sduct)",
+ "holes": 1,
+ "halfwidth": 0.72,
+ "tiles": {
+  "da62m.png": [
+   [
+    1704,
+    800,
+    1744,
+    872
+   ],
+   [
+    1746,
+    800,
+    1786,
+    872
+   ],
+   [
+    1788,
+    800,
+    1828,
+    872
+   ],
+   [
+    1830,
+    800,
+    1870,
+    872
+   ],
+   [
+    1872,
+    800,
+    1912,
+    872
+   ]
+  ]
+ },
+ "farglass": {
+  "within": 6,
+  "pic": "^da62m\\.png$",
+  "box": [
+   0.87451171875,
+   0.1513671875,
+   0.89111328125,
+   0.22484375
+  ]
+ },
+ "liveries": {
+  "Default": {
+   "paint": "/work/w4/dev/da62/da62.png"
+  }
+ }
+}

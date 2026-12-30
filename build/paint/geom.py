@@ -15,7 +15,7 @@ RISES={'il76':([4,23.3],[4.2,6.2])} # the rear of the body rises so far that its
 BIG=HUMP|{'b77f','il76'} # freighters that never had cabin windows: there is nothing to paint over
 REAR={'b74f':19.13,'b48f':21.93} # their rear door is only painted, so meta.json has none: its front edge
 TIPS={'a319','a320','a321','a20n','a21n','b737','b738','b739','b38m','b39m','b752','a332','a333','a359','a388','e175','e75s','e190','e295','b74f','bcs1','bcs3','crj9','crjx','rj85'}
-NARROW={'b190':.6} # half the width that a piece needs to count as the body
+NARROW={'b190':.6,'b350':.6,'da62':.5} # half the width that a piece needs to count as the body
 APART={'bcs1','bcs3'} # types whose parts were kept as pieces of their own: the fin, the aerials, what holds the engines
 def sheet(t): return META[t].get('sheet',t) # whose pictures it wears: some shapes share those of a longer or shorter sister (sister.mjs)
 def straight(t,P): # some aircraft stand a little nose down: turned back, so that a row of windows runs level

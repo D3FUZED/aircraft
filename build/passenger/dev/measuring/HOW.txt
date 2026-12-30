@@ -1,0 +1,13 @@
+The Beechcraft King Air 350 (b350) and the Diamond DA62 (da62).
+
+This folder lies over build/passenger, for these two types alone. To build one again:
+1. Copy build/passenger to a folder of your own (it needs venv/ with Blender's bpy, numpy, scipy and Pillow beside it). Copy everything here over it. kit/ has the parts from which skin, legs, propellers and cabins are made.
+2. dev/<type>/all.sh makes everything from the numbers in shape.py: shape, white picture, three levels of detail, lamps. About a minute each. It writes cfg/<type>.json again with your own paths.
+3. dev/<type>/into.py <page folder> <game folder> puts the shape, the white picture and the entries of meta, lights, engines, wings and windows into the game.
+4. The places in the picture can move with every build, so write the paints again after that: in build/paint, kit.py T7Cal b350 and kit.py Avion da62, check.py, then node put.ts <name>.
+
+Their originals are two free models from FlightGear's FGAddon, Aircraft/Beechcraft-King-Air and Aircraft/DA62. Both are under the GPL (King Air: version 2; DA62: version 2 or later), and so are these shapes.
+shape.json has the outlines that were read off them, corrected after the makers' sizes.
+photo.py lays the outline of the model over a photo of your own (find the camera from ten places first).
+
+What full2.py has that build/passenger/full.py has not: "within" at a door. The room behind a door that reaches up to the middle of a round roof ends under the skin of the other side.

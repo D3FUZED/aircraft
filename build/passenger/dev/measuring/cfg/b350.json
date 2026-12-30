@@ -1,0 +1,95 @@
+{
+ "bodies": [
+  {
+   "file": "xml/b350.ac",
+   "xml": [
+    "xml/b350.xml"
+   ]
+  }
+ ],
+ "main": [
+  "b350.png"
+ ],
+ "normals": "xml/b350_n.npz",
+ "places": 1,
+ "real": [
+  14.22,
+  17.65
+ ],
+ "textures": {
+  "b350.png": null,
+  "b350m.png": "/work/w4/dev/b350/b350m.png"
+ },
+ "doors": {
+  "L1": {
+   "parts": "^doorL1(?![0-9])",
+   "kind": "stairs",
+   "ch": "L",
+   "xml": [
+    "^door/L1$",
+    1
+   ],
+   "deep": 1.2
+  }
+ },
+ "drop": "^$",
+ "metal": "$^",
+ "glass": "$^",
+ "dark": "$^",
+ "keep": "^fuselageskin",
+ "gear": "(?i)^(gear|wheel)",
+ "showUp": "(?i)geardoor",
+ "fine": ".",
+ "always": "^(duct|disc|pipe|nozzle|cone|spinner|sduct)",
+ "holes": 1,
+ "halfwidth": 0.86,
+ "tiles": {
+  "b350m.png": [
+   [
+    1748,
+    930,
+    1788,
+    1002
+   ],
+   [
+    1790,
+    930,
+    1830,
+    1002
+   ],
+   [
+    1832,
+    930,
+    1872,
+    1002
+   ],
+   [
+    1874,
+    930,
+    1914,
+    1002
+   ],
+   [
+    1916,
+    930,
+    1956,
+    1002
+   ]
+  ]
+ },
+ "farglass": {
+  "within": 6,
+  "pic": "^b350m\\.png$",
+  "box": [
+   0.89599609375,
+   0.0244140625,
+   0.91259765625,
+   0.09789062500000001
+  ]
+ },
+ "liveries": {
+  "Default": {
+   "paint": "/work/w4/dev/b350/b350.png"
+  }
+ }
+}

@@ -1,0 +1,12 @@
+{
+  "on": ["da62"],
+  "body": "#fdfdfd",
+  "fin": "#fdfdfd",
+  "engine": "#fdfdfd",
+  "tip": "#fdfdfd",
+  "wing": "#fdfdfd",
+  "tailplane": "#fdfdfd",
+  "titles": [
+    {"text": "UK62001", "font": "arimo", "weight": 600, "color": "#22262e", "align": "middle", "x": ["L1", 6.1], "v": -0.12, "h": 0.74}
+  ]
+}

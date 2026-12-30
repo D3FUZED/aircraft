@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<PropertyList>
+	<path>da62.ac</path>
+	<model>
+		<name>tug</name>
+		<path>Tug/tug.xml</path>
+		<condition>
+			<equals>
+				<property>sim/model/pushback/position-norm</property>
+				<value>1</value>
+			</equals>
+		</condition>
+		<offsets>
+			<x-m>-3.03236</x-m>
+			<z-m>-1.36771</z-m>
+		</offsets>
+	</model>
+	<animation>
+		<type>translate</type>
+		<object-name>tug</object-name>
+		<property>gear/gear[0]/compression-ft</property>
+		<axis>
+			<z>1</z>
+		</axis>
+		<factor>0.3048</factor>
+	</animation>
+	
+	<!-- FLIGHT CONTROLS SURFACES -->
+	<animation>
+		<type>rotate</type>
+		<object-name>flap.L</object-name>
+		<property>surface-positions/flap-pos-norm</property>
+		<factor>-42</factor>
+		<axis>
+			<x1-m>-0.668176</x1-m>
+			<y1-m>-2.20144</y1-m>
+			<z1-m>-0.402125</z1-m>
+			<x2-m>-0.797176</x2-m>
+			<y2-m>-4.82007 </y2-m>
+			<z2-m>-0.180665</z2-m>
+		</axis>
+	</animation>
+	<animation>
+		<type>rotate</type>
+		<object-name>flap.R</object-name>
+		<property>surface-positions/flap-pos-norm</property>
+		<factor>42</factor>
+		<axis>
+			<x1-m>-0.668176</x1-m>
+			<y1-m> 2.20144</y1-m>
+			<z1-m>-0.402125</z1-m>
+			<x2-m>-0.797176</x2-m>
+			<y2-m> 4.82007 </y2-m>
+			<z2-m>-0.180665</z2-m>
+		</axis>
+	</animation>
+	<animation>
+		<type>rotate</type>
+		<object-name>aileron.L</object-name>
+		<property>fdm/jsbsim/fcs/left-aileron-pos-deg</property>
+		<factor>-1</factor>
+		<axis>
+			<x1-m>-0.668176</x1-m>
+			<y1-m>-2.20144</y1-m>
+			<z1-m>-0.402125</z1-m>
+			<x2-m>-0.797176</x2-m>
+			<y2-m>-4.82007 </y2-m>
+			<z2-m>-0.180665</z2-m>
+		</axis>
+	</animation>
+	<animation>
+		<type>rotate</type>
+		<object-name>aileron.R</object-name>
+		<property>fdm/jsbsim/fcs/right-aileron-pos-deg</property>
+		<factor>1</factor>
+		<axis>
+			<x1-m>-0.668176</x1-m>
+			<y1-m> 2.20144</y1-m>
+			<z1-m>-0.402125</z1-m>
+			<x2-m>-0.797176</x2-m>
+			<y2-m> 4.82007 </y2-m>
+			<z2-m>-0.180665</z2-m>
+		</axis>
+	</animation>
+	<animation>
+		<type>rotate</type>
+		<object-name>rudder</object-name>
+		<property>fdm/jsbsim/fcs/rudder-pos-deg</property>
+		<factor>-1</factor>
+		<axis>
+			<x1-m>3.66276</x1-m>
+			<y1-m>0.0</y1-m>
+			<z1-m>-0.542644</z1-m>
+			<x2-m>4.15721</x2-m>
+			<y2-m>0.0</y2-m>
+			<z2-m>1.09932</z2-m>
+		</axis>
+	</animation>
+	
+	<!-- LANDING GEAR -->
+	<!-- NOSE -->
+	<!-- Retraction -->
+	<animation>
+		<type>rotate</type>
+		<object-name>gear.F.door.L</object-name>
+		<property>gear/gear[0]/position-norm</property>
+		<interpolation>
+			<entry>
+				<ind> 0 </ind>
+				<dep> 0 </dep>
+			</entry>
+			<entry>
+				<ind> 0.1 </ind>
+				<dep>  -85 </dep>
+			</entry>
+			<entry>
+				<ind> 1.0 </ind>
+				<dep>  -85 </dep>
+			</entry>
+		</interpolation>
+		<axis>
+			<x1-m>-3.72848</x1-m>
+			<y1-m>-0.117</y1-m>
+			<z1-m>-0.519822</z1-m>
+			<x2-m>-2.69057</x2-m>
+			<y2-m>-0.117</y2-m>
+			<z2-m>-0.606101</z2-m>
+		</axis>
+	</animation>
+	<animation>
+		<type>rotate</type>
+		<object-name>gear.F.door.R</object-name>
+		<property>gear/gear[0]/position-norm</property>
+		<interpolation>
+			<entry>
+				<ind> 0 </ind>
+				<dep> 0 </dep>
+			</entry>
+			<entry>
+				<ind> 0.1 </ind>
+				<dep>  85 </dep>
+			</entry>
+			<entry>
+				<ind> 1.0 </ind>
+				<dep>  85 </dep>
+			</entry>
+		</interpolation>
+		<axis>
+			<x1-m>-3.72848</x1-m>
+			<y1-m> 0.117</y1-m>
+			<z1-m>-0.519822</z1-m>
+			<x2-m>-2.69057</x2-m>
+			<y2-m> 0.117</y2-m>
+			<z2-m>-0.606101</z2-m>
+		</axis>
+	</animation>
+	
+	<!-- INSTRUMENT PANEL -->
+	<effect>
+		<inherits-from>Effects/model-transparent</inherits-from>
+		<object-name>placards.int</object-name>
+	</effect>
+	<!-- Garmin G1000 -->
+	<model>
+		<path>Aircraft/DA62/zkv1000/pfd.xml</path>
+		<offsets>
+			<x-m>-2.123</x-m>
+			<y-m>-0.242082</y-m>
+			<z-m>0.073</z-m>
+		</offsets>
+	</model>
+	<model>
+		<path>Aircraft/Instruments-3d/FG1000/GMA1347/GMA1347.xml</path>
+		<offsets>
+			<x-m>-2.125</x-m>
+			<y-m>-0.073498</y-m>
+			<z-m>0.073</z-m>
+		</offsets>
+	</model>
+	<model>
+		<path>Aircraft/DA62/zkv1000/mfd.xml</path>
+		<offsets>
+			<x-m>-2.123</x-m>
+			<y-m>0.165972</y-m>
+			<z-m>0.073</z-m>
+		</offsets>
+	</model>
+	
+	<!-- MD302 (vertical) -->
+	<model>
+		<path>Instruments/MD302/MD302.xml</path>
+		<offsets>
+			<x-m>-2.125</x-m>
+			<y-m>-0.018134</y-m>
+			<z-m>0.0468</z-m>
+		</offsets>
+	</model>
+	<!-- ELT -->
+	<model>
+		<path>Instruments/ELT/ArtexELT.xml</path>
+		<offsets>
+			<x-m>-2.125</x-m>
+			<y-m>0.282961</y-m>
+			<z-m>-0.05</z-m>
+		</offsets>
+	</model>
+</PropertyList>
