@@ -14,7 +14,7 @@ Once: `bash setup.sh` (it needs Python, Node and Playwright with its browser). R
 | A new model | `$PY kit.py test <type>`, then `$PY check.py work/test.jpg test --types <type>`: every part has a colour of its own, so a part that was measured wrongly shows at once |
 | Cabin windows that glow at night | `$PY winrow.py <type>` finds the height of the row, then `$PY windows.py <type> <height> [height of the upper deck] put` measures every window and writes them to `windows.json`. On `b77w`, `b789` and `b738` it finds what was measured before within 6 cm, all but two windows of the 777, and one to four dark spots more on each side: compare both sides |
 | Put into the game | `node put.ts <Name>`, then the line in `PAINT` that it asks for |
-| Another registration | `$PY regs.py <type>/<Name>` writes the one that `regs.json` has for this picture over the old one, on both sides and wherever else a part of it stands. For pictures that came with the model and carry one. First look up which aircraft the airline flies today: a site that lists them by registration with the day when each was last seen, such as airplanedb.com. Then look at every place, large |
+| The registration | Paint none: [the game writes it](#the-registration). `$PY marks.py <type>` finds the place for it, after every new picture |
 | Places for nicknames | `$PY names.py [type...]`, see [The paint for nicknames](#the-paint-for-nicknames) |
 | Judge | `$PY check.py work/photos/<Name>/check.jpg <Name> work/photos/<Name>/2.jpg work/photos/<Name>/5.jpg`: photos on top, both sides of every type under them. `$PY side.py work/<out.png> <type>/<Name>` is larger, with nose and tail close up. `$PY side.py --grid work/<out.png> <type>/Default` puts the numbers of the descriptions over it: behind `L1`, up the body, and `s` and `t` on the fin. Read a place off there instead of guessing it. `$PY side.py --roof work/<out.png> <type>/<Name>` shows it from above and from below, `--round` from all six sides, and `--round --grid` has the places on wings and tailplane too. Of a [small aircraft](#the-small-aircraft) `check.py` shows all six by itself |
 
@@ -46,6 +46,16 @@ Once: `bash setup.sh` (it needs Python, Node and Playwright with its browser). R
 - **`given`**: types whose picture came with the model and is better than ours, such as `["b48f"]` for Cargolux. They stay in `on`. `kit.py <Name>` and `kit.py all` leave them out and say so, and `put.ts` refuses to put ours over them. `kit.py <Name> <type>` still paints one into `work/`, to compare. To replace such a picture, take the type out of `given` first.
 - **Drawings**: `game:<CODE>` (the logos of the flight list), `flyt:<file>` (whole logos with the name), `symbol:<file>` (signs only), `file:<file>` in `signs/`. `color` paints all of it in one colour, `recolor` `{"#old":"#new"}` changes one, `part` `[x0,y0,x1,y1]` takes a piece, `erase` `[[x0,y0,x1,y1]]` clears one, `stretch` 1.1 makes it wider.
 - **Fonts**: free ones only, `ls work/fonts`, `amiri` and `cairo` for Arabic. For words that no drawing has, such as "Cargo". Never a font of your own computer, and no `<text>` in an SVG: on the next computer it looks different.
+
+## The registration
+
+Every flight has the registration of the aircraft that really flew it (`reg` in `data/schedules/`), and the game writes it on the skin itself (`marks.js` in `assets/aircraft`). So a picture has none. Only where it goes and in what colour is worked out beforehand, for every picture, into `assets/aircraft/marks.json`.
+
+1. **After a new picture or a new shape:** `$PY marks.py <type>...` (half a minute; without a type all of them). It takes the first free spot of `SPOTS`: behind the rear door above the windows, at their height, ahead of that door, below the windows, or over the door. A spot is free where the skin has one colour on both sides and neither the tailplane nor an engine stands before it. It says so when it finds none. Then look at it: `src/client/view/registrations.test.ts` only says that each has a place.
+2. **The airline writes it somewhere else,** and that is a part of its look: a line in `marks.own.json`, `"at"` with the name of a spot, and `"color"`. `"on": false` is for an aircraft that has its registration in the picture, such as the three that measure landing systems.
+3. **A picture that came with a model and carries one:** look for the letters with `side.py --grid`, write down the boxes, and `$PY bare.py <boxes.json> --try out.jpg` shows both sides before and after. Without `--try` it takes them off for good and notes in `marks.own.json` where they stood, how high and in what colour. Only once for each picture.
+
+What went wrong: on twelve types the first spot was behind the tailplane, which is no part of the painted skin, so nobody saw the letters from the side. A faded grey taken from an old picture is too pale on a clean one. And the letters stand level although the skin climbs towards the tail.
 
 ## What went wrong before
 
@@ -251,7 +261,7 @@ After a change of the other shape, or of its white picture, all of it comes agai
 - Photos are only for looking at. Nothing of a photo goes into a picture, a file or a drawing, not traced by a program either. Curves are placed by eye, as numbers.
 - The airline's own sign, from a drawing. Never a sign of our own invention. If there is no drawing: draw the sign carefully as an SVG in `signs/<CODE>.svg`, after the photo, as close as you can get.
 - Leave out every file that `THIRD_PARTY_NOTICES.md` of these collections names (`grep <file> work/npm/node_modules/flyt-wingsuit-logo/THIRD_PARTY_NOTICES.md`): those ask for a credit and the same licence.
-- Today's paint, the one most of its aircraft wear, on the type that really flies. No special paints, no old ones, no alliance paints, no stickers, no registration, no names of aircraft. No flags unless they are a large part of the paint.
+- Today's paint, the one most of its aircraft wear, on the type that really flies. No special paints, no old ones, no alliance paints, no stickers, no registration ([the game writes it](#the-registration)), no names of aircraft. No flags unless they are a large part of the paint.
 - A model that stands in for another type (a Superjet on `e190`) wears what the real type wears, placed where it looks right on the model.
 
 ## What a good one looks like

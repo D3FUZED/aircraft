@@ -64,7 +64,8 @@
     "strips": [{ "k": 50.311, "u": 775.81, "rows": [255, 506] }, { "k": -49.487, "u": 746.83, "rows": [755, 990] }],
     "cuts": [
       { "at": -3.7, "long": -0.8, "parts": -7.4, "bands": [{ "on": 0, "rows": [200, 384], "at": -8.31, "glow": true }, { "on": 1, "rows": [700, 868], "at": -8.29, "glow": true }] },
-      { "at": 2.9, "long": -0.98, "bands": [{ "on": 0, "rows": [200, 384], "at": 3.05, "glow": true }, { "on": 1, "rows": [700, 868], "at": 3.05, "glow": true }] }]
+      { "at": 2.9, "long": -0.98, "bands": [{ "on": 0, "rows": [200, 384], "at": 3.05, "glow": true }, { "on": 1, "rows": [700, 868], "at": 3.05, "glow": true }] }],
+    "leave": ["LOT"]
   },
   "b762f": {
     "of": "b76f", "name": "Boeing 767-200 freighter",
