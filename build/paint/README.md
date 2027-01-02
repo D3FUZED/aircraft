@@ -53,7 +53,7 @@ Every flight has the registration of the aircraft that really flew it (`reg` in 
 
 1. **After a new picture or a new shape:** `$PY marks.py <type>...` (half a minute; without a type all of them). It takes the first free spot of `SPOTS`: behind the rear door above the windows, at their height, ahead of that door, below the windows, or over the door. A spot is free where the skin has one colour on both sides and neither the tailplane nor an engine stands before it. It says so when it finds none. Then look at it: `src/client/view/registrations.test.ts` only says that each has a place.
 2. **The airline writes it somewhere else,** and that is a part of its look: a line in `marks.own.json`, `"at"` with the name of a spot, and `"color"`. `"on": false` is for an aircraft that has its registration in the picture, such as the three that measure landing systems.
-3. **A picture that came with a model and carries one:** look for the letters with `side.py --grid`, write down the boxes, and `$PY bare.py <boxes.json> --try out.jpg` shows both sides before and after. Without `--try` it takes them off for good and notes in `marks.own.json` where they stood, how high and in what colour. Only once for each picture.
+3. **A picture that came with a model and carries one:** look for the letters with `side.py --grid`, write down the boxes, and `$PY bare.py <boxes.json> --try out.jpg` shows both sides before and after. Without `--try` it takes them off for good and notes in `marks.own.json` where they stood, how high and in what colour. Only once for each picture: `bare.json` has the boxes of the 110 that it has been done for.
 
 What went wrong: on twelve types the first spot was behind the tailplane, which is no part of the painted skin, so nobody saw the letters from the side. A faded grey taken from an old picture is too pale on a clean one. And the letters stand level although the skin climbs towards the tail.
 
@@ -261,12 +261,25 @@ After a change of the other shape, or of its white picture, all of it comes agai
 - Photos are only for looking at. Nothing of a photo goes into a picture, a file or a drawing, not traced by a program either. Curves are placed by eye, as numbers.
 - The airline's own sign, from a drawing. Never a sign of our own invention. If there is no drawing: draw the sign carefully as an SVG in `signs/<CODE>.svg`, after the photo, as close as you can get.
 - Leave out every file that `THIRD_PARTY_NOTICES.md` of these collections names (`grep <file> work/npm/node_modules/flyt-wingsuit-logo/THIRD_PARTY_NOTICES.md`): those ask for a credit and the same licence.
-- Today's paint, the one most of its aircraft wear, on the type that really flies. No special paints, no old ones, no alliance paints, no stickers, no registration ([the game writes it](#the-registration)), no names of aircraft. No flags unless they are a large part of the paint.
+- Today's paint, the one most of its aircraft wear, on the type that really flies. An aircraft that wears another one gets [a picture of its own](#a-special-livery), never its whole airline. No stickers, no registration ([the game writes it](#the-registration)), no names of aircraft. No flags unless they are a large part of the paint.
 - A model that stands in for another type (a Superjet on `e190`) wears what the real type wears, placed where it looks right on the model.
 
 ## What a good one looks like
 
 From 300 metres you would name the airline, and next to the photo nothing is wrong: colours, where the colour of the tail ends on the body, the size of the name against the windows, the sign on the fin upright and not cut off, the same on both sides (words readable on both, a bird that flies forward on both), engines, wing tips. Titles don't touch the windows or a door unless they do so on the real aircraft.
+
+## A special livery
+
+Retro paints, the silver ones of an alliance, an anniversary: each is on exactly the aircraft that wears it, so it comes with the flights which that one really made in our weeks.
+
+1. **Who flies here?** Only aircraft in `data/schedules/` ever come. Look for the registration in the column `reg`, and for what it wore **in that week**, not today: some were painted only for a summer.
+2. **Find a photo of that livery, not of that aircraft.** The newest photo of a registration can be older than its livery: PH-HSI had one of 2015, years before its own. Search for the name of the livery and look at the date.
+3. **May it be in here?** Yes: what belongs to the airline itself or to its alliance, and places that it flies to. No: brands, films, clubs, charities and universities, the work of an artist who signed it, portraits of real people. Leave those in their usual paint and tell the owner which ones.
+4. **A file of its own** in `airlines/`, such as `KlmOrange.json`, with only the types of these aircraft in `on`. Start from a copy of the airline's file, so that doors, signs and sizes stay where they are. Paint, compare and `node put.ts` as always.
+5. **One line in `SPECIALS`** in `src/sim/flights/specials.ts`: whose it is, what the card calls it and who wears it. `put.ts` and `tools/assets.ts` go by that list, and when the airline leaves, the livery leaves with it.
+6. `$PY marks.py <type>`, and then `npx vitest run src/client/view/liveries.test.ts`: every aircraft comes here, its picture is there and has room for its registration.
+
+The fire crew greets some of these aircraft with an arch of water (`src/sim/cases/kinds/salute.ts`), and a new one is in that as well without another line.
 
 ## Aircraft of a government
 

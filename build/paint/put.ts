@@ -20,4 +20,4 @@ for (const t of on) {
 }
 writeFileSync(at(list), JSON.stringify(meta)); console.log(`${name} is on ${on.join(', ')}`);
 // An invented airline is worn by whoever `invented.json` names for it.
-if (!['view/looks.ts', 'airlines/invented.json'].some((f) => new RegExp(`['"]${name}['"]`).test(readFileSync(at('../../src/client/' + f), 'utf8')))) console.log(`No airline wears it yet: add its letters to PAINT in src/client/view/looks.ts, such as ABC: ['${name}']`);
+if (!['view/looks.ts', 'airlines/invented.json', '../sim/flights/specials.ts'].some((f) => new RegExp(`['"]${name}['"]|^  ${name}: `, 'm').test(readFileSync(at('../../src/client/' + f), 'utf8')))) console.log(`No airline wears it yet: add its letters to PAINT in src/client/view/looks.ts, such as ABC: ['${name}'], or if it is a special livery, to src/sim/flights/specials.ts`);

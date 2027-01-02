@@ -1,0 +1,16 @@
+{
+  "on": ["b739", "e190"],
+  "body": "#c3c8ce",
+  "fin": "#141f63",
+  "emblems": [
+    {"logo": "symbol:skyteam", "at": [0.54, 0.4], "h": 0.43, "color": "#fdfdfd"}
+  ],
+  "titles": [
+    {"text": "SKYTEAM", "font": "michroma", "weight": 400, "spacing": 0.14, "x": ["L1", 1.5], "v": 0.6, "h": 0.8, "maxw": 0.3, "color": "#141f63"},
+    {"text": "SKYTEAM", "font": "michroma", "weight": 400, "spacing": 0.14, "x": ["L1", 1.535], "v": 0.6, "h": 0.8, "maxw": 0.3, "color": "#141f63"},
+    {"logo": "game:KLM", "x": ["L1", 3.0], "v": -1.15, "h": 1.5, "color": "#0a3a8c"},
+    {"logo": "symbol:skyteam", "part": [0.19, 0.29, 0.88, 0.78], "x": ["L2", -1.1], "align": "back", "v": -0.7, "h": 4.3, "color": "#141f63", "stretch": 1.35}
+  ],
+  "engine": "#c3c8ce",
+  "tip": "#141f63"
+}
