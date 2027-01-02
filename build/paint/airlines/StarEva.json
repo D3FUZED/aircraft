@@ -1,0 +1,94 @@
+{
+ "on": [
+  "b77w"
+ ],
+ "body": "#fdfdfd",
+ "fin": "#fdfdfd",
+ "shapes": [
+  {
+   "on": "tail",
+   "poly": [
+    [
+     -0.12,
+     0.0
+    ],
+    [
+     -0.3,
+     0.02
+    ],
+    [
+     -0.3,
+     0.2
+    ],
+    [
+     -0.02,
+     0.24
+    ],
+    [
+     -0.02,
+     1.2
+    ],
+    [
+     1.05,
+     1.2
+    ],
+    [
+     1.02,
+     0.0
+    ]
+   ],
+   "smooth": false,
+   "color": "#101113"
+  }
+ ],
+ "emblems": [
+  {
+   "logo": "symbol:star-alliance",
+   "at": [
+    0.47,
+    0.42
+   ],
+   "h": 0.5
+  }
+ ],
+ "titles": [
+  {
+   "logo": "file:star-alliance.svg",
+   "color": "#101113",
+   "x": [
+    "L1",
+    0.1
+   ],
+   "v": 0.52,
+   "h": 1.3
+  },
+  {
+   "logo": "symbol:star-alliance",
+   "x": [
+    "L1",
+    -1.9
+   ],
+   "align": "middle",
+   "v": 0.2,
+   "h": 0.75
+  },
+  {
+   "logo": "flyt:eva-air-eva",
+   "part": [
+    0,
+    0.5,
+    0.71,
+    1
+   ],
+   "color": "#0a8a44",
+   "x": [
+    "L1",
+    0.1
+   ],
+   "v": -0.95,
+   "h": 0.52
+  }
+ ],
+ "engine": "#fdfdfd",
+ "tip": "#fdfdfd"
+}

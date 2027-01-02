@@ -77,10 +77,11 @@ def spline(P,closed): # a smooth line through the points
         a,b,c,d=Q[i:i+4]; out.append(.5*(2*b+(c-a)*u+(2*a-5*b+4*c-d)*u**2+(3*b-a-3*c+d)*u**3))
     return np.vstack(out+([] if closed else [P[-1:]]))
 class Painter:
-    def __init__(s,ac): s.a=ac; s.C=np.full((len(ac.xs),3),255,'f4'); s.A=(~np.isin(ac.cls,(small.WING,small.PLANE,small.SPIN))).astype('f4') # how much of the model's own colour is covered: nothing on a wing until a description says so
+    def __init__(s,ac): s.a=ac; s.C=np.full((len(ac.xs),3),255,'f4'); s.A=(~np.isin(ac.cls,(small.WING,small.PLANE,small.SPIN))).astype('f4'); s.O=None # A: how much of the model's own colour is covered: nothing on a wing until a description says so. O: the same over a picture that is there already (`over`)
     def lay(s,m,alpha,color): # alpha for the points m
         al=np.asarray(alpha,'f4'); al=np.broadcast_to(al,(m.sum(),))[:,None]
         if s.a.small: al=s.cover(m,al)
+        if s.O is not None: s.O[m]=1-(1-s.O[m])*(1-al[:,0].clip(0,1))
         s.C[m]=s.C[m]*(1-al)+np.asarray(color,'f4')*al
     def cover(s,m,al): # paint on what has none yet covers it completely, however thin it is
         was=s.A[m][:,None]; now=was+(1-was)*al.clip(0,1); s.A[m]=now[:,0]; return np.where(was<1,al/np.maximum(now,1e-6),al)
@@ -95,7 +96,9 @@ class Painter:
         d=drawing(im); w=h*d.width/d.height; r=math.radians(im.get('rot',0)); u,v=U[m]-cx,V[m]-cy; u,v=u*math.cos(r)+v*math.sin(r),-u*math.sin(r)+v*math.cos(r)
         dots=((np.abs(u)<w/2)&(np.abs(v)<h/2)).sum()/(w*h); px=max(2.,1/s.texel(),min(dots,9e5)**.5 if s.a.small else 0); n=max(8,int(h*px)); # `dots`: how many lie on a square metre here. A place with a finer picture of its own shows a drawing sharper
         k=n/d.height; a=np.asarray(d.resize((max(1,round(d.width*k)),n),Image.LANCZOS).convert('RGBA')).astype('f4'); a=np.pad(a,((2,2),(2,2),(0,0))); a[...,:3]*=a[...,3:]/255; x=(u/w+.5)*(a.shape[1]-4)+1.5; y=(.5-v/h)*(a.shape[0]-4)+1.5
-        q=(x>0)&(y>0)&(x<a.shape[1]-1)&(y<a.shape[0]-1); i=np.nonzero(m)[0][q]; c=bil(a,x[q],y[q]); al=c[:,3:]/255*im.get('alpha',1); s.C[i]=s.C[i]*(1-al)+c[:,:3]*im.get('alpha',1); return w
+        q=(x>0)&(y>0)&(x<a.shape[1]-1)&(y<a.shape[0]-1); i=np.nonzero(m)[0][q]; c=bil(a,x[q],y[q]); al=c[:,3:]/255*im.get('alpha',1); s.C[i]=s.C[i]*(1-al)+c[:,:3]*im.get('alpha',1)
+        if s.O is not None: s.O[i]=1-(1-s.O[i])*(1-al[:,0])
+        return w
     def texel(s): return s.a.F['L']/ (W*SS*.95)
 def bil(a,x,y):
     h,w=a.shape[:2]; x=np.clip(x,0,w-1.001); y=np.clip(y,0,h-1.001); i,j=x.astype(int),y.astype(int); fx,fy=x-i,y-j
@@ -110,7 +113,11 @@ def paint(spec,t):
     for k in [re.sub('.$','',t)]+[g for g,l in GROUPS.items() if t in l]+([sister.ALL[t]['of']] if t in sister.ALL else [])+[t]: # the type itself has the last word
         if k in spec.get('types',{}): spec=merge(spec,spec['types'][k])
     a=Aircraft(t); F=a.F; p=Painter(a); P=a.P; body=(a.cls==BODY)|(a.cls==GDOOR); fin=np.isin(a.cls,(FIN,small.TOP)); eng=a.cls==ENG; tip=a.cls==TIP; z,y=P[:,2],P[:,1].copy(); y[(a.cls==GDOOR)&(not a.small)]=F['belly']+.02; g=a.k
-    p.C[body]=rgb(spec.get('body','#ffffff')); p.C[fin]=rgb(spec.get('fin',spec.get('body','#ffffff'))); p.C[eng]=rgb(spec.get('engine','#ffffff')); p.C[tip]=rgb(spec.get('tip','#ffffff'))
+    if 'over' in spec: # on top of a picture that came with the model: only what the description names is painted
+        p.C[:]=0; p.O=np.zeros(len(p.C),'f4')
+        for n,m in (('body',body),('fin',fin),('engine',eng),('tip',tip)):
+            if n in spec: p.C[m]=rgb(spec[n]); p.O[m]=1
+    else: p.C[body]=rgb(spec.get('body','#ffffff')); p.C[fin]=rgb(spec.get('fin',spec.get('body','#ffffff'))); p.C[eng]=rgb(spec.get('engine','#ffffff')); p.C[tip]=rgb(spec.get('tip','#ffffff'))
     if 'nosedoor' in spec: p.C[(a.cls==GDOOR)&(z<F['nose']+.25*F['L'])]=rgb(spec['nosedoor'])
     if a.small: # parts that have a word of their own on the small aircraft. Without it wings, tailplane and spinner stay as they are in the model
         for n,c in (('pylon',small.PYLON),('strakes',small.STRAKE),('fintop',small.TOP),('aerials',small.AERIAL)): p.C[a.cls==c]=rgb(spec.get(n,spec.get('fin',spec.get('body','#ffffff')) if n in('fintop','aerials') else spec.get('body','#ffffff')))
@@ -120,8 +127,11 @@ def paint(spec,t):
     for e in aslist(spec.get('shapes')): # on the body, the fin or both, one after the other
         on=e.get('on','body'); part=on in('wing','tailplane','tip'); zz,yy=z,y
         if part: # [s,o]: 0 front edge to 1 rear edge, 0 root to 1 end
-            if not a.small or on not in F['chord']: continue
-            m,s,o,sc,oc=small.along(a,{'wing':small.WING,'tailplane':small.PLANE,'tip':TIP}[on]); zz,yy=np.zeros_like(z),np.zeros_like(y); zz[m]=s*sc; yy[m]=o*oc; face=e.get('face'); m=m&((a.N[:,1]>.1)==(face=='top') if face in('top','under') else small.outer(a)==(face=='out') if face else True)
+            if not a.small: # an upright wing tip of a large one: level stripes, by its height alone
+                if on!='tip' or not tip.any(): continue
+                lo,hi=np.percentile(P[tip,1],[2,98]); r=(tip,z[tip]-z[tip].mean(),(P[tip,1]-lo)/(hi-lo),1.,1.)
+            elif on not in F['chord']: continue
+            m,s,o,sc,oc=r if not a.small else small.along(a,{'wing':small.WING,'tailplane':small.PLANE,'tip':TIP}[on]); zz,yy=np.zeros_like(z),np.zeros_like(y); zz[m]=s*sc; yy[m]=o*oc; face=e.get('face'); m=m&((a.N[:,1]>.1)==(face=='top') if face in('top','under') else small.outer(a)==(face=='out') if face else True)
         else: m={'body':body,'fin':fin,'tail':body|fin,'all':body|fin,'strakes':a.cls==small.STRAKE}[on]
         sd=e.get('side'); m=m&(a.side==(1 if sd=='right' else -1)) if sd else m
         pt=(lambda q:(q[0]*sc,q[1]*oc)) if part else (lambda q:a.finpt(q)) if on in('fin','tail') and not e.get('xv') else (lambda q:(a.x(q[0]),a.y(q[1]))); sm=e.get('smooth',True)
@@ -194,6 +204,7 @@ def finish(p,t,spec):
     k=k.clip(0,1); ring=np.zeros((HT,W),bool); fr=np.zeros(len(a.xs),bool)
     for n in a.F['eng']: fr|=e&(np.abs(a.P[:,0]-n['x'])<n['r']*1.6)&(a.P[:,2]<n['z0']+.2*(n['z1']-n['z0']))
     ring[a.ys[fr]//SS,a.xs[fr]//SS]=True; metal=np.where(ring,((228-lum)/22).clip(0,1),((150-lum)/30).clip(0,1))*en; k=k*(1-metal); grey=(base.max(2)-lum<14)&(lum>150)&~en # panel lines are only a little darker than the paint round them
+    if p.O is not None: o=np.zeros((h,w),'f4'); o[a.ys,a.xs]=p.O; o=S(o)/np.maximum(S(K),1e-6); base=np.asarray(Image.open(f"{geom.A}/{geom.sheet(a.t)}/{spec['over']}.webp").convert('RGB')).astype('f4'); return Image.fromarray((c*f*k[...,None]+base*(1-(o*k)[...,None])).round().clip(0,255).astype('u1'))
     out=c*f*k[...,None]+base*(1-k[...,None]); return Image.fromarray(out.round().clip(0,255).astype('u1'))
 def nopanes(a,f,sk,z0=-99,z1=99): # a freighter has no windows: the row of windows is painted over
     m=(a.cls==BODY)&(np.abs(a.P[:,1]-a.F['win'])<.42*a.k)&(np.abs(a.N[:,0])>.6)&(a.P[:,2]>a.F['L1']+.25)&(a.P[:,2]<a.F['tail']-.12*a.F['L'])&(a.P[:,2]>z0)&(a.P[:,2]<z1); q=np.zeros((HT,W),bool); q[a.ys[m]//SS,a.xs[m]//SS]=True; f=f.copy(); f[q]=np.maximum(f[q],.985); return f

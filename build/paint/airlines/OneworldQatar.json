@@ -1,0 +1,100 @@
+{
+ "on": [
+  "a320"
+ ],
+ "body": "#fdfdfd",
+ "fin": "#fdfdfd",
+ "engine": "#d9dcd9",
+ "tip": "#761f49",
+ "titles": [
+  {
+   "logo": "file:oneworld.svg",
+   "x": [
+    "L1",
+    0.7
+   ],
+   "v": 0.28,
+   "h": 1.75
+  },
+  {
+   "text": "member of",
+   "font": "arimo",
+   "weight": 400,
+   "color": "#140e7c",
+   "x": [
+    "L1",
+    0.75
+   ],
+   "v": 1.02,
+   "h": 0.28
+  },
+  {
+   "logo": "symbol:oneworld",
+   "x": [
+    "L1",
+    -1.5
+   ],
+   "align": "middle",
+   "v": 0.3,
+   "h": 0.72
+  },
+  {
+   "logo": "flyt:qatar-airways-qtr",
+   "erase": [
+    [
+     0.158,
+     0.735,
+     1,
+     1
+    ],
+    [
+     0.68,
+     0,
+     1,
+     1
+    ],
+    [
+     0.1,
+     0.88,
+     1,
+     1
+    ]
+   ],
+   "color": "#761f49",
+   "x": [
+    "L1",
+    0.75
+   ],
+   "v": -0.9,
+   "h": 0.66
+  }
+ ],
+ "emblems": [
+  {
+   "logo": "game:QTR",
+   "at": [
+    0.56,
+    0.45
+   ],
+   "h": 0.98,
+   "flip": true,
+   "recolor": {
+    "#818a8f": "#c1c7c7",
+    "#662046": "#761f49"
+   }
+  }
+ ],
+ "enginesigns": [
+  {
+   "logo": "game:QTR",
+   "x": 1.7,
+   "v": 0.2,
+   "h": 0.8,
+   "flip": true,
+   "recolor": {
+    "#662046": "#761f49",
+    "#818a8f": "#c1c7c7"
+   }
+  }
+ ]
+}

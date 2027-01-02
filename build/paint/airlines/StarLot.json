@@ -1,0 +1,89 @@
+{
+ "on": [
+  "b38m",
+  "e75s"
+ ],
+ "body": "#fdfdfd",
+ "fin": "#fdfdfd",
+ "shapes": [
+  {
+   "on": "tail",
+   "poly": [
+    [
+     -0.12,
+     0.0
+    ],
+    [
+     -0.3,
+     0.02
+    ],
+    [
+     -0.3,
+     0.2
+    ],
+    [
+     -0.02,
+     0.24
+    ],
+    [
+     -0.02,
+     1.2
+    ],
+    [
+     1.05,
+     1.2
+    ],
+    [
+     1.02,
+     0.0
+    ]
+   ],
+   "smooth": false,
+   "color": "#101113"
+  }
+ ],
+ "emblems": [
+  {
+   "logo": "symbol:star-alliance",
+   "at": [
+    0.52,
+    0.44
+   ],
+   "h": 0.5
+  }
+ ],
+ "titles": [
+  {
+   "logo": "file:star-alliance.svg",
+   "color": "#101113",
+   "x": [
+    "L1",
+    0.7
+   ],
+   "v": 0.36,
+   "h": 1.15
+  },
+  {
+   "logo": "symbol:star-alliance",
+   "x": [
+    "L1",
+    -1.55
+   ],
+   "align": "middle",
+   "v": 0.1,
+   "h": 0.7
+  },
+  {
+   "logo": "file:LOT-name.svg",
+   "color": "#17296e",
+   "x": [
+    "L1",
+    0.7
+   ],
+   "v": -0.85,
+   "h": 0.7
+  }
+ ],
+ "engine": "#f4f4f4",
+ "tip": "#fdfdfd"
+}
